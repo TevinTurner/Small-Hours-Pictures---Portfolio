@@ -1,5 +1,8 @@
 # Small Hours Pictures: Design Spec
 
+> **Redesign, December 20, 2026: Production paperwork.** The site was rebuilt in this direction after you said the House Lights version didn't feel indie or custom (colors and overall polish). Section 12 below is the current visual system and replaces the colors, type and motion in sections 5–6. The site map, content model, voice, accessibility and device testing still apply.
+
+
 **Status:** approved December 20, 2026; built on branch `claude/brand-identity`
 **Concept:** *House Lights.* A small screening room after hours.
 **Credit line:** Tevin Turner
@@ -235,3 +238,27 @@ The site is fully responsive. The layout is built from fluid sizes, so there are
 - Contact email and the profiles to link (LinkedIn, Instagram, GitHub…).
 - Your bio facts for About, and a résumé PDF if you want the download link.
 - Approval of the Lobby sentence, or your own words.
+
+
+## 12. Production paperwork (current, approved December 20, 2026)
+
+**The idea.** Small Hours Pictures is a one-person studio, so the site looks like the paperwork of a small shoot. **One rule:** everything on the page could have come out of a real production folder.
+
+**Pages.**
+- **Opening (home, once per visit):** a clapperboard on the dark desk, arm raised, with an Enter button. Enter claps it and lifts it away. Reel clips can play behind it.
+- **Home: the call sheet.** A ruled header (production co., director, call time "after midnight", shooting "vertical, 9:16"), the sentence typed with its last phrase in red marker, a blue-pencil note, a taped slate for the current production, and the programme as a ruled table: slate, title, rubber-stamped status, note.
+- **Show page: the title page.** The poster taped to the page (a slate until there is one), the title typed in capitals, an "In development" stamp, credits, then the episodes as script headings ("EP. 01 — UNTITLED") with "How it was made" notes. The next-episode line is in blue pencil.
+- **About: the crew file.** Typed bio, then a ruled crew-list form, then contact.
+- **Résumé: typed but clean.** Same paper and type, no stamps, tape or handwriting.
+- **Production notes, 404 ("Reel not found", stamped MISSING).**
+- **Footer on every page:** the call sheet's ruled form again, ending "That's a wrap".
+
+**Color.** Desk #26221C · Paper #ECE4D2 · Ink #1D1B17 (13.6:1) · Second ink #4F483D (7.1:1) · Labels #5E574B (5.6:1) · Stamp red #A32E25 (5.6:1) · Blue pencil #2B4C8C (6.6:1) · Highlighter #F2D46B, or each show's `accent`.
+
+**Type.** Courier Prime for everything you read; Permanent Marker for the slate and anything written over; Caveat for blue-pencil notes, sparingly. Caslon lives only in the logo.
+
+**Texture.** Paper grain and fibers from SVG noise; stamps get rough edges from one SVG displacement filter. No photos of paper.
+
+**Motion.** Paper doesn't glide; things land. Stamps thunk down once when seen (0.26 s). Pages: the sheet slides off (0.26 s) and the next lands on the pile (0.42 s). The slate claps once. Programme titles get a highlighter swipe on hover (0.32 s). Reduced motion: everything already in place.
+
+**Unchanged.** Logo (the mono version on paper), content files, three-link nav, contact (LinkedIn only), accessibility targets, the 14-size device matrix.

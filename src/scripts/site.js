@@ -1,16 +1,27 @@
-// Small Hours Pictures: the room's behaviour. Everything here is progressive:
-// with JavaScript off, the site still works, it just doesn't dim the lights.
+// Small Hours Pictures: the paperwork's behaviour. Everything here is progressive:
+// with JavaScript off, the site works and the stamps are simply already down.
 
 const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ---------- letterbox: bars open on arrival, close before leaving ---------- */
-function openBars() {
-  if (!root.classList.contains('lb-closed')) return;
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('lb-closed')));
+/* ---------- stamps thunk down once when they come into view ---------- */
+const stamps = document.querySelectorAll('[data-stamp]');
+if (reduce.matches || !('IntersectionObserver' in window)) {
+  stamps.forEach((s) => s.classList.add('thunk'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      // wait for the opening slate to lift before stamping what's under it
+      const delay = root.classList.contains('ident-on') ? 900 : 180;
+      setTimeout(() => en.target.classList.add('thunk'), delay + Math.random() * 120);
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.6 });
+  stamps.forEach((s) => io.observe(s));
 }
-openBars();
 
+/* ---------- page changes: this sheet slides off, the next one lands on the pile ---------- */
 function isInternal(a, e) {
   if (!a || e.defaultPrevented || e.button !== 0) return false;
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
@@ -18,50 +29,19 @@ function isInternal(a, e) {
   if (a.hasAttribute('download')) return false;
   const url = new URL(a.href, location.href);
   if (url.origin !== location.origin) return false;
-  if (url.pathname === location.pathname && url.hash) return false; // same-page jump
+  if (url.pathname === location.pathname) return false; // same page, or a jump within it
   return true;
 }
 document.addEventListener('click', (e) => {
   const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
   if (reduce.matches || !isInternal(a, e)) return;
   e.preventDefault();
-  try { sessionStorage.setItem('shp-lb', '1'); } catch {}
-  root.classList.add('lb-closing');
-  setTimeout(() => { location.href = a.href; }, 520);
+  try { sessionStorage.setItem('shp-sheet', '1'); } catch {}
+  root.classList.add('sheet-out');
+  setTimeout(() => { location.href = a.href; }, 240);
 });
-// coming back with the back button: never leave the bars shut
 window.addEventListener('pageshow', (e) => {
-  if (e.persisted) root.classList.remove('lb-closing', 'lb-closed');
-});
-
-/* ---------- show pages: the house lights dim into the show's colour ---------- */
-if (root.dataset.screen === 'on') {
-  if (reduce.matches) {
-    root.classList.add('lights-down', 'screen-on');
-  } else {
-    setTimeout(() => root.classList.add('lights-down', 'screen-on'), 250);
-  }
-}
-
-/* ---------- the programme: hovering a show brings its light up behind the list ---------- */
-document.querySelectorAll('[data-accent]').forEach((row) => {
-  const on = (e) => {
-    root.style.setProperty('--accent', row.dataset.accent);
-    if (e && 'clientX' in e && e.clientX) {
-      root.style.setProperty('--lx', `${(e.clientX / innerWidth) * 100}%`);
-      root.style.setProperty('--ly', `${(e.clientY / innerHeight) * 100}%`);
-    } else {
-      const r = row.getBoundingClientRect();
-      root.style.setProperty('--lx', '30%');
-      root.style.setProperty('--ly', `${((r.top + r.height / 2) / innerHeight) * 100}%`);
-    }
-    root.classList.add('screen-on');
-  };
-  const off = () => root.classList.remove('screen-on');
-  row.addEventListener('pointerenter', on);
-  row.addEventListener('pointerleave', off);
-  row.addEventListener('focusin', () => on());
-  row.addEventListener('focusout', off);
+  if (e.persisted) root.classList.remove('sheet-out', 'sheet-in');
 });
 
 /* ---------- trailers: play muted after a held hover (desktop only, never under reduced motion) ---------- */
@@ -78,12 +58,3 @@ document.querySelectorAll('[data-trailer]').forEach((frame) => {
     clearTimeout(t); frame.classList.remove('playing'); video.pause();
   });
 });
-
-/* ---------- end credits roll once when they come into view ---------- */
-const credits = document.querySelector('[data-credits]');
-if (credits && !reduce.matches && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    if (entries.some((en) => en.isIntersecting)) { credits.classList.add('rolling'); io.disconnect(); }
-  }, { threshold: 0.35 });
-  io.observe(credits);
-}

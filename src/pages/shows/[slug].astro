@@ -1,5 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Slate from '../../components/Slate.astro';
+import Stamp from '../../components/Stamp.astro';
+import site from '../../data/site.json';
 import productions from '../../data/productions.json';
 
 export function getStaticPaths() {
@@ -15,49 +18,52 @@ const statusWords: Record<string, string> = {
 };
 const released = show.episodes.filter((e: any) => e.status === 'released');
 const nextUp = show.episodes.find((e: any) => e.status !== 'released');
+const [first, ...rest] = site.credit.split(' ');
+const director = `${first[0]}. ${rest.join(' ')}`;
+const nextText = released.length === 0
+  ? 'The first episode is on its way.'
+  : nextUp ? `Episode ${nextUp.number}: ${(statusWords[nextUp.status] ?? 'coming').toLowerCase()}.` : 'Season complete.';
 ---
-<Base title={show.title} description={show.pitch} accent={show.accent} screen>
-  <article class="show wrap">
-    <a class="back credit-caps" href="/">← The programme</a>
-    <div class:list={['show-grid', { 'has-poster': !!show.poster }]} style="margin-top: 32px">
-      <div class="show-poster">
-        <div class:list={['poster-frame', { vertical: show.posterShape === 'vertical' }]} data-trailer={show.trailer ? '' : undefined}>
-          {show.poster ? (
+<Base title={show.title} description={show.pitch} accent={show.accent}>
+  <article class="wrap">
+    <a class="back" href="/">← Back to the call sheet</a>
+    <div class="show-grid">
+      <div>
+        {show.poster ? (
+          <div class:list={['poster', { vertical: show.posterShape === 'vertical' }]} data-trailer={show.trailer ? '' : undefined}>
+            <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
             <img src={show.poster} alt={show.posterAlt ?? ''} width="800" height="1200" decoding="async" />
-          ) : (
-            <div class="title-card" role="img" aria-label={`Title card: ${show.title}. Poster coming.`}>
-              <div>
-                <div class="tc-title">{show.title}</div>
-                <div class="tc-sub credit-caps">{show.kind} · Small Hours Pictures</div>
-              </div>
-              <span class="stamp">In development</span>
-            </div>
-          )}
-          {show.trailer && (
-            <video src={show.trailer} muted playsinline loop preload="none" aria-label={`Trailer: ${show.title}`}></video>
-          )}
-        </div>
+            {show.trailer && <video src={show.trailer} muted playsinline loop preload="none" aria-label={`Trailer: ${show.title}`}></video>}
+          </div>
+        ) : (
+          <Slate class="show-slate" label={`Slate for ${show.title}. Poster coming.`} rows={[
+            { k: 'Prod.', v: `No. ${show.slate}` },
+            { k: 'Kind', v: show.kind },
+            { k: 'Title', v: show.title, wide: true },
+            { k: 'Director', v: director, wide: true },
+          ]} />
+        )}
       </div>
 
-      <div class="show-body">
-        <p class="credit-caps">No. {show.slate} · {show.kind}{show.year ? ` · ${show.year}` : ''}</p>
-        <h1 class="show-title display">{show.title}</h1>
-        <p class="show-pitch">{show.pitch}</p>
+      <div class="title-page">
+        <p class="label">No. {show.slate} · {show.kind}{show.year ? ` · ${show.year}` : ''}</p>
+        <h1>{show.title}</h1>
+        {show.status === 'coming-soon' && <Stamp text="In development" tilt={-4} />}
+        <p class="pitch">{show.pitch}</p>
 
         {show.credits?.length > 0 && (
-          <dl class="show-credits">
+          <dl class="credits">
             {show.credits.map((c: any) => (<><dt>{c.role}</dt><dd>{c.name}</dd></>))}
           </dl>
         )}
 
-        <section class="episodes" aria-labelledby="eps">
-          <h2 id="eps" class="credit-caps">Episodes</h2>
+        <section class="script" aria-labelledby="eps">
+          <h2 id="eps" class="spaced">Episodes</h2>
           <ol class="ep-list">
             {show.episodes.map((e: any) => (
               <li class="ep">
                 <div class="ep-row">
-                  <span class="ep-num">Ep. {String(e.number).padStart(2, '0')}</span>
-                  <span class:list={['ep-title', { pending: !e.title }]}>{e.title ?? 'Untitled'}</span>
+                  <span class="ep-head">Ep. {String(e.number).padStart(2, '0')} — <span class:list={{ pending: !e.title }}>{e.title ?? 'Untitled'}</span></span>
                   <span class="ep-status">{e.runtime ? e.runtime : statusWords[e.status] ?? e.status}</span>
                 </div>
                 <details class="made">
@@ -67,10 +73,7 @@ const nextUp = show.episodes.find((e: any) => e.status !== 'released');
               </li>
             ))}
           </ol>
-          <div class="next-ep" aria-live="polite">
-            <span class="credit-caps">Next episode</span>
-            <p class="display">{released.length === 0 ? 'The first episode is on its way.' : nextUp ? `Episode ${nextUp.number} is ${(statusWords[nextUp.status] ?? 'coming').toLowerCase()}.` : 'Season complete.'}</p>
-          </div>
+          <p class="next-ep" aria-live="polite"><span class="hand">{nextText}</span></p>
         </section>
       </div>
     </div>

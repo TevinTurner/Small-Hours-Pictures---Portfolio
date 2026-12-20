@@ -10,52 +10,30 @@ const links = [
 ].filter(Boolean) as { label: string; href: string; kind: string }[];
 ---
 <Base title="About" description="Tevin Turner: short-drama series and the tools built to make them.">
-  <div class="credits-page wrap">
-    <section class="card" aria-labelledby="who">
-      <p class="credit-caps">Small Hours Pictures presents</p>
-      <p class="credit-caps" style="margin-top: 28px">A studio by</p>
-      <h1 id="who" class="who display">{site.credit}</h1>
-      <div class="bio">
-        <p>I got into short dramas by watching them. It's one of my favorite ways to spend free time, mostly on Pine Drama, TikTok's short-drama platform. After enough episodes, I wanted to try making one myself.</p>
-        <p>Small Hours Pictures is where that work lives: the shows, and the tools I build to make them.</p>
-        <p>By day I'm an AI and automation specialist at Relias, currently acting as lead for AI and automation. I build AI tools that help the Marketing department make content faster.</p>
-      </div>
-    </section>
+  <div class="crew wrap">
+    <p class="label" style="margin-top: 40px">Crew file · {site.studio}</p>
+    <h1>{site.credit}</h1>
+    <div class="bio">
+      <p>I got into short dramas by watching them. It's one of my favorite ways to spend free time, mostly on Pine Drama, TikTok's short-drama platform. After enough episodes, I wanted to try making one myself.</p>
+      <p>Small Hours Pictures is where that work lives: the shows, and the tools I build to make them.</p>
+      <p>By day I'm an AI and automation specialist at Relias, currently acting as lead for AI and automation. I build AI tools that help the Marketing department make content faster.</p>
+    </div>
 
-    <section class="card credit-pairs" aria-label="Credits">
-      <div class="credit-pair">
-        <span class="credit-caps">Day job</span>
-        <span class="display">AI &amp; Automation Specialist, Relias</span>
-      </div>
-      <div class="credit-pair">
-        <span class="credit-caps">Before that</span>
-        <span class="display">Senior Power Apps Developer, Deloitte</span>
-      </div>
-      <div class="credit-pair">
-        <span class="credit-caps">Studied</span>
-        <span class="display">Computer Science, Auburn University<br />Psychology, Emory &amp; Henry College</span>
-      </div>
-      <div class="credit-pair">
-        <span class="credit-caps">Full story</span>
-        <span class="display"><a href="/resume">Read the résumé</a></span>
-      </div>
-      <div class="credit-pair">
-        <span class="credit-caps">How this site was made</span>
-        <span class="display"><a href="/colophon">Production notes</a></span>
-      </div>
-    </section>
+    <div class="form" role="list" aria-label="Crew file">
+      <div class="form-row" role="listitem"><div class="cell k">Day job</div><div class="cell">AI &amp; Automation Specialist, Relias</div></div>
+      <div class="form-row" role="listitem"><div class="cell k">Before that</div><div class="cell">Senior Power Apps Developer, Deloitte</div></div>
+      <div class="form-row" role="listitem"><div class="cell k">Studied</div><div class="cell">Computer Science, Auburn University<br />Psychology, Emory &amp; Henry College</div></div>
+      <div class="form-row" role="listitem"><div class="cell k">Full story</div><div class="cell"><a href="/resume">Read the résumé</a></div></div>
+      <div class="form-row" role="listitem"><div class="cell k">How this site was made</div><div class="cell"><a href="/colophon">Production notes</a></div></div>
+    </div>
 
-    <section class="card credit-pairs" id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h" class="credit-caps">Contact</h2>
-      <div class="credit-pair">
-        {links.length > 0 ? (
-          <span class="display">
-            {links.map((l, i) => (<>{i > 0 && <br />}<a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a></>))}
-          </span>
-        ) : (
-          <span class="display waiting">Contact details are on their way.</span>
-        )}
-      </div>
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h" class="spaced">Contact</h2>
+      {links.length > 0 ? (
+        <p class="big">{links.map((l, i) => (<>{i > 0 && <br />}<a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a></>))}</p>
+      ) : (
+        <p class="big">Contact details are on their way.</p>
+      )}
     </section>
   </div>
 </Base>

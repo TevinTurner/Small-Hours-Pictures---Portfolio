@@ -1,58 +1,71 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ident from '../components/Ident.astro';
+import Slate from '../components/Slate.astro';
+import Stamp from '../components/Stamp.astro';
 import site from '../data/site.json';
 import productions from '../data/productions.json';
 
-// The programme. Sections appear only when they have something in them.
-const sections = [
-  { key: 'now-showing', label: 'Now Showing' },
-  { key: 'coming-soon', label: 'Coming Soon' },
-  { key: 'post-production', label: 'Post-Production' },
-  { key: 'workshop', label: 'The Workshop' },
-]
-  .map((s) => ({ ...s, items: productions.filter((p) => p.status === s.key) }))
-  .filter((s) => s.items.length > 0);
-
+// The programme, in call-sheet order.
+const order = ['now-showing', 'coming-soon', 'post-production', 'workshop'];
+const rows = [...productions].sort((a: any, b: any) => order.indexOf(a.status) - order.indexOf(b.status));
 const linked = (p: any) => p.status === 'now-showing' || p.status === 'coming-soon';
-const statusLabel: Record<string, string> = { 'now-showing': 'Now showing', 'coming-soon': 'In development' };
+const stampText = (p: any) => (p.status === 'now-showing' ? 'Now showing' : p.status === 'coming-soon' ? 'In development' : p.door);
 
-// set the one-line sentence with its last phrase in italic Caslon
-const [lead, tail] = site.sentence.split(', and ');
+// the slate shows the newest linked production
+const lead = rows.find(linked);
+const [first, ...rest] = site.credit.split(' ');
+const director = `${first[0]}. ${rest.join(' ')}`;
+
+// the sentence: the last phrase is written over in marker
+const [before, tail] = site.sentence.split(', and ');
 ---
 <Base>
   <Ident slot="before" />
-  <section class="lobby-intro wrap" aria-labelledby="intro">
-    <p class="credit-caps"><span class="nowrap">{site.studio} ·</span> <span class="nowrap">{site.credit}</span></p>
-    <h1 id="intro" class="sentence display">
-      {tail ? (<>{lead}, and <em>{tail}</em></>) : site.sentence}
-    </h1>
-  </section>
-
-  <section class="programme wrap" aria-label="The programme">
-    {sections.map((s) => (
-      <div class="prog-section">
-        <h2 class="credit-caps">{s.label}</h2>
-        <ul class="prog-list">
-          {s.items.map((p: any) => (
-            <li class="prog-row">
-              {linked(p) ? (
-                <a href={`/shows/${p.slug}`} data-accent={p.accent} style={`--accent-row:${p.accent}`}>
-                  <span class="slate">No. {p.slate}</span>
-                  <span><span class="title">{p.title}</span><span class="pitch">{p.pitch}</span></span>
-                  <span class="status">{statusLabel[p.status]}</span>
-                </a>
-              ) : (
-                <div class="door" aria-disabled="true">
-                  <span class="slate">{p.slate}</span>
-                  <span><span class="title">{p.title}</span><span class="pitch">{p.pitch}</span></span>
-                  <span class="status">{p.door}</span>
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
+  <div class="wrap">
+    <div class="form callsheet">
+      <div class="form-row">
+        <div class="cell"><span class="label">Production co.</span><b>{site.studio}</b></div>
+        <div class="cell"><span class="label">Director</span><b>{site.credit}</b></div>
+        <div class="cell"><span class="label">Call time</span><b>After midnight</b></div>
+        <div class="cell"><span class="label">Shooting</span><b>Vertical, 9:16</b></div>
       </div>
-    ))}
-  </section>
+      <div class="form-bar spaced">Call sheet</div>
+    </div>
+
+    <section class="intro" aria-labelledby="intro">
+      <div>
+        <h1 id="intro">{tail ? (<>{before},<br /><span class="marker">and {tail}</span></>) : site.sentence}</h1>
+        {site.note && <p class="hand" aria-label={`Note: ${site.note}`}>{site.note} →</p>}
+      </div>
+      {lead && (
+        <Slate tape label={`Slate: production number ${lead.slate}, directed by ${site.credit}`} rows={[
+          { k: 'Prod.', v: `No. ${lead.slate}` },
+          { k: 'Scene', v: '1' },
+          { k: 'Take', v: '1' },
+          { k: 'Roll', v: 'A' },
+          { k: 'Director', v: director, wide: true },
+        ]} />
+      )}
+    </section>
+
+    <section class="programme" aria-labelledby="prog-h">
+      <h2 id="prog-h" class="spaced">The programme</h2>
+      <ul class="prog">
+        <li class="prog-head label" aria-hidden="true"><span>Slate</span><span>Title</span><span>Status</span><span>Note</span></li>
+        {rows.map((p: any, i: number) => (
+          <li class:list={['prog-row', linked(p) ? 'linked' : 'closed']} style={p.accent ? `--hl:${p.accent}` : undefined}>
+            <span class="sl">{p.slate}</span>
+            <span class="t">
+              {linked(p)
+                ? <a href={`/shows/${p.slug}`}><span class="title">{p.title}</span><span class="go" aria-hidden="true">→</span></a>
+                : <span>{p.title}</span>}
+            </span>
+            <span class="s"><Stamp text={stampText(p)} tone={linked(p) ? 'red' : 'ink'} tilt={[-6, 4, -2, 5][i % 4]} /></span>
+            <span class="p">{p.pitch}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
 </Base>

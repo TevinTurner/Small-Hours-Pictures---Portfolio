@@ -1,4 +1,5 @@
 ---
+// The bottom of every page: the same ruled form as the call sheet.
 import site from '../data/site.json';
 const year = new Date().getFullYear();
 const c = site.contact;
@@ -9,19 +10,15 @@ const links = [
   c.github && { label: 'GitHub', href: c.github },
 ].filter(Boolean) as { label: string; href: string }[];
 ---
-<footer class="end-credits" data-credits>
-  <div class="roll">
-    <div><span class="credit-caps">A Small Hours Pictures production</span></div>
-    <div><span class="credit-caps">Written, directed and built by</span><span class="display">{site.credit}</span></div>
-    {links.length > 0 && (
-      <div>
-        <span class="credit-caps">Find me</span>
-        <span class="display">
-          {links.map((l, i) => (<>{i > 0 && ' · '}<a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a></>))}
-        </span>
-      </div>
-    )}
-    <div><span class="credit-caps">How it was made</span><span class="display"><a href="/colophon">Production notes</a></span></div>
-    <div class="fine">© {year} {site.credit}. Shot after midnight.</div>
+<footer class="site-foot wrap">
+  <div class="form">
+    <div class="form-row">
+      <div class="cell"><span class="label">A production of</span><b>{site.studio}</b></div>
+      <div class="cell"><span class="label">Written, directed and built by</span><b>{site.credit}</b></div>
+      <div class="cell"><span class="label">Find me</span><b>{links.length ? links.map((l, i) => (<>{i > 0 && ' · '}<a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a></>)) : 'Soon'}</b></div>
+      <div class="cell"><span class="label">How it was made</span><b><a href="/colophon">Production notes</a></b></div>
+    </div>
+    <div class="form-bar spaced">That's a wrap</div>
   </div>
+  <p class="fine"><span>© {year} {site.credit}.</span><span>Shot after midnight.</span></p>
 </footer>

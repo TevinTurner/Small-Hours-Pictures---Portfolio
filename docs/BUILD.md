@@ -30,7 +30,7 @@ npm run dev
 
 Open http://localhost:4321 in your browser. The page reloads by itself every time you save a file. Stop it with `Ctrl + C`.
 
-To see the opening ident again, open the site in a new tab or a private window (it plays once per visit).
+To see the opening slate again, open the site in a new tab or a private window (it shows once per visit).
 
 ### About the `npm audit` warning
 `npm install` reports 4 moderate issues in `css-what`, a library used by the SVG optimizer that Astro runs while building. They only matter when processing untrusted CSS or SVG during the build, and none of that code is sent to visitors: the live site is plain HTML and CSS. **Don't run `npm audit fix --force`.** It would downgrade Astro from 7 to 5 and break the site. The issue goes away when Astro updates that dependency; `npm update` picks it up then.
@@ -69,4 +69,4 @@ pip install fonttools shapely
 python3 brand/tools/build_lettering.py brand/logo
 ```
 
-The site reads `brand/logo/logo-film.svg` (header) and `brand/logo/ident.svg` (opening ident) directly, so a rebuilt logo shows up on the next `npm run build`.
+The site reads `brand/logo/logo-mono.svg` (header, on paper) and `brand/logo/logo-film.svg` (Production notes) directly, so a rebuilt logo shows up on the next `npm run build`. `ident.svg` is kept in `brand/logo/` but no longer used on the site.

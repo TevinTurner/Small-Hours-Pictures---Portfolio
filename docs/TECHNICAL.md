@@ -3,49 +3,49 @@
 ## Stack
 - **Astro 7** (static output). Zero framework runtime: every page is plain HTML and CSS, plus one small inlined script (`src/scripts/site.js`) and two tiny inline scripts that run before first paint.
 - **Plain CSS** with custom properties: `src/styles/global.css`. No Tailwind, no CSS-in-JS.
-- **Fonts** self-hosted as Latin-subset WOFF2 (Caslon 25 KB, Hanken variable 31 KB) in `public/fonts/`, preloaded. No requests to Google.
-- **Logo** inlined as SVG from `brand/logo/` via Vite `?raw` imports, so the film filter and the lit crossbar render and the letters inherit `currentColor`.
+- **Fonts** self-hosted as Latin-subset WOFF2 in `public/fonts/` (about 115 KB in all): Courier Prime regular, bold and italic (the two upright weights are preloaded), Permanent Marker, Caveat. No requests to Google.
+- **Texture** generated, not photographed: paper grain and fibers are SVG `feTurbulence` noise in CSS data URIs; stamp edges use one shared SVG filter (`#rough`, in `Base.astro`).
+- **Logo** inlined as SVG from `brand/logo/` via Vite `?raw` imports (`logo-mono.svg` on paper; `logo-film.svg` on the dark card in Production notes).
 
 ## Files
 ```
 brand/                 logo source, fonts + licenses, logo build scripts
 docs/                  spec and guides
-public/                served as-is: fonts, grain.png, favicon.svg
+public/                served as-is: fonts, favicon.svg
 src/data/              site.json, productions.json, resume.json  ← the content
-src/components/        Header, Logo, Ident, EndCredits
-src/layouts/Base.astro page shell: head, room light, grain, letterbox, scripts
-src/pages/             index, shows/[slug], about, resume, colophon (Production notes), 404
-src/scripts/site.js    the room's behaviour
+src/components/        Header, Logo, Ident (opening slate), Slate, Stamp, EndCredits
+src/layouts/Base.astro page shell: head, #rough filter, the sheet, scripts
+src/pages/             index (call sheet), shows/[slug], about (crew file), resume, colophon (Production notes), 404
+src/scripts/site.js    stamps, page changes, trailers
 src/styles/global.css  tokens + every style
 ```
 
-## Behaviour (all progressive: with JS off, the site still works)
+## Behaviour (all progressive: with JS off, the site works and the stamps are already down)
 | Feature | How |
 |---|---|
-| Opening ident | `Ident.astro`. An inline script decides before paint: shown only if not seen this session (`sessionStorage['shp-ident']`) and not reduced motion. CSS keyframes run the build order (focus pull → stems draw down via `clip-path` → H + "ours" → crossbar "lamp on" → PICTURES). It then waits: an Enter button fades in at 2.6 s (focused on pointer devices). Click or tap anywhere, Enter, Space or Esc enters; scrolling doesn't. While it's up, page scroll is locked and the rest of the page is `inert`. Clips in `site.json` `reel` play muted behind the logo, one at a time with a 1.2 s crossfade every 6 s, under a dark vignette; they only load when the opening is shown and are unloaded on entry. Home page only, so direct links to other pages are never blocked. |
-| Letterbox between pages | `site.js` intercepts same-origin link clicks, adds `lb-closing` (bars scale in, 520 ms), sets a session flag, then navigates. The next page's head script sees the flag, starts with `lb-closed`, and `site.js` removes it so the bars open. Skipped for new-tab clicks, downloads, same-page anchors and reduced motion; cleared on back-forward cache restores. |
-| House lights / show light | `.room-light` (amber, top of page) and `.screen-light` (radial gradient of `--accent`). Show pages set `--accent` on `<html>` and `data-screen="on"`; `site.js` then adds `lights-down` + `screen-on` so the room dims into the show's color over 900 ms. Programme rows set `--accent` and the light position on hover/focus. |
-| Title over poster | The show title crosses into the poster only when `poster` is set (`.has-poster` on the grid, 1024 px and up). Placeholder title cards get no overlap. |
-| Trailer on hover | Any `.poster-frame[data-trailer]` with a `<video>` plays muted after a 300 ms held hover, only on fine pointers and never under reduced motion. |
-| End credits | `IntersectionObserver` adds `.rolling` once at 35% visibility. |
-| Grain | 160 px noise tile (`public/grain.png`), `mix-blend-mode: overlay` at 7%, moved in 8 steps per second. |
+| Opening slate | `Ident.astro`. An inline script decides before paint: shown only if not seen this session (`sessionStorage['shp-ident']`) and not reduced motion. The slate drops in (0.7 s) with its arm raised; an Enter button fades in at 0.9 s (focused on pointer devices). Click or tap anywhere, Enter, Space or Esc: the arm claps shut (110 ms), the slate shakes, and the overlay lifts away (0.7 s). Scrolling doesn't enter. While it's up, page scroll is locked and the rest of the page is `inert`. Clips in `site.json` `reel` play muted behind the slate, one at a time with a 1.2 s crossfade every 6 s; they only load when the opening is shown and are unloaded on entry. Home page only. |
+| Stamps | `Stamp.astro` renders `[data-stamp]`. With JS on they start hidden (`.js` class set before paint); an `IntersectionObserver` adds `.thunk` (scale 1.9 → 1, 260 ms) at 60% visibility, delayed until the opening slate lifts. No observer or reduced motion: all shown at once. |
+| Page changes | `site.js` intercepts same-origin link clicks to other pages: the sheet slides left and fades (260 ms), a session flag is set, then it navigates. The next page's head script sees the flag and adds `sheet-in` (sheet lands from below, 420 ms). Skipped for new-tab clicks, downloads, same-page anchors and reduced motion; cleared on back-forward cache restores. |
+| Programme rows | Linked rows: the title's `::after` covers the whole row, so the row is the link. Hover/focus swipes a highlighter (the show's `accent`, else `--highlight`) across the title and shows "→". |
+| Trailer on hover | A `.poster[data-trailer]` with a `<video>` plays muted after a 300 ms held hover, only on fine pointers and never under reduced motion. |
 
-Only `transform`, `opacity`, `filter` and `clip-path` are animated.
+Only `transform`, `opacity` and `background-size` are animated.
 
 ## Accessibility
-- Skip link, landmark elements, one `h1` per page, `aria-current` on the active nav link.
-- Visible 2 px amber focus ring everywhere (`:focus-visible`).
-- Text contrast ≥ 4.5:1 (`--faint` is for rules only; closed-door text uses `--closed`, 4.8:1).
-- `prefers-reduced-motion`: no ident, no letterbox, static grain and title-card glow, credits shown still, 150 ms fades only.
+- Skip link, landmark elements, one `h1` per page, `aria-current` on the active nav link (circled in blue pencil).
+- Visible 2 px blue-pencil focus ring everywhere (`:focus-visible`).
+- Text contrast on paper: ink 13.6:1, second ink 7.1:1, labels 5.6:1, stamp red 5.6:1, blue pencil 6.6:1. Highlighter is decoration behind ink.
+- Slates are `role="img"` with a plain-language label; decorative tape is hidden from screen readers.
+- `prefers-reduced-motion`: no opening slate, stamps already down, no sheet slides.
 - Nav links stay visible at every width (no hamburger, by decision); they fit down to 320 px.
 
-## Test results (December 20, 2026, Chromium 1243 via Playwright, against `npm run preview`)
+## Test results (December 20, 2026, after the paperwork redesign; Chromium 1243 via Playwright, against `npm run preview`)
 - **Layout:** 6 routes × 14 sizes (320 px phone to 2560 px desktop, incl. iPhone SE/15/16 Pro Max, Galaxy S, Pixel 7, iPad mini, iPad Pro landscape, 1280/1366/1536 laptops, 1920/2560 desktops, phone landscape) = 84 checks. No horizontal overflow, no element past the right edge, all nav links on screen, no tap targets under 24 px tall.
 - **Console:** no errors (the only 404 logged is the deliberate missing-page test, which correctly serves `404.html`).
-- **Keyboard:** Tab order is skip link → logo → About → Résumé → Contact → first show; focus ring visible on each.
-- **Reduced motion:** ident hidden, grain animation `none`.
-- **Opening (click to enter):** still up after 7 s, Enter focused, scrolling doesn't dismiss it, click and Enter key both enter, inert removed afterwards, not shown on reload or on the résumé page, hidden under reduced motion; test reel clips load and crossfade.
-- **Lighthouse 12.8 (mobile and desktop presets; home, show page, résumé, About, Production notes):** Performance 100, Accessibility 100 (after the contrast fix), Best Practices 100, SEO 100. LCP 1.5 s on simulated mobile, 0.4 s desktop; CLS 0; TBT 0 ms.
+- **Keyboard:** Tab order is skip link → logo → About → Résumé → Contact → first show → footer links; focus ring visible on each.
+- **Reduced motion:** opening hidden, every stamp visible.
+- **Opening (click to enter):** still up after 7 s, Enter focused, scrolling doesn't dismiss it, click and Enter key both enter, inert removed afterwards, not shown on reload or on the résumé page, hidden under reduced motion.
+- **Lighthouse 12.8 (mobile and desktop presets; home, show page, résumé, Production notes):** Accessibility 100, Best Practices 100, SEO 100 everywhere. Performance 100 on desktop; 98–100 on simulated mobile (the handwriting fonts arrive after first paint: LCP 1.4–2.0 s, CLS ≤ 0.023). TBT 0 ms.
 - **Not tested here:** Safari / WebKit (not installable in the build environment) and Firefox. Use `docs/IPHONE-CHECK.md` on a real iPhone before launch.
 
 ## Known limits

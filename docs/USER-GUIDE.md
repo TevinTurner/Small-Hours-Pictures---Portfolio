@@ -34,7 +34,7 @@ What each line does:
 | `title` | The show's title |
 | `status` | Where it appears: `now-showing`, `coming-soon`, `post-production` or `workshop`. **Now Showing** appears on the home page by itself the moment one show has `now-showing`. |
 | `pitch` | One line. Say what it is the way you'd tell a friend. |
-| `accent` | The show's one color, picked from its poster. The room dims into this color on the show's page. Keep it light enough to read on black. |
+| `accent` | The show's one color, picked from its poster. It's the highlighter that swipes across the show's title on the call sheet. Pick a light, bright color (black text sits on top of it). |
 | `poster` | Path to the poster image, e.g. `"/shows/first-light/poster.webp"`. While it's `null`, the page shows the typographic title card. |
 | `posterShape` | Optional. Set to `"vertical"` for 9:16 key art instead of 2:3. |
 | `posterAlt` | A plain description of what's in the poster, for screen readers. |
@@ -46,7 +46,7 @@ What each line does:
 
 ### Adding the first real episode, step by step
 1. Put the poster in `public/shows/<slug>/poster.webp` (WebP, about 1200 px tall, under 300 KB).
-2. In `productions.json`, set `poster`, `posterAlt` and `accent`.
+2. In `productions.json`, set `poster`, `posterAlt` and `accent`. The poster replaces the slate on the show page and is taped to the page.
 3. Update the episode: give it a `title`, `runtime`, set `status` to `"released"`, and write the `made` note.
 4. Change the show's `status` to `"now-showing"`.
 5. Run `npm run dev` and look at it. Then commit and push; Vercel updates the site.
@@ -67,17 +67,17 @@ LinkedIn is filled in (your choice, December 20, 2026); email stays off the site
 - `linkedin` etc.: the full `https://` link.
 - `resumePdf`: put the PDF in `public/` (e.g. `public/tevin-turner-resume.pdf`) and set `"/tevin-turner-resume.pdf"`. A **Download PDF** link appears on the Résumé page.
 
-The home page sentence is `sentence` in the same file. The part after ", and " is set in amber italic.
+The home page sentence is `sentence` in the same file. The part after ", and " is written over in red marker. The blue-pencil note under it is `note` (e.g. `"first episode coming soon"`); leave it empty to hide it.
 
 ## Opening reel: `reel` in `src/data/site.json`
 
-The home page opens with the logo and an **Enter** button, once per visit. To play clips behind the logo, put short muted MP4s in `public/reel/` and list them:
+The home page opens with a clapperboard and an **Enter** button, once per visit. Enter claps the slate and lifts it away. To play clips behind the slate, put short muted MP4s in `public/reel/` and list them:
 
 ```json
 "reel": ["/reel/ep1-cold-open.mp4", "/reel/ep1-rooftop.mp4"]
 ```
 
-Keep each clip 5 to 8 seconds, vertical or horizontal, under 2 MB (they're dimmed, so 720p is plenty). They play one at a time with a slow crossfade. With an empty list, the opening shows the logo alone. On iPhones in Low Power Mode, Safari won't autoplay video, so the logo shows on a dark background instead.
+Keep each clip 5 to 8 seconds, vertical or horizontal, under 2 MB (they're dimmed, so 720p is plenty). They play one at a time with a slow crossfade. With an empty list, the opening shows the slate on its own. On iPhones in Low Power Mode, Safari won't autoplay video, so the slate shows on the dark desk instead.
 
 ## Résumé: `src/data/resume.json`
 

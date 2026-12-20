@@ -16,4 +16,4 @@ npm run build      # outputs the finished site to dist/
 - **Design decisions:** [docs/design-spec.md](docs/design-spec.md) · logo rules: [brand/README.md](brand/README.md)
 - **Before going live:** [docs/IPHONE-CHECK.md](docs/IPHONE-CHECK.md)
 
-Fonts: Libre Caslon Display and Hanken Grotesk, both SIL Open Font License 1.1 (licenses in `brand/fonts/`).
+Fonts: Courier Prime and Caveat (SIL Open Font License 1.1) and Permanent Marker (Apache License 2.0) on the site; Libre Caslon Display in the logo. Licenses in `brand/fonts/`.

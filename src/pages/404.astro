@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import Stamp from '../components/Stamp.astro';
 ---
 <Base title="Reel not found">
-  <div class="lost">
-    <div>
-      <p class="credit-caps">Error 404</p>
-      <h1 class="display">Reel not found.</h1>
-      <p class="meta">This page isn't on the programme. <a href="/">Back to the lobby</a></p>
-    </div>
+  <div class="lost wrap">
+    <Stamp text="Missing" tilt={-8} />
+    <h1>Reel not found.</h1>
+    <p class="meta">This page isn't on the call sheet. <a href="/">Back to the programme</a></p>
   </div>
 </Base>

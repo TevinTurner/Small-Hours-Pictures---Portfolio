@@ -1,0 +1,6 @@
+---
+// A rubber stamp. tone 'red' for live work, 'ink' for closed doors. It thunks down once when it comes into view.
+interface Props { text: string; tone?: 'red' | 'ink'; tilt?: number; class?: string }
+const { text, tone = 'red', tilt = -5, class: extra } = Astro.props;
+---
+<span class:list={['stamp', { ink: tone === 'ink' }, extra]} style={`--tilt:${tilt}deg`} data-stamp>{text}</span>

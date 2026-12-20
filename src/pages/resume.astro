@@ -6,9 +6,9 @@ const c = site.contact;
 ---
 <Base title="Résumé" description={`${site.credit}: résumé.`}>
   <div class="resume wrap">
-    <div class="resume-inner">
-      <p class="credit-caps">Résumé</p>
-      <h1 class="display">{site.credit}</h1>
+    <div>
+      <p class="label" style="margin-top: 40px">Résumé</p>
+      <h1>{site.credit}</h1>
       <p class="lede">{cv.headline}</p>
       <div class="resume-actions">
         {site.resumePdf && <a href={site.resumePdf} download>Download PDF</a>}
@@ -17,7 +17,7 @@ const c = site.contact;
       </div>
 
       <section aria-labelledby="skl">
-        <h2 id="skl" class="credit-caps">Skills</h2>
+        <h2 id="skl" class="spaced">Skills</h2>
         {cv.skills.map((s) => (
           <div class="row">
             <h3 class="row-title">{s.group}</h3>
@@ -27,7 +27,7 @@ const c = site.contact;
       </section>
 
       <section aria-labelledby="exp">
-        <h2 id="exp" class="credit-caps">Experience</h2>
+        <h2 id="exp" class="spaced">Experience</h2>
         {cv.roles.map((r) => (
           <div class="row">
             <h3 class="row-title">{r.title}</h3>
@@ -38,7 +38,7 @@ const c = site.contact;
       </section>
 
       <section aria-labelledby="edu">
-        <h2 id="edu" class="credit-caps">Education</h2>
+        <h2 id="edu" class="spaced">Education</h2>
         {cv.education.map((e) => (
           <div class="row">
             <h3 class="row-title">{e.school}</h3>
