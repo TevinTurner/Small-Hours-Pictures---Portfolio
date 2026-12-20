@@ -42,7 +42,7 @@ What each line does:
 | `credits` | Real credits only. Add a line per role. |
 | `episodes` | One line per episode, in order. |
 
-**Episode fields:** `title`, `runtime` (e.g. `"2:41"`), `status` (`in-production`, `in-edit` or `released`), `video` (path to the episode file, for later), and `made`, the short "how it was made" note that opens under the episode.
+**Episode fields:** `title`, `runtime` (e.g. `"2:41"`), `status` (`in-production`, `in-edit` or `released`), `video` (path to the episode file, for later), and `made`, the short "how it was made" note that opens under the episode. See `docs/PROJECT-NOTES-TEMPLATE.md` for how to write it.
 
 ### Adding the first real episode, step by step
 1. Put the poster in `public/shows/<slug>/poster.webp` (WebP, about 1200 px tall, under 300 KB).
