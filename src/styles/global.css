@@ -143,7 +143,7 @@ main { flex: 1; position: relative; }
 /* ==========================================================================
    Header and footer
    ========================================================================== */
-.site-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding-top: clamp(20px, 4vw, 40px); }
+.site-head { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding-top: clamp(20px, 4vw, 40px); }
 .site-head .home { display: block; width: clamp(108px, 13vw, 150px); min-width: 0; padding: 4px 0; color: var(--ink); }
 .site-head .home svg { width: 100%; height: auto; }
 .nav { display: flex; gap: clamp(14px, 2.6vw, 30px); }
@@ -157,6 +157,33 @@ main { flex: 1; position: relative; }
 .nav a[aria-current="page"]::after { /* circled in blue pencil */
   content: ""; position: absolute; inset: -2px -12px; border: 2px solid var(--pencil);
   border-radius: 52% 48% 55% 45% / 60% 50% 50% 40%; transform: rotate(-3deg); opacity: .85;
+}
+
+/* phones: the links fold into a menu that drops down like a sheet of paper (JS only; without it they stay visible) */
+.menu-btn { display: none; }
+@media (max-width: 760px) {
+  .js .menu-btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; margin-right: -12px;
+    font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink); background: none; border: 0; cursor: pointer;
+  }
+  .menu-icon { display: grid; gap: 5px; width: 24px; }
+  .menu-icon i { display: block; height: 2px; background: currentColor; border-radius: 2px; transition: transform 200ms var(--ease), opacity 200ms var(--ease); }
+  .menu-icon i:nth-child(2) { width: 80%; }
+  .menu-open .menu-icon i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-open .menu-icon i:nth-child(2) { opacity: 0; }
+  .menu-open .menu-icon i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .js .nav {
+    position: absolute; top: calc(100% + 10px); left: var(--margin); right: var(--margin);
+    flex-direction: column; gap: 0; padding: 8px 20px;
+    background: var(--paper) var(--grain); border: 2px solid var(--rule); box-shadow: 0 14px 28px rgb(0 0 0 / .28);
+    transform-origin: top; transform: translateY(-10px) rotate(-.6deg); opacity: 0; visibility: hidden;
+    transition: transform 240ms var(--ease), opacity 200ms var(--ease), visibility 0s 240ms;
+  }
+  .js .menu-open .nav { transform: none; opacity: 1; visibility: visible; transition: transform 240ms var(--ease), opacity 200ms var(--ease); }
+  .js .nav a { font-size: 20px; letter-spacing: .1em; padding: 14px 0; border-top: 1px solid rgb(29 27 23 / .25); text-decoration: none; }
+  .js .nav a:first-child { border-top: 0; }
+  .js .nav a[aria-current="page"]::after { inset: 8px auto 8px -10px; width: calc(100% + 20px); max-width: 9em; }
 }
 
 .site-foot { margin-top: var(--s7); padding-bottom: clamp(24px, 4vw, 48px); }

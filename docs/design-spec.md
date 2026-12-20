@@ -54,7 +54,7 @@ Source: One Page Love MCP (searched December 20, 2026). Recent (recent.design) l
 
 **Now Showing** stays hidden until it has its first finished series. Then it appears above Coming Soon automatically, driven by the data file.
 
-**Always visible, top right on every page:** About · Résumé · Contact. That's the recruiter's one click. No hamburger menu on any size (your decision, December 20, 2026): on phones the three links stay visible in small spaced capitals and fit down to 320 px wide. Add a menu only if the nav ever grows past five links. Contact is a plain `mailto:` link plus whichever profiles you give me. No form, no back end.
+**Top right on every page:** Projects · About · Résumé · Contact. On tablets and computers the links are always visible. On phones (up to 760 px) they fold into a hamburger **Menu** button that drops a paper sheet with the links (your decision, December 20, 2026, replacing the earlier always-visible phone nav). Contact is a plain `mailto:` link plus whichever profiles you give me. No form, no back end.
 
 **Footer:** end credits. A short, slow, centred roll: Directed by Tevin Turner · Small Hours Pictures · year · contact links. It rolls once when it scrolls into view, then stays still.
 

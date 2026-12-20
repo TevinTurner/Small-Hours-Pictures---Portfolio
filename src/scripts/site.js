@@ -77,3 +77,25 @@ if (homeSlate && !reduce.matches && 'IntersectionObserver' in window) {
   }, { threshold: 0.5 });
   io.observe(homeSlate);
 }
+
+/* ---------- phone menu: drops down like a sheet; Esc, a tap outside or a link closes it ---------- */
+const head = document.querySelector('.site-head');
+const menuBtn = head && head.querySelector('.menu-btn');
+if (menuBtn) {
+  const word = menuBtn.querySelector('.menu-word');
+  const setOpen = (open, refocus) => {
+    head.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    word.textContent = open ? 'Close' : 'Menu';
+    if (!open && refocus) menuBtn.focus();
+  };
+  menuBtn.addEventListener('click', () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && head.classList.contains('menu-open')) setOpen(false, true);
+  });
+  document.addEventListener('click', (e) => {
+    if (head.classList.contains('menu-open') && !head.contains(e.target)) setOpen(false);
+  });
+  head.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+}

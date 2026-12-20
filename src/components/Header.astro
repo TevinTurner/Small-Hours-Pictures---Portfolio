@@ -10,7 +10,10 @@ const links = [
 ---
 <header class="site-head wrap">
   <a class="home" href="/" aria-label="Small Hours Pictures, home"><Logo id="head" variant="mono" /></a>
-  <nav class="nav" aria-label="Main">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-word">Menu</span>
+  </button>
+  <nav class="nav" id="site-nav" aria-label="Main">
     {links.map((l) => (
       <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
     ))}

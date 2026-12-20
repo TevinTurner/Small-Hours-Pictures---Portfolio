@@ -38,7 +38,7 @@ Only `transform`, `opacity` and `background-size` are animated.
 - Text contrast on paper: ink 13.6:1, second ink 7.1:1, labels 5.6:1, stamp red 5.6:1, blue pencil 6.6:1. Highlighter is decoration behind ink.
 - Slates are `role="img"` with a plain-language label; decorative tape is hidden from screen readers.
 - `prefers-reduced-motion`: no opening slate, stamps already down, no sheet slides.
-- Nav links stay visible at every width (no hamburger, by decision); they fit down to 320 px.
+- Up to 760 px wide, the nav folds into a **Menu** button (hamburger icon plus the word). It drops a paper sheet with the links; `aria-expanded` and `aria-controls` are set; Esc closes it and returns focus to the button; a tap outside or on a link also closes it. Without JavaScript the links stay visible. From 761 px up the links are always visible.
 
 ## Test results (December 20, 2026, after the paperwork redesign; Chromium 1243 via Playwright, against `npm run preview`)
 - **Layout:** 6 routes × 14 sizes (320 px phone to 2560 px desktop, incl. iPhone SE/15/16 Pro Max, Galaxy S, Pixel 7, iPad mini, iPad Pro landscape, 1280/1366/1536 laptops, 1920/2560 desktops, phone landscape) = 84 checks. No horizontal overflow, no element past the right edge, all nav links on screen, no tap targets under 24 px tall.

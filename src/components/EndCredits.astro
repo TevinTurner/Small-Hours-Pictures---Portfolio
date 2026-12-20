@@ -14,7 +14,7 @@ const links = [
   <div class="form">
     <div class="form-row">
       <div class="cell"><span class="label">A production of</span><b>{site.studio}</b></div>
-      <div class="cell"><span class="label">Made by</span><b>{site.credit}</b></div>
+      <div class="cell"><span class="label">Written, directed, and built by</span><b>{site.credit}</b></div>
       <div class="cell"><span class="label">Find me</span><b>{links.length ? links.map((l, i) => (<>{i > 0 && ' · '}<a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a></>)) : 'Soon'}</b></div>
       <div class="cell"><span class="label">How it was made</span><b><a href="/colophon">Production notes</a></b></div>
     </div>

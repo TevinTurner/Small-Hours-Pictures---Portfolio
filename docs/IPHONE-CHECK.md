@@ -8,7 +8,7 @@ The automated tests ran Chrome's engine. iPhones use Safari's, so check these by
 4. **Tap "Production No. 001."** The page slides off and the show page lands, with a taped "Poster coming soon" sheet. Tap "← Back to the projects": you land on the projects list.
 5. **On the show page,** tap "How it was made": it opens and closes.
 6. **Rotate the phone** to landscape and back: nothing spills off the side.
-7. **About, Résumé, Contact** in the header all fit on one line and work. The page you're on is circled in blue pencil.
+7. **Tap Menu** (top right): a paper sheet drops down with Projects, About, Résumé and Contact, and the button changes to Close. The page you're on is circled in blue pencil. Tap outside the sheet: it closes.
 8. **Scroll the home page:** each stamp lands once as it comes into view.
 9. **Settings → Accessibility → Motion → Reduce Motion: on.** Reload in a new tab: no slate, stamps already down, everything readable. Turn it back off.
 10. **Back button** after visiting a show: you land on the home page, fully visible.
