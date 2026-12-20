@@ -4,7 +4,7 @@ How to get the site running on your computer, open it in VS Code, and put it onl
 
 ## 1. What you need (once)
 
-- **Node.js 22 or newer.** Download the LTS version from nodejs.org and install it. Check it worked: open a terminal and run `node -v`.
+- **Node.js 22.23.4 or newer** (Astro 7 needs at least this). Download the current LTS installer from nodejs.org and install it. Check it worked: open a terminal and run `node -v`. If it shows an older version (for example v22.14.0), `npm install` prints `EBADENGINE` warnings: install the newer Node, then run `npm install` again.
 - **VS Code**, from code.visualstudio.com.
 - Optional: the **Astro** extension for VS Code (search "Astro" in the Extensions panel). It colors the `.astro` files properly.
 
@@ -31,6 +31,9 @@ npm run dev
 Open http://localhost:4321 in your browser. The page reloads by itself every time you save a file. Stop it with `Ctrl + C`.
 
 To see the opening ident again, open the site in a new tab or a private window (it plays once per visit).
+
+### About the `npm audit` warning
+`npm install` reports 4 moderate issues in `css-what`, a library used by the SVG optimizer that Astro runs while building. They only matter when processing untrusted CSS or SVG during the build, and none of that code is sent to visitors: the live site is plain HTML and CSS. **Don't run `npm audit fix --force`.** It would downgrade Astro from 7 to 5 and break the site. The issue goes away when Astro updates that dependency; `npm update` picks it up then.
 
 ## 4. Build the finished site
 
