@@ -102,9 +102,47 @@ pic_size = 12.5
 _, w0 = text_path(hanken, "PICTURES", pic_size, 0, 0, tracking=0)
 track = ((x_end - x_start) - w0) / 7 / pic_size * 1000   # spread over the 7 gaps
 pic_d, pic_w = text_path(hanken, "PICTURES", pic_size, 0, 0, tracking=track)
-body = f'<path fill="currentColor" fill-rule="evenodd" d="{d}"/>'
-body += f'<path fill="currentColor" transform="translate({x_start:.1f} {pic_y:.1f})" d="{pic_d}"/>'
-open(os.path.join(OUT, "logo.svg"), "w").write(svg(W, Ht, body, "Small Hours Pictures"))
+pic = f'<path fill="currentColor" transform="translate({x_start:.1f} {pic_y:.1f})" d="{pic_d}"/>'
+# the one lit stroke: the H's crossbar, a light left on in the small hours
+BAR_GROW = 4   # a touch heavier than Caslon's hairline so it can carry the light
+lit = box(c1 + w/2 - 1, yb + BAR_Y[0] - BAR_GROW, c2 - w/2 + 1, yb + BAR_Y[1] + BAR_GROW)
+dark = g.difference(box(c1 + w/2 - 1, yb + BAR_Y[0] - BAR_GROW - 1, c2 - w/2 + 1, yb + BAR_Y[1] + BAR_GROW + 1))
+d_dark = to_svg_d(dark, S, ox, oy); d_lit = to_svg_d(lit, S, ox, oy)
+LIT = "#F2C987"
+mono = f'<path fill="currentColor" fill-rule="evenodd" d="{d}"/>' + pic
+two = (f'<path fill="currentColor" fill-rule="evenodd" d="{d_dark}"/>'
+       f'<path class="lit" fill="{LIT}" d="{d_lit}"/>' + pic)
+open(os.path.join(OUT, "logo.svg"), "w").write(svg(W, Ht, two, "Small Hours Pictures"))
+open(os.path.join(OUT, "logo-mono.svg"), "w").write(svg(W, Ht, mono, "Small Hours Pictures"))
+FILTERS = """<defs>
+<filter id="print" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceGraphic" operator="dilate" radius="0.12" result="fat"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="edge"/>
+  <feDisplacementMap in="fat" in2="edge" scale="0.55" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+  <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="3" result="grain"/>
+  <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.28 1.04" result="density"/>
+  <feComposite in="rough" in2="density" operator="in" result="printed"/>
+  <feGaussianBlur in="fat" stdDeviation="2.2" result="b1"/>
+  <feFlood flood-color="#E0924A" flood-opacity="0.55"/><feComposite in2="b1" operator="in" result="halo"/>
+  <feGaussianBlur in="fat" stdDeviation="0.6" result="b2"/>
+  <feFlood flood-color="#F6D9A3" flood-opacity="0.5"/><feComposite in2="b2" operator="in" result="bloom"/>
+  <feMerge><feMergeNode in="halo"/><feMergeNode in="bloom"/><feMergeNode in="printed"/></feMerge>
+</filter>
+<filter id="lamp" x="-80%" y="-1500%" width="260%" height="3100%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceGraphic" operator="dilate" radius="1.2" result="lampfat"/>
+  <feGaussianBlur in="lampfat" stdDeviation="8" result="room"/>
+  <feComponentTransfer in="room" result="roomA"><feFuncA type="linear" slope="1.5"/></feComponentTransfer>
+  <feFlood flood-color="#C9894A" flood-opacity="0.7"/><feComposite in2="roomA" operator="in" result="spill"/>
+  <feGaussianBlur in="lampfat" stdDeviation="2.6" result="wide"/>
+  <feComponentTransfer in="wide" result="wideA"><feFuncA type="linear" slope="1.5"/></feComponentTransfer>
+  <feFlood flood-color="#EFA55A" flood-opacity="0.75"/><feComposite in2="wideA" operator="in" result="halo"/>
+  <feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="near"/>
+  <feFlood flood-color="#FFE7B8" flood-opacity="1"/><feComposite in2="near" operator="in" result="core"/>
+  <feMerge><feMergeNode in="spill"/><feMergeNode in="halo"/><feMergeNode in="core"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter></defs>"""
+film = (FILTERS + f'<g filter="url(#print)"><path fill="currentColor" fill-rule="evenodd" d="{d_dark}"/>{pic}</g>'
+        f'<path class="lit" filter="url(#lamp)" fill="{LIT}" d="{d_lit}"/>')
+open(os.path.join(OUT, "logo-film.svg"), "w").write(svg(W, Ht, film, "Small Hours Pictures"))
 open(os.path.join(OUT, "wordmark.svg"), "w").write(svg(W, Ht, f'<path fill="currentColor" fill-rule="evenodd" d="{d}"/>', "Small Hours"))
 
 # the ligature alone: two tall l-stems that become an H. Icon, favicon, header.
