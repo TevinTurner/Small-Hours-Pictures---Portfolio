@@ -61,7 +61,7 @@ When the first series has a name, change `title`, `pitch` and (if you want a nic
 "resumePdf": ""
 ```
 
-Fill in what you want public. Anything left empty simply doesn't appear. Until at least one is filled in, the About page says "Contact details are on their way." The repo is public on GitHub, so whatever you put here is public too.
+LinkedIn is filled in (your choice, December 20, 2026); email stays off the site. Fill in anything else you want public. Anything left empty simply doesn't appear. Until at least one is filled in, the About page says "Contact details are on their way." The repo is public on GitHub, so whatever you put here is public too.
 
 - `email`: just the address, e.g. `"hello@yourdomain.com"`. Consider a studio address instead of your personal one.
 - `linkedin` etc.: the full `https://` link.
