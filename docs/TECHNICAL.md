@@ -22,7 +22,7 @@ src/styles/global.css  tokens + every style
 ## Behaviour (all progressive: with JS off, the site still works)
 | Feature | How |
 |---|---|
-| Opening ident | `Ident.astro`. An inline script decides before paint: shown only if not seen this session (`sessionStorage['shp-ident']`) and not reduced motion. CSS keyframes run the build order (focus pull → stems draw down via `clip-path` → H + "ours" → crossbar "lamp on" → PICTURES). Any key, click, scroll or touch skips; it ends by itself at 3.4 s. |
+| Opening ident | `Ident.astro`. An inline script decides before paint: shown only if not seen this session (`sessionStorage['shp-ident']`) and not reduced motion. CSS keyframes run the build order (focus pull → stems draw down via `clip-path` → H + "ours" → crossbar "lamp on" → PICTURES). It then waits: an Enter button fades in at 2.6 s (focused on pointer devices). Click or tap anywhere, Enter, Space or Esc enters; scrolling doesn't. While it's up, page scroll is locked and the rest of the page is `inert`. Clips in `site.json` `reel` play muted behind the logo, one at a time with a 1.2 s crossfade every 6 s, under a dark vignette; they only load when the opening is shown and are unloaded on entry. Home page only, so direct links to other pages are never blocked. |
 | Letterbox between pages | `site.js` intercepts same-origin link clicks, adds `lb-closing` (bars scale in, 520 ms), sets a session flag, then navigates. The next page's head script sees the flag, starts with `lb-closed`, and `site.js` removes it so the bars open. Skipped for new-tab clicks, downloads, same-page anchors and reduced motion; cleared on back-forward cache restores. |
 | House lights / show light | `.room-light` (amber, top of page) and `.screen-light` (radial gradient of `--accent`). Show pages set `--accent` on `<html>` and `data-screen="on"`; `site.js` then adds `lights-down` + `screen-on` so the room dims into the show's color over 900 ms. Programme rows set `--accent` and the light position on hover/focus. |
 | Title over poster | The show title crosses into the poster only when `poster` is set (`.has-poster` on the grid, 1024 px and up). Placeholder title cards get no overlap. |
@@ -44,7 +44,7 @@ Only `transform`, `opacity`, `filter` and `clip-path` are animated.
 - **Console:** no errors (the only 404 logged is the deliberate missing-page test, which correctly serves `404.html`).
 - **Keyboard:** Tab order is skip link → logo → About → Résumé → Contact → first show; focus ring visible on each.
 - **Reduced motion:** ident hidden, grain animation `none`.
-- **Ident:** shows on first visit, skips on a key press, doesn't show again on reload in the same session.
+- **Opening (click to enter):** still up after 7 s, Enter focused, scrolling doesn't dismiss it, click and Enter key both enter, inert removed afterwards, not shown on reload or on the résumé page, hidden under reduced motion; test reel clips load and crossfade.
 - **Lighthouse 12.8 (mobile and desktop presets; home, show page, résumé, About, Production notes):** Performance 100, Accessibility 100 (after the contrast fix), Best Practices 100, SEO 100. LCP 1.5 s on simulated mobile, 0.4 s desktop; CLS 0; TBT 0 ms.
 - **Not tested here:** Safari / WebKit (not installable in the build environment) and Firefox. Use `docs/IPHONE-CHECK.md` on a real iPhone before launch.
 

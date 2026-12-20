@@ -69,6 +69,16 @@ LinkedIn is filled in (your choice, December 20, 2026); email stays off the site
 
 The home page sentence is `sentence` in the same file. The part after ", and " is set in amber italic.
 
+## Opening reel: `reel` in `src/data/site.json`
+
+The home page opens with the logo and an **Enter** button, once per visit. To play clips behind the logo, put short muted MP4s in `public/reel/` and list them:
+
+```json
+"reel": ["/reel/ep1-cold-open.mp4", "/reel/ep1-rooftop.mp4"]
+```
+
+Keep each clip 5 to 8 seconds, vertical or horizontal, under 2 MB (they're dimmed, so 720p is plenty). They play one at a time with a slow crossfade. With an empty list, the opening shows the logo alone. On iPhones in Low Power Mode, Safari won't autoplay video, so the logo shows on a dark background instead.
+
 ## Résumé: `src/data/resume.json`
 
 Copied from your master résumé. Edit roles, points, education and skills here. Keep every number with its own context (the 100% adoption is Relias; the 70% is Deloitte).

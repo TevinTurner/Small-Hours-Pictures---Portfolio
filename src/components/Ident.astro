@@ -1,14 +1,23 @@
 ---
-// The opening ident: the logo builds itself. Shown once per visit, skippable, never under reduced motion.
+// The opening: the logo builds itself, then waits for the visitor to enter.
+// Home page only, once per browser session, never under reduced motion.
+// Clips listed in site.json "reel" fade in and out behind the logo while it waits.
 import raw from '../../brand/logo/ident.svg?raw';
+import site from '../data/site.json';
+const reel: string[] = (site as { reel?: string[] }).reel ?? [];
 const svg = raw
   .replace(/id="print"/g, 'id="print-ident"').replace(/url\(#print\)/g, 'url(#print-ident)')
   .replace(/id="lamp"/g, 'id="lamp-ident"').replace(/url\(#lamp\)/g, 'url(#lamp-ident)')
   .replace(/ width="\d+" height="\d+"/, '');
 ---
-<div class="ident" id="ident" hidden>
+<div class="ident" id="ident" role="dialog" aria-modal="true" aria-label="Small Hours Pictures" hidden>
+  {reel.length > 0 && (
+    <div class="reel" aria-hidden="true">
+      {reel.map((src) => <video data-src={src} muted playsinline loop preload="none"></video>)}
+    </div>
+  )}
   <Fragment set:html={svg} />
-  <p class="skip-hint credit-caps">Press any key to skip</p>
+  <button type="button" class="enter credit-caps" id="enter">Enter</button>
 </div>
 <script is:inline>
   // decide before first paint, so returning visitors never see a flash of it
@@ -18,20 +27,61 @@ const svg = raw
     var seen = false;
     try { seen = sessionStorage.getItem('shp-ident') === '1'; } catch (e) {}
     if (!el || reduce || seen) return;
+    var root = document.documentElement;
     el.hidden = false;
-    document.documentElement.classList.add('ident-on');
-    var finished = false;
-    function finish() {
-      if (finished) return; finished = true;
-      try { sessionStorage.setItem('shp-ident', '1'); } catch (e) {}
-      el.classList.add('done');
-      document.documentElement.classList.remove('ident-on');
-      document.documentElement.classList.remove('lights-down');
-      setTimeout(function () { el.hidden = true; }, 950);
-      ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (t) { window.removeEventListener(t, finish); });
+    root.classList.add('ident-on', 'lights-down');
+
+    // keep keyboard and screen readers inside the opening while it's up
+    var others = [].slice.call(document.body.children).filter(function (n) { return n !== el && n.tagName !== 'SCRIPT'; });
+    function setInert(on) { others.forEach(function (n) { on ? n.setAttribute('inert', '') : n.removeAttribute('inert'); }); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () {
+      others = [].slice.call(document.body.children).filter(function (n) { return n !== el && n.tagName !== 'SCRIPT'; });
+      if (!done) setInert(true);
+    }); else setInert(true);
+
+    var btn = document.getElementById('enter');
+    var done = false;
+    if (window.matchMedia('(hover: hover)').matches) setTimeout(function () { if (!done && btn) btn.focus({ preventScroll: true }); }, 2600);
+
+    // the reel: one clip at a time, crossfading
+    var clips = [].slice.call(el.querySelectorAll('.reel video'));
+    var i = 0, timer;
+    function show(n) {
+      clips.forEach(function (v, k) {
+        if (k === n) {
+          if (!v.src) v.src = v.getAttribute('data-src');
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+          v.classList.add('on');
+        } else {
+          v.classList.remove('on');
+          setTimeout(function () { if (!v.classList.contains('on')) v.pause(); }, 1300);
+        }
+      });
     }
-    document.documentElement.classList.add('lights-down');
-    ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (t) { window.addEventListener(t, finish, { passive: true }); });
-    setTimeout(finish, 3400);
+    if (clips.length) {
+      setTimeout(function () {
+        if (done) return;
+        show(0);
+        if (clips.length > 1) timer = setInterval(function () { i = (i + 1) % clips.length; show(i); }, 6000);
+      }, 1800);
+    }
+
+    function enter() {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('shp-ident', '1'); } catch (e) {}
+      clearInterval(timer);
+      el.classList.add('done');
+      root.classList.remove('ident-on', 'lights-down');
+      setInert(false);
+      setTimeout(function () {
+        el.hidden = true;
+        clips.forEach(function (v) { v.pause(); v.removeAttribute('src'); v.load(); });
+      }, 950);
+      el.removeEventListener('click', enter);
+      window.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); enter(); } }
+    el.addEventListener('click', enter);
+    window.addEventListener('keydown', onKey);
   })();
 </script>
