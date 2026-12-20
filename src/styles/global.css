@@ -373,18 +373,21 @@ html.lb-closing .letterbox::before, html.lb-closing .letterbox::after { transfor
 .resume-actions { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); margin-top: var(--s4); }
 .resume-actions a { border-bottom: 1px solid var(--ember); }
 .resume-actions a:hover { color: var(--house); }
+.resume h1 { margin-top: 12px; }
 .resume section { margin-top: var(--s6); }
-.resume h2 { margin-bottom: var(--s4); }
-.role { padding: var(--s4) 0; border-top: 1px solid rgb(110 99 86 / .5); }
-.role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--s4); }
-.role-title { font-family: var(--display); font-size: 24px; line-height: 1.2; }
+.resume h2 { margin-bottom: var(--s3); }
+/* one row style for skills, roles and schools */
+.row { padding: var(--s4) 0; border-top: 1px solid rgb(110 99 86 / .5); }
+.row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px var(--s4); }
+.row-title { font-family: var(--display); font-size: 24px; line-height: 1.2; }
+.row-date { white-space: nowrap; }
+.row-sub { margin: 4px 0 0; }
+.row-body { margin: var(--s2) 0 0; max-width: 62ch; }
 .role-org { color: var(--paper); font-weight: 500; }
-.role ul { margin: var(--s3) 0 0; padding-left: 1.1em; }
-.role li { margin-bottom: 8px; max-width: 62ch; }
-.role li::marker { color: var(--ember); }
-.edu, .skills { display: grid; gap: var(--s3); }
-.skills dt { font-weight: 500; }
-.skills dd { margin: 2px 0 var(--s3); color: var(--dim); max-width: 62ch; }
+.row ul { margin: var(--s3) 0 0; padding-left: 1.1em; }
+.row li { margin-bottom: 8px; max-width: 62ch; }
+.row li:last-child { margin-bottom: 0; }
+.row li::marker { color: var(--ember); }
 
 /* ==========================================================================
    End credits

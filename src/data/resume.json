@@ -8,10 +8,10 @@
       "place": "Raleigh, NC · Hybrid",
       "dates": "April 2026 – Present",
       "points": [
-        "Drives 9+ AI solutions from ambiguous request to 100% adoption across six Marketing teams as sole engineer, owning scoping, build, launch and training across content, social and sales enablement.",
-        "Built a Copilot Studio agent that gives every team visibility into work across the organization, to expose duplicated work and silo-driven slowdowns.",
-        "Supports 25–30 sales reps with 120 outreach briefs and expert-reviewed, opportunity-matched guides. Guide creation went from 45 minutes to 3 by connecting the Salesforce, Gong, 6sense and BigMarker APIs.",
-        "Built a derivative generator in Copilot Studio on a Power Automate backend, with structured JSON, prompt design and expert validation. Content and social production went from two hours to 15–20 minutes per piece."
+        "Drives 9+ AI solutions from ambiguous request to 100% adoption across six Marketing teams as the sole engineer, owning scoping, build, launch and training for content, social and sales enablement.",
+        "Gives every team visibility into work across the organization through a Copilot Studio agent built to expose duplicated work and silo-driven slowdowns.",
+        "Supports 25–30 sales reps with 120 outreach briefs and expert-reviewed, opportunity-matched guides, cutting guide creation from 45 minutes to 3 by connecting the Salesforce, Gong, 6sense and BigMarker APIs.",
+        "Cuts content and social production from two hours to 15–20 minutes per piece with a derivative generator built in Copilot Studio on a Power Automate backend, using structured JSON, prompt design and expert validation."
       ]
     },
     {
@@ -29,12 +29,29 @@
     }
   ],
   "education": [
-    { "school": "Auburn University", "degree": "B.S. in Computer Science", "year": "2021" },
-    { "school": "Emory & Henry College", "degree": "B.A. in Psychology", "year": "2016" }
+    {
+      "school": "Auburn University",
+      "degree": "B.S. in Computer Science",
+      "year": "2021"
+    },
+    {
+      "school": "Emory & Henry College",
+      "degree": "B.A. in Psychology",
+      "year": "2016"
+    }
   ],
   "skills": [
-    { "group": "Agent deployment", "items": "AI agents, LLMs, agent orchestration, Copilot Studio, Claude and GPT workflows, RAG, prompt engineering, human validation" },
-    { "group": "Customer delivery", "items": "Discovery, solutions architecture, implementation, proof of concept to adoption, training, measurable outcomes, reusable templates" },
-    { "group": "Integration", "items": "API integration, workflow automation, Power Apps, Power Automate, Power BI, Make.com, JSON, Salesforce, Gong, 6sense, BigMarker API, SharePoint, ServiceNow" }
+    {
+      "group": "Agent deployment",
+      "items": "AI agents, LLMs, agent orchestration, Copilot Studio, Claude and GPT workflows, RAG, prompt engineering, human validation"
+    },
+    {
+      "group": "Customer delivery",
+      "items": "Discovery, solutions architecture, implementation, proof of concept to adoption, training, measurable outcomes, reusable templates"
+    },
+    {
+      "group": "Integration",
+      "items": "API integration, workflow automation, Power Apps, Power Automate, Power BI, Make.com, JSON, Salesforce, Gong, 6sense, BigMarker, SharePoint, ServiceNow"
+    }
   ]
 }
