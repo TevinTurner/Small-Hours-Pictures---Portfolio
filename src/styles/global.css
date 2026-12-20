@@ -367,7 +367,7 @@ html.lb-closing .letterbox::before, html.lb-closing .letterbox::after { transfor
    Résumé: the one page with no atmosphere. Recruiters read it fast.
    ========================================================================== */
 .resume { padding-top: clamp(32px, 7vh, 88px); padding-bottom: var(--s7); }
-.resume-inner { max-width: 820px; }
+.resume-inner { max-width: 720px; }
 .resume h1 { font-size: clamp(40px, 5vw, 64px); }
 .resume .lede { font-size: 19px; margin-top: var(--s3); max-width: 36em; }
 .resume-actions { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); margin-top: var(--s4); }
@@ -378,14 +378,12 @@ html.lb-closing .letterbox::before, html.lb-closing .letterbox::after { transfor
 .resume h2 { margin-bottom: var(--s3); }
 /* one row style for skills, roles and schools */
 .row { padding: var(--s4) 0; border-top: 1px solid rgb(110 99 86 / .5); }
-.row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px var(--s4); }
 .row-title { font-family: var(--display); font-size: 24px; line-height: 1.2; }
-.row-date { white-space: nowrap; }
 .row-sub { margin: 4px 0 0; }
-.row-body { margin: var(--s2) 0 0; max-width: 62ch; }
+.row-body { margin: var(--s2) 0 0; }
 .role-org { color: var(--paper); font-weight: 500; }
 .row ul { margin: var(--s3) 0 0; padding-left: 1.1em; }
-.row li { margin-bottom: 8px; max-width: 62ch; }
+.row li { margin-bottom: 8px; }
 .row li:last-child { margin-bottom: 0; }
 .row li::marker { color: var(--ember); }
 

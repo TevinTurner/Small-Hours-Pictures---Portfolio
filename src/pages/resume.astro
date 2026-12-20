@@ -14,7 +14,6 @@ const c = site.contact;
         {site.resumePdf && <a href={site.resumePdf} download>Download PDF</a>}
         {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
         {c.linkedin && <a href={c.linkedin} rel="me noopener">LinkedIn</a>}
-        <a href="/about">About the studio</a>
       </div>
 
       <section aria-labelledby="skl">
@@ -31,11 +30,8 @@ const c = site.contact;
         <h2 id="exp" class="credit-caps">Experience</h2>
         {cv.roles.map((r) => (
           <div class="row">
-            <div class="row-head">
-              <h3 class="row-title">{r.title}</h3>
-              <span class="meta row-date">{r.dates}</span>
-            </div>
-            <p class="meta row-sub"><span class="role-org">{r.org}</span> · {r.place}</p>
+            <h3 class="row-title">{r.title}</h3>
+            <p class="meta row-sub"><span class="role-org">{r.org}</span> · {r.place} · <span class="nowrap">{r.dates}</span></p>
             <ul>{r.points.map((p) => <li>{p}</li>)}</ul>
           </div>
         ))}
@@ -45,11 +41,8 @@ const c = site.contact;
         <h2 id="edu" class="credit-caps">Education</h2>
         {cv.education.map((e) => (
           <div class="row">
-            <div class="row-head">
-              <h3 class="row-title">{e.school}</h3>
-              <span class="meta row-date">{e.year}</span>
-            </div>
-            <p class="meta row-sub">{e.degree}</p>
+            <h3 class="row-title">{e.school}</h3>
+            <p class="meta row-sub">{e.degree} · {e.year}</p>
           </div>
         ))}
       </section>
