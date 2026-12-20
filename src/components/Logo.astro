@@ -1,12 +1,17 @@
 ---
-// The house logo (printed on film, lit crossbar), inlined so its glow renders and it inherits color.
-import raw from '../../brand/logo/logo-film.svg?raw';
-interface Props { id?: string }
-const { id = 'head' } = Astro.props;
+// The logo, inlined so its glow renders and it inherits color.
+// variant: 'film' (house version: printed on film, lit crossbar) · 'clean' (lit crossbar) · 'mono' (one color)
+import film from '../../brand/logo/logo-film.svg?raw';
+import clean from '../../brand/logo/logo.svg?raw';
+import mono from '../../brand/logo/logo-mono.svg?raw';
+interface Props { id?: string; variant?: 'film' | 'clean' | 'mono'; label?: string }
+const { id = 'head', variant = 'film', label } = Astro.props;
+const raw = { film, clean, mono }[variant];
+const a11y = label ? `role="img" aria-label="${label}">` : 'aria-hidden="true" focusable="false">';
 const svg = raw
   .replace(/id="print"/g, `id="print-${id}"`).replace(/url\(#print\)/g, `url(#print-${id})`)
   .replace(/id="lamp"/g, `id="lamp-${id}"`).replace(/url\(#lamp\)/g, `url(#lamp-${id})`)
-  .replace(/role="img" aria-label="[^"]*"><title>[^<]*<\/title>/, 'aria-hidden="true" focusable="false">')
+  .replace(/role="img" aria-label="[^"]*"><title>[^<]*<\/title>/, a11y)
   .replace(/ width="\d+" height="\d+"/, '');
 ---
 <Fragment set:html={svg} />

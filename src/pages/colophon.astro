@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import site from '../data/site.json';
+
+const colors = [
+  { name: 'Projector black', hex: '#120D0A', role: 'The room. Brown-black, never blue.', ratio: '' },
+  { name: 'Paper', hex: '#EFE6D8', role: 'Titles and text', ratio: '15.6 : 1' },
+  { name: 'Dim', hex: '#A39684', role: 'Metadata, credits', ratio: '6.7 : 1' },
+  { name: 'House light', hex: '#F2C987', role: 'The one lit stroke, focus, the studio’s glow', ratio: '12.4 : 1' },
+  { name: 'Ember', hex: '#C9894A', role: 'The edge of the glow, underlines', ratio: '6.6 : 1' },
+];
+const motion = [
+  ['Opening ident', 'First visit only · about 3 s · any key skips it'],
+  ['House lights up', '1.2 s'],
+  ['Letterbox between pages', '0.6 s'],
+  ['Lights dim into a show', '0.9 s'],
+  ['Grain', '8 steps a second, never smooth'],
+  ['End credits', 'Roll once'],
+];
+const repo = 'https://github.com/TevinTurner/small-hours-pictures---portfolio';
+---
+<Base title="Production notes" description="How the Small Hours Pictures site was made: the logo, the type, the color and the motion.">
+  <article class="notes wrap">
+    <header class="notes-head">
+      <p class="credit-caps">Colophon</p>
+      <h1 class="display">Production notes</h1>
+      <p class="notes-lede">How this site was made, and why it looks the way it does.</p>
+    </header>
+
+    <section class="note" aria-labelledby="n-idea">
+      <p class="note-num credit-caps">01</p>
+      <div>
+        <h2 id="n-idea" class="note-title display">The idea: house lights</h2>
+        <p>The site is a small screening room after everyone's gone home. The house lights are low and warm. Open a show and they dim, and the show's own color comes up off the screen, the way a film lights the faces in a dark theater.</p>
+        <p class="rule">One rule decides everything: <em>the only light in the room comes from the work.</em></p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="n-logo">
+      <p class="note-num credit-caps">02</p>
+      <div>
+        <h2 id="n-logo" class="note-title display">The logo, built from the letters</h2>
+        <p>No image model, no icon. It's Libre Caslon Display, cut and rejoined in code from the font's real outlines.</p>
+        <ol class="build-steps">
+          <li>
+            <div class="step-art step-plain" aria-hidden="true"><span class="plain-small">Small</span><span class="plain-hours">Hours</span></div>
+            <p><span class="credit-caps">Set</span>"Small" over "Hours" in Caslon, as type.</p>
+          </li>
+          <li>
+            <div class="step-art"><Logo id="n2" variant="mono" label="The ligature: the l's of Small run down into the H of Hours" /></div>
+            <p><span class="credit-caps">Cut</span>The two l's in <em>Small</em> run straight down and become the two strokes of the <em>H</em>. "Pictures" is spaced to fit exactly between the S and the H.</p>
+          </li>
+          <li>
+            <div class="step-art"><Logo id="n3" variant="film" label="The finished logo, printed on film, with the H's crossbar lit amber" /></div>
+            <p><span class="credit-caps">Light</span>Printed on film: a little ink spread, rough edges, a warm glow. One stroke is lit: the H's crossbar, a light left on in the small hours.</p>
+          </li>
+        </ol>
+        <p class="meta">Made with Python (fontTools and Shapely). The script that draws it is in the <code>brand/tools</code> folder of the source.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="n-type">
+      <p class="note-num credit-caps">03</p>
+      <div>
+        <h2 id="n-type" class="note-title display">Type</h2>
+        <div class="specimens">
+          <div class="specimen">
+            <p class="spec-big display">Aa</p>
+            <p class="spec-name">Libre Caslon Display</p>
+            <p class="meta">Titles, set like title cards. A high-contrast Caslon with a film-poster elegance.</p>
+          </div>
+          <div class="specimen">
+            <p class="spec-big spec-sans">Aa</p>
+            <p class="spec-name">Hanken Grotesk</p>
+            <p class="meta">Everything you read and click. Plain on purpose, so the titles can be dramatic.</p>
+          </div>
+          <div class="specimen">
+            <p class="spec-big spec-caps">Credits</p>
+            <p class="spec-name">Credit capitals</p>
+            <p class="meta">Hanken, spaced wide, the way names roll at the end of a film.</p>
+          </div>
+        </div>
+        <p class="meta">Both free (SIL Open Font License), self-hosted and trimmed to the characters the site uses: 56 KB together.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="n-color">
+      <p class="note-num credit-caps">04</p>
+      <div>
+        <h2 id="n-color" class="note-title display">Color</h2>
+        <ul class="swatches">
+          {colors.map((c) => (
+            <li class="swatch">
+              <span class="chip" style={`background:${c.hex}`} aria-hidden="true"></span>
+              <span class="sw-name">{c.name}</span>
+              <span class="meta sw-hex">{c.hex}{c.ratio && ` · ${c.ratio}`}</span>
+              <span class="meta">{c.role}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="meta">Ratios are text contrast against projector black. Every color used for reading clears 4.5 : 1. Each show adds exactly one color of its own, taken from its poster.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="n-motion">
+      <p class="note-num credit-caps">05</p>
+      <div>
+        <h2 id="n-motion" class="note-title display">Motion</h2>
+        <p>Slow fades and long holds, nothing bouncy. One easing curve for everything, a slow even settle. Movement is opacity, position, blur and clipping, so it stays smooth on an ordinary phone.</p>
+        <dl class="motion-list">
+          {motion.map(([k, v]) => (<div><dt>{k}</dt><dd class="meta">{v}</dd></div>))}
+        </dl>
+        <p class="meta">With your device set to reduce motion, the site holds still: no ident, no bars, grain frozen, credits already in place.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="n-build">
+      <p class="note-num credit-caps">06</p>
+      <div>
+        <h2 id="n-build" class="note-title display">How it's built</h2>
+        <dl class="motion-list">
+          <div><dt>Framework</dt><dd class="meta">Astro, static. Plain HTML and hand-written CSS, no UI kit, almost no JavaScript.</dd></div>
+          <div><dt>Content</dt><dd class="meta">One small data file per kind of thing. Adding an episode is a few lines.</dd></div>
+          <div><dt>Tested</dt><dd class="meta">14 screen sizes from a 320 px phone to a 2560 px monitor, keyboard-only use, and reduced motion. Lighthouse: 100 for performance, accessibility, best practices and SEO.</dd></div>
+          <div><dt>Made with</dt><dd class="meta">Directed and designed by {site.credit}, built with Claude as studio partner.</dd></div>
+          <div><dt>Source</dt><dd class="meta"><a class="ul" href={repo} rel="noopener">The whole site is on GitHub</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </article>
+</Base>

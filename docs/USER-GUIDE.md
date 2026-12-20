@@ -73,6 +73,10 @@ The home page sentence is `sentence` in the same file. The part after ", and " i
 
 Copied from your master résumé. Edit roles, points, education and skills here. Keep every number with its own context (the 100% adoption is Relias; the 70% is Deloitte).
 
+## Production notes: `src/pages/colophon.astro`
+
+The page at `/colophon` explains how the site was made: the idea, the logo in three steps, the type, the colors, the motion and the build. It's linked from the About page and the end credits, not the top nav. The "Made with" line credits Claude as studio partner; delete or reword that line if you'd rather not say it. If you change a color or font, update its entry here too.
+
 ## Things to keep true
 - Only real work and real credits. Anything not ready stays a Coming Soon slot.
 - One line per show. Let the work do the talking.
