@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Slate from '../../components/Slate.astro';
 import Stamp from '../../components/Stamp.astro';
 import site from '../../data/site.json';
 import productions from '../../data/productions.json';
@@ -18,15 +17,13 @@ const statusWords: Record<string, string> = {
 };
 const released = show.episodes.filter((e: any) => e.status === 'released');
 const nextUp = show.episodes.find((e: any) => e.status !== 'released');
-const [first, ...rest] = site.credit.split(' ');
-const director = `${first[0]}. ${rest.join(' ')}`;
 const nextText = released.length === 0
   ? 'The first episode is on its way.'
   : nextUp ? `Episode ${nextUp.number}: ${(statusWords[nextUp.status] ?? 'coming').toLowerCase()}.` : 'Season complete.';
 ---
 <Base title={show.title} description={show.pitch} accent={show.accent}>
   <article class="wrap">
-    <a class="back" href="/">← Back to the call sheet</a>
+    <a class="back" href="/#projects">← Back to the projects</a>
     <div class="show-grid">
       <div>
         {show.poster ? (
@@ -36,12 +33,15 @@ const nextText = released.length === 0
             {show.trailer && <video src={show.trailer} muted playsinline loop preload="none" aria-label={`Trailer: ${show.title}`}></video>}
           </div>
         ) : (
-          <Slate class="show-slate" label={`Slate for ${show.title}. Poster coming.`} rows={[
-            { k: 'Prod.', v: `No. ${show.slate}` },
-            { k: 'Kind', v: show.kind },
-            { k: 'Title', v: show.title, wide: true },
-            { k: 'Director', v: director, wide: true },
-          ]} />
+          <div class:list={['poster', 'placeholder', { vertical: show.posterShape === 'vertical' }]} role="img" aria-label={`Poster for ${show.title}: coming soon.`}>
+            <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+            <div class="ph">
+              <span class="label">No. {show.slate} · {show.kind}</span>
+              <span class="ph-title">{show.title}</span>
+              <span class="ph-credit">A {show.kind.toLowerCase()} by <span class="nw">{site.credit}</span></span>
+              <Stamp text="Poster coming soon" tilt={-6} />
+            </div>
+          </div>
         )}
       </div>
 

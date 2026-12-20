@@ -5,7 +5,7 @@ The automated tests ran Chrome's engine. iPhones use Safari's, so check these by
 1. **Open the preview link in Safari** (not in an app's built-in browser). A clapperboard appears with an Enter button and waits. Tap Enter: the arm claps shut and the slate lifts away.
 2. **The paper** looks like paper: faint grain, no banding, no flicker. The stamps have slightly rough edges but are easy to read. (If the stamps look blurry or blank, tell me: the rough-edge filter is the one Safari-specific risk.)
 3. **The logo in the header** is crisp black ink.
-4. **Tap "Production No. 001."** The page slides off and the show page lands, with its slate.
+4. **Tap "Production No. 001."** The page slides off and the show page lands, with a taped "Poster coming soon" sheet. Tap "← Back to the projects": you land on the projects list.
 5. **On the show page,** tap "How it was made": it opens and closes.
 6. **Rotate the phone** to landscape and back: nothing spills off the side.
 7. **About, Résumé, Contact** in the header all fit on one line and work. The page you're on is circled in blue pencil.

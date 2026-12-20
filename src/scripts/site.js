@@ -58,3 +58,22 @@ document.querySelectorAll('[data-trailer]').forEach((frame) => {
     clearTimeout(t); frame.classList.remove('playing'); video.pause();
   });
 });
+
+/* ---------- the slate on the home page claps once, after the opening has lifted ---------- */
+const homeSlate = document.querySelector('.intro .slate');
+if (homeSlate && !reduce.matches && 'IntersectionObserver' in window) {
+  const clap = () => setTimeout(() => homeSlate.classList.add('clap'), 450);
+  const whenOpen = (fn) => {
+    if (!root.classList.contains('ident-on')) return fn();
+    const mo = new MutationObserver(() => {
+      if (!root.classList.contains('ident-on')) { mo.disconnect(); fn(); }
+    });
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+  };
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((en) => en.isIntersecting)) return;
+    io.disconnect();
+    whenOpen(clap);
+  }, { threshold: 0.5 });
+  io.observe(homeSlate);
+}

@@ -29,7 +29,7 @@ What each line does:
 
 | Field | What it does |
 |---|---|
-| `slate` | The production number shown in the programme ("No. 001") |
+| `slate` | The production number shown in the projects list ("No. 001") |
 | `slug` | The page address: `/shows/production-001`. Lowercase, dashes, no spaces. Don't change it after you've shared the link. |
 | `title` | The show's title |
 | `status` | Where it appears: `now-showing`, `coming-soon`, `post-production` or `workshop`. **Now Showing** appears on the home page by itself the moment one show has `now-showing`. |
@@ -46,7 +46,7 @@ What each line does:
 
 ### Adding the first real episode, step by step
 1. Put the poster in `public/shows/<slug>/poster.webp` (WebP, about 1200 px tall, under 300 KB).
-2. In `productions.json`, set `poster`, `posterAlt` and `accent`. The poster replaces the slate on the show page and is taped to the page.
+2. In `productions.json`, set `poster`, `posterAlt` and `accent`. The poster replaces the "Poster coming soon" placeholder on the show page and is taped to the page.
 3. Update the episode: give it a `title`, `runtime`, set `status` to `"released"`, and write the `made` note.
 4. Change the show's `status` to `"now-showing"`.
 5. Run `npm run dev` and look at it. Then commit and push; Vercel updates the site.

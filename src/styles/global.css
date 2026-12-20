@@ -96,11 +96,11 @@ main { flex: 1; position: relative; }
 /* --- boxes: the ruled grid of a form --- */
 .form { border: 2px solid var(--rule); }
 .form-row { display: grid; }
-.cell { padding: 10px 14px; border-left: 1px solid var(--rule); min-width: 0; }
+.cell { padding: 16px; border-left: 1px solid var(--rule); min-width: 0; }
 .cell:first-child { border-left: 0; }
-.cell .label { display: block; margin-bottom: 2px; }
+.cell .label { display: block; margin-bottom: 4px; }
 .cell b { font-size: 17px; }
-.form-bar { padding: 10px 14px; text-align: center; background: rgb(29 27 23 / .05); border-top: 2px solid var(--rule); }
+.form-bar { padding: 16px; text-align: center; background: rgb(29 27 23 / .05); border-top: 2px solid var(--rule); }
 
 /* ==========================================================================
    Stamps, tape, slate
@@ -144,7 +144,7 @@ main { flex: 1; position: relative; }
    Header and footer
    ========================================================================== */
 .site-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding-top: clamp(20px, 4vw, 40px); }
-.site-head .home { display: block; width: clamp(108px, 13vw, 150px); color: var(--ink); }
+.site-head .home { display: block; width: clamp(108px, 13vw, 150px); min-width: 0; padding: 4px 0; color: var(--ink); }
 .site-head .home svg { width: 100%; height: auto; }
 .nav { display: flex; gap: clamp(14px, 2.6vw, 30px); }
 .nav a {
@@ -178,6 +178,14 @@ main { flex: 1; position: relative; }
 .intro .hand { display: inline-block; transform: rotate(-3deg); margin-top: var(--s2); }
 .intro .slate { transform: rotate(2.5deg); margin-top: 6px; }
 .intro .slate .tape { top: 50px; right: -44px; transform: rotate(58deg); }
+.intro .slate.clap .slate-arm { animation: arm-clap 900ms both; }
+.intro .slate.clap .slate-board { animation: clap-shake 160ms 900ms linear; }
+@keyframes arm-clap {
+  0%   { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  45%  { transform: rotate(-26deg); }
+  82%  { transform: rotate(-26deg); animation-timing-function: cubic-bezier(.6, 0, 1, 1); }
+  100% { transform: rotate(0); }
+}
 
 .programme { margin-top: clamp(56px, 8vw, 88px); }
 .programme h2 { margin-bottom: 12px; }
@@ -206,6 +214,7 @@ main { flex: 1; position: relative; }
 /* ==========================================================================
    Show page: the title page and the script
    ========================================================================== */
+#projects { scroll-margin-top: 24px; }
 .back { display: inline-block; margin-top: var(--s5); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; padding: 4px 0; }
 .back:hover { color: var(--stamp); }
 .show-grid > * { min-width: 0; }
@@ -217,7 +226,17 @@ main { flex: 1; position: relative; }
 .poster.vertical img, .poster.vertical video { aspect-ratio: 9 / 16; }
 .poster video { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity 300ms var(--ease); }
 .poster.playing video { opacity: 1; }
-.show-slate { transform: rotate(-1.5deg); }
+/* until the real poster exists: a blank sheet with the title typed on */
+.poster.placeholder { background: #f4eee0 var(--grain); border: 1px solid var(--rule); }
+.poster.placeholder .ph {
+  aspect-ratio: 2 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  margin: 14px; border: 1.5px dashed rgb(29 27 23 / .4); padding: 24px; text-align: center;
+}
+.poster.placeholder.vertical .ph { aspect-ratio: 9 / 16; }
+.ph-title { font-family: var(--marker); font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; color: var(--ink); overflow-wrap: anywhere; }
+.ph-credit { color: var(--ink-2); font-size: 14px; }
+.ph-credit .nw { white-space: nowrap; }
+.ph .stamp { margin-top: 10px; }
 
 .title-page h1 { font-size: clamp(30px, 4.4vw, 56px); line-height: 1.08; text-transform: uppercase; letter-spacing: .02em; margin-top: var(--s2); }
 .title-page .pitch { margin-top: var(--s4); font-size: 18px; max-width: 34em; }
@@ -388,7 +407,7 @@ html.sheet-in .sheet { animation: sheet-in 420ms var(--ease) both; }
   .intro .slate { width: 100%; max-width: 300px; justify-self: center; }
   .intro .slate .tape { right: -12px; width: 90px; }
   .show-grid { grid-template-columns: 1fr; }
-  .poster, .show-slate { max-width: 340px; width: 100%; }
+  .poster { max-width: 340px; width: 100%; }
   .crew .form-row { grid-template-columns: 1fr; }
   .crew .cell.k { padding-bottom: 0; }
   .crew .cell + .cell { border-left: 0; padding-top: 4px; }
@@ -412,7 +431,9 @@ html.sheet-in .sheet { animation: sheet-in 420ms var(--ease) both; }
   .nav a { font-size: 13px; letter-spacing: .04em; }
 }
 @media (max-width: 380px) {
-  .nav { gap: 10px; }
+  .nav { gap: 7px; }
+  .poster .tape.l { left: -6px; }
+  .poster .tape.r { right: -6px; }
   .nav a { font-size: 12px; letter-spacing: 0; }
   .callsheet .form-row, .site-foot .form-row { grid-template-columns: 1fr; }
   .callsheet .cell, .site-foot .cell { border-left: 0; }
@@ -426,3 +447,4 @@ html.sheet-in .sheet { animation: sheet-in 420ms var(--ease) both; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
   .js .stamp[data-stamp]:not(.thunk) { opacity: .9; }
 }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
