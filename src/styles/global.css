@@ -1,0 +1,427 @@
+/* ==========================================================================
+   Small Hours Pictures · House Lights
+   One rule: the only light in the room comes from the work.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Libre Caslon Display";
+  src: url("/fonts/libre-caslon-display.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* color */
+  --bg: #120d0a;          /* projector black: brown-black, never blue */
+  --surface: #1c1511;
+  --paper: #efe6d8;
+  --dim: #a39684;
+  --faint: #6e6356;       /* rules and decoration only, never text */
+  --closed: #8a7d6c;      /* closed-door rows: dimmer than --dim, still 4.8:1 */
+  --house: #f2c987;       /* the studio's own light */
+  --ember: #c9894a;
+  --accent: var(--house); /* each show overrides this */
+
+  /* type */
+  --display: "Libre Caslon Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --text: "Hanken Grotesk", ui-sans-serif, "Helvetica Neue", Arial, sans-serif;
+
+  /* space */
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px; --s7: 104px; --s8: 168px;
+  --margin: clamp(20px, 6vw, 96px);
+  --max: 1600px;
+
+  /* motion: one easing for everything, a slow even settle */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-fast: 400ms;
+  --t-page: 600ms;
+  --t-dim: 900ms;
+  --t-lights: 1200ms;
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--paper);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.55;
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+main { flex: 1; position: relative; z-index: 1; }
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { margin: 0; font-weight: 400; }
+::selection { background: var(--house); color: var(--bg); }
+
+/* --- focus: the house light marks where you are --- */
+:focus-visible {
+  outline: 2px solid var(--house);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+.skip {
+  position: absolute; left: var(--margin); top: -100px; z-index: 100;
+  background: var(--house); color: var(--bg); padding: 10px 16px;
+  font: 500 13px/1 var(--text); letter-spacing: .1em; text-transform: uppercase;
+}
+.skip:focus { top: 12px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* --- shared type --- */
+.credit-caps {
+  font: 500 12px/1.4 var(--text);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-wrap: balance;
+}
+.nowrap { white-space: nowrap; }
+.display { font-family: var(--display); font-weight: 400; line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; }
+.meta { font-size: 14px; color: var(--dim); }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); }
+
+/* ==========================================================================
+   The room: house light, grain, letterbox
+   ========================================================================== */
+
+/* house lights: a warm glow from the top of the room */
+.room-light {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 50% -12%, rgb(242 201 135 / .13), transparent 62%),
+    radial-gradient(70% 40% at 50% -8%, rgb(201 137 74 / .10), transparent 70%);
+  opacity: 1;
+  transition: opacity var(--t-lights) var(--ease);
+}
+html.lights-down .room-light { opacity: 0; }
+
+/* the show's own light (show pages and the programme hover) */
+.screen-light {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(60% 55% at var(--lx, 30%) var(--ly, 42%),
+              color-mix(in srgb, var(--accent) 17%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--t-dim) var(--ease);
+}
+html.screen-on .screen-light { opacity: 1; }
+
+/* film grain: stepped, never smooth, so it reads as grain not as noise video */
+.grain {
+  position: fixed; inset: -50%; z-index: 50; pointer-events: none;
+  background-image: url("/grain.png");
+  background-size: 160px 160px;
+  opacity: .07;
+  mix-blend-mode: overlay;
+  animation: grain 1s steps(8) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  12.5% { transform: translate(-3%, 2%); }
+  25% { transform: translate(2%, -4%); }
+  37.5% { transform: translate(-5%, -1%); }
+  50% { transform: translate(4%, 3%); }
+  62.5% { transform: translate(-2%, 5%); }
+  75% { transform: translate(5%, -2%); }
+  87.5% { transform: translate(-4%, -5%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* letterbox bars between pages */
+.letterbox { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.letterbox::before, .letterbox::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 51vh; background: #000;
+  transform: scaleY(0);
+  transition: transform var(--t-page) var(--ease);
+}
+.letterbox::before { top: 0; transform-origin: top; }
+.letterbox::after { bottom: 0; transform-origin: bottom; }
+html.lb-closed .letterbox::before, html.lb-closed .letterbox::after { transform: scaleY(1); transition: none; }
+html.lb-closing .letterbox::before, html.lb-closing .letterbox::after { transform: scaleY(1); }
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-head {
+  position: relative; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
+  padding-top: clamp(18px, 3vw, 32px); padding-bottom: clamp(18px, 3vw, 32px);
+}
+.site-head .home { display: block; color: var(--paper); line-height: 0; }
+.site-head .home svg { height: clamp(34px, 4.2vw, 48px); width: auto; overflow: visible; }
+.nav { display: flex; gap: clamp(14px, 3.2vw, 36px); align-items: center; }
+.nav a {
+  font: 500 12px/1 var(--text); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--dim); padding: 10px 0; position: relative;
+  transition: color var(--t-fast) var(--ease);
+}
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px;
+  background: var(--ember); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--t-fast) var(--ease);
+}
+.nav a:hover, .nav a[aria-current="page"] { color: var(--paper); }
+.nav a:hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); }
+@media (max-width: 380px) {
+  .nav { gap: 12px; }
+  .nav a { letter-spacing: .12em; font-size: 11px; }
+}
+
+/* ==========================================================================
+   Ident (first visit per session)
+   ========================================================================== */
+.ident {
+  position: fixed; inset: 0; z-index: 70; background: var(--bg);
+  display: grid; place-items: center; cursor: pointer;
+  transition: opacity 900ms var(--ease);
+}
+.ident[hidden] { display: none; }
+.ident.done { opacity: 0; pointer-events: none; }
+.ident svg { width: min(72vw, 560px); height: auto; color: var(--paper); overflow: visible; }
+.ident .skip-hint {
+  position: absolute; bottom: clamp(20px, 5vh, 48px); left: 0; right: 0; text-align: center;
+  opacity: 0; animation: fade-in 600ms var(--ease) 1.2s forwards;
+}
+.ident .id-small { opacity: 0; filter: blur(6px); animation: focus-pull 900ms var(--ease) 150ms forwards; }
+.ident .id-stems { clip-path: inset(0 0 100% 0); animation: draw-down 900ms var(--ease) 950ms forwards; }
+.ident .id-hours { opacity: 0; animation: fade-in 700ms var(--ease) 1750ms forwards; }
+.ident .id-bar { opacity: 0; animation: lamp-on 700ms var(--ease) 1850ms forwards; }
+.ident .id-pictures { opacity: 0; animation: fade-in 600ms var(--ease) 2250ms forwards; }
+@keyframes focus-pull { to { opacity: 1; filter: blur(0); } }
+@keyframes draw-down { to { clip-path: inset(0 0 0 0); } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes lamp-on { 0% { opacity: 0; } 40% { opacity: .55; } 55% { opacity: .3; } 100% { opacity: 1; } }
+
+/* ==========================================================================
+   Lobby
+   ========================================================================== */
+.lobby-intro { padding-top: clamp(64px, 14vh, 168px); padding-bottom: clamp(64px, 12vh, 140px); }
+.lobby-intro .sentence {
+  font-size: clamp(32px, 4.6vw, 64px);
+  max-width: 17em;
+}
+.lobby-intro .sentence em { font-style: italic; color: var(--house); }
+.lobby-intro .credit-caps { margin-bottom: var(--s4); }
+
+.programme { padding-bottom: clamp(64px, 12vh, 140px); }
+.programme h2 { margin-bottom: var(--s4); }
+.prog-section + .prog-section { margin-top: var(--s6); }
+.prog-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(110 99 86 / .5); }
+.prog-row { border-bottom: 1px solid rgb(110 99 86 / .5); }
+.prog-row > a, .prog-row > .door {
+  display: grid;
+  grid-template-columns: 5.5em 1fr auto;
+  gap: var(--s4);
+  align-items: baseline;
+  padding: clamp(18px, 2.6vw, 30px) 0;
+}
+.prog-row .slate { font: 500 13px/1 var(--text); letter-spacing: .2em; color: var(--dim); font-variant-numeric: tabular-nums; }
+.prog-row .title { font-family: var(--display); font-size: clamp(26px, 3.4vw, 48px); line-height: 1.05; }
+.prog-row .pitch { display: block; font: 400 15px/1.5 var(--text); color: var(--dim); margin-top: 8px; max-width: 40em; }
+.prog-row .status { font: 500 11px/1 var(--text); letter-spacing: .28em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+.prog-row > a .title { transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.prog-row > a:hover .title, .prog-row > a:focus-visible .title { color: var(--accent-row, var(--house)); transform: translateX(8px); }
+.prog-row > a:hover .status, .prog-row > a:focus-visible .status { color: var(--paper); }
+.prog-row > .door { color: var(--closed); }
+.prog-row > .door .title { opacity: .8; }
+.prog-row > .door .slate, .prog-row > .door .pitch, .prog-row > .door .status { color: var(--closed); }
+@media (max-width: 599px) {
+  .prog-row > a, .prog-row > .door { grid-template-columns: 1fr; gap: 6px; }
+  .prog-row .status { order: -1; }
+  .prog-row .slate { display: none; }
+}
+
+/* ==========================================================================
+   Show page
+   ========================================================================== */
+.show { padding-top: clamp(24px, 6vh, 80px); padding-bottom: var(--s7); }
+.show-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.show-poster { grid-column: 1 / span 5; position: relative; }
+.show-body { grid-column: 7 / span 6; position: relative; z-index: 2; padding-top: clamp(24px, 8vh, 96px); }
+/* the one deliberate break: the title crosses the poster's edge by one column */
+.show-title { position: relative; margin-left: calc(-2 * (100% / 6 + 24px)); text-shadow: 0 0 24px rgb(18 13 10 / .6); }
+.poster-frame {
+  position: relative; aspect-ratio: 2 / 3; background: var(--surface); overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(110 99 86 / .35);
+}
+.poster-frame.vertical { aspect-ratio: 9 / 16; }
+.poster-frame img, .poster-frame video { width: 100%; height: 100%; object-fit: cover; }
+.poster-frame video { position: absolute; inset: 0; opacity: 0; transition: opacity var(--t-fast) var(--ease); }
+.poster-frame.playing video { opacity: 1; }
+
+/* the title card: what the poster slot shows before there's art */
+.title-card {
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+  padding: 12%;
+  background:
+    radial-gradient(70% 50% at 50% 46%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%),
+    var(--surface);
+}
+.title-card::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(45% 32% at 50% 46%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+  animation: breathe 7s var(--ease) infinite alternate;
+}
+@keyframes breathe { from { opacity: .35; } to { opacity: 1; } }
+.title-card .tc-title { position: relative; font-family: var(--display); font-size: clamp(30px, 3.4vw, 50px); line-height: 1.04; text-wrap: balance; }
+.title-card .tc-sub { position: relative; margin-top: var(--s4); }
+.stamp {
+  position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%) rotate(-2deg);
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  color: var(--accent); padding: 7px 12px 6px;
+  font: 500 11px/1 var(--text); letter-spacing: .3em; text-transform: uppercase; white-space: nowrap;
+}
+
+.show-title { font-size: clamp(40px, 6vw, 88px); margin-top: var(--s3); margin-bottom: var(--s4); }
+.show-pitch { font-size: clamp(18px, 1.6vw, 21px); max-width: 30em; color: var(--paper); }
+.show-credits { margin: var(--s5) 0 0; display: grid; gap: 6px; }
+.show-credits dt { font: 500 11px/1.4 var(--text); letter-spacing: .3em; text-transform: uppercase; color: var(--dim); }
+.show-credits dd { margin: 0 0 var(--s3); font-family: var(--display); font-size: 22px; }
+
+.episodes { margin-top: var(--s6); }
+.episodes h2 { margin-bottom: var(--s3); }
+.ep-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(110 99 86 / .5); }
+.ep { border-bottom: 1px solid rgb(110 99 86 / .5); padding: var(--s4) 0; }
+.ep-row { display: grid; grid-template-columns: 4.5em 1fr auto; gap: var(--s4); align-items: baseline; }
+.ep-num { font: 500 13px/1 var(--text); letter-spacing: .2em; color: var(--dim); font-variant-numeric: tabular-nums; }
+.ep-title { font-family: var(--display); font-size: 24px; }
+.ep-title.pending { color: var(--dim); font-style: italic; }
+.ep-status { font: 500 11px/1 var(--text); letter-spacing: .28em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.made { margin-top: var(--s3); margin-left: calc(4.5em + var(--s4)); }
+.made summary {
+  cursor: pointer; list-style: none; display: inline-flex; gap: 10px; align-items: center;
+  font: 500 11px/1 var(--text); letter-spacing: .28em; text-transform: uppercase; color: var(--dim);
+  padding: 8px 0;
+}
+.made summary::-webkit-details-marker { display: none; }
+.made summary::before { content: "+"; font-size: 15px; letter-spacing: 0; color: var(--accent); transition: transform var(--t-fast) var(--ease); }
+.made[open] summary::before { transform: rotate(45deg); }
+.made summary:hover { color: var(--paper); }
+.made p { color: var(--dim); font-size: 15px; max-width: 34em; margin-top: var(--s2); }
+.next-ep { margin-top: var(--s5); padding: var(--s4); border: 1px dashed rgb(110 99 86 / .6); }
+.next-ep .display { font-size: 22px; margin-top: var(--s2); color: var(--dim); }
+
+.back { display: inline-flex; gap: 10px; align-items: center; color: var(--dim); }
+.back:hover { color: var(--paper); }
+
+@media (max-width: 1023px) {
+  .show-poster { grid-column: 1 / span 6; }
+  .show-body { grid-column: 7 / span 6; padding-top: 0; }
+  .show-title { margin-left: 0; }
+}
+@media (max-width: 699px) {
+  .show-grid { grid-template-columns: 1fr; gap: var(--s5); }
+  .show-poster, .show-body { grid-column: 1; }
+  .show-poster { max-width: 380px; width: 100%; }
+  .made { margin-left: 0; }
+  .ep-row { grid-template-columns: 3.2em 1fr; }
+  .ep-status { grid-column: 2; }
+}
+
+/* ==========================================================================
+   About · opening credits
+   ========================================================================== */
+.credits-page { padding-top: clamp(48px, 12vh, 140px); padding-bottom: var(--s7); text-align: center; }
+.credits-page .card + .card { margin-top: clamp(64px, 12vh, 128px); }
+.credits-page .who { font-size: clamp(48px, 8vw, 112px); margin-top: var(--s3); }
+.credits-page .bio { max-width: 34em; margin: var(--s5) auto 0; text-align: left; font-size: 18px; }
+.credits-page .bio p { color: var(--paper); }
+.credit-pairs { display: grid; gap: var(--s5); justify-items: center; }
+.credit-pair .credit-caps { display: block; margin-bottom: 8px; }
+.credit-pair .display { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; }
+.credit-pair a { border-bottom: 1px solid var(--ember); transition: color var(--t-fast) var(--ease); }
+.credit-pair a:hover { color: var(--house); }
+.credit-pair .waiting { color: var(--dim); font-style: italic; }
+
+/* ==========================================================================
+   Résumé: the one page with no atmosphere. Recruiters read it fast.
+   ========================================================================== */
+.resume { padding-top: clamp(32px, 7vh, 88px); padding-bottom: var(--s7); }
+.resume-inner { max-width: 820px; }
+.resume h1 { font-size: clamp(40px, 5vw, 64px); }
+.resume .lede { font-size: 19px; margin-top: var(--s3); max-width: 36em; }
+.resume-actions { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); margin-top: var(--s4); }
+.resume-actions a { border-bottom: 1px solid var(--ember); }
+.resume-actions a:hover { color: var(--house); }
+.resume section { margin-top: var(--s6); }
+.resume h2 { margin-bottom: var(--s4); }
+.role { padding: var(--s4) 0; border-top: 1px solid rgb(110 99 86 / .5); }
+.role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--s4); }
+.role-title { font-family: var(--display); font-size: 24px; line-height: 1.2; }
+.role-org { color: var(--paper); font-weight: 500; }
+.role ul { margin: var(--s3) 0 0; padding-left: 1.1em; }
+.role li { margin-bottom: 8px; max-width: 62ch; }
+.role li::marker { color: var(--ember); }
+.edu, .skills { display: grid; gap: var(--s3); }
+.skills dt { font-weight: 500; }
+.skills dd { margin: 2px 0 var(--s3); color: var(--dim); max-width: 62ch; }
+
+/* ==========================================================================
+   End credits
+   ========================================================================== */
+.end-credits {
+  position: relative; z-index: 1; overflow: hidden; text-align: center;
+  height: clamp(300px, 46vh, 420px);
+  border-top: 1px solid rgb(110 99 86 / .35);
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+          mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
+.roll { padding: var(--s6) var(--margin); display: grid; gap: var(--s5); }
+.end-credits.rolling .roll { animation: roll 9s linear forwards; }
+@keyframes roll { from { transform: translateY(55%); } to { transform: translateY(0); } }
+.roll .credit-caps { display: block; margin-bottom: 6px; }
+.roll .display { font-size: clamp(22px, 2.6vw, 32px); }
+.roll a { border-bottom: 1px solid rgb(201 137 74 / .6); }
+.roll a:hover { color: var(--house); }
+.roll .fine { font-size: 13px; color: var(--dim); }
+
+/* ==========================================================================
+   404
+   ========================================================================== */
+.lost { min-height: 60vh; display: grid; place-items: center; text-align: center; padding: var(--s7) var(--margin); }
+.lost h1 { font-size: clamp(44px, 7vw, 96px); margin-bottom: var(--s4); }
+.lost a { border-bottom: 1px solid var(--ember); }
+
+/* ==========================================================================
+   Reduced motion: a still, composed version
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+  }
+  .grain { animation: none; }
+  .title-card::before { animation: none; opacity: .8; }
+  .end-credits.rolling .roll { animation: none; }
+  .end-credits { height: auto; -webkit-mask-image: none; mask-image: none; }
+  .prog-row > a:hover .title { transform: none; }
+}

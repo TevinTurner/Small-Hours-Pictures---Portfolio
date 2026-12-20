@@ -1,0 +1,40 @@
+{
+  "_source": "Tevin's master résumé (two pages, read December 15, 2026). Keep every number with its own context; don't add claims that aren't on the résumé.",
+  "headline": "AI implementation and automation. I take messy requests and ship AI tools people actually use.",
+  "roles": [
+    {
+      "title": "AI & Automation Specialist (Acting Lead AI & Automation Manager)",
+      "org": "Relias",
+      "place": "Raleigh, NC · Hybrid",
+      "dates": "April 2026 – Present",
+      "points": [
+        "Drives 9+ AI solutions from ambiguous request to 100% adoption across six Marketing teams as sole engineer, owning scoping, build, launch and training across content, social and sales enablement.",
+        "Built a Copilot Studio agent that gives every team visibility into work across the organization, to expose duplicated work and silo-driven slowdowns.",
+        "Supports 25–30 sales reps with 120 outreach briefs and expert-reviewed, opportunity-matched guides. Guide creation went from 45 minutes to 3 by connecting the Salesforce, Gong, 6sense and BigMarker APIs.",
+        "Built a derivative generator in Copilot Studio on a Power Automate backend, with structured JSON, prompt design and expert validation. Content and social production went from two hours to 15–20 minutes per piece."
+      ]
+    },
+    {
+      "title": "Senior Power Apps Developer",
+      "org": "Deloitte",
+      "place": "Raleigh, NC · Remote",
+      "dates": "July 2021 – March 2025",
+      "points": [
+        "Ran 200+ discovery sessions across six business units, mapping how teams actually operated and exposing repeated handoffs and unclear ownership.",
+        "Reached adoption above 70% for a centralized customer success application serving the Identity and Access Management organization, leading training and communications with Legal, Engineering and Compliance.",
+        "Cut manual effort 40% across security and customer success operations by rebuilding manual compliance processes as governed Power Apps and Power Automate workflows.",
+        "Created visibility across 100+ initiatives by replacing spreadsheet tracking with real-time Power BI dashboards fed by standardized intake.",
+        "Informed multimillion-dollar technology prioritization with adoption and efficiency evidence."
+      ]
+    }
+  ],
+  "education": [
+    { "school": "Auburn University", "degree": "B.S. in Computer Science", "year": "2021" },
+    { "school": "Emory & Henry College", "degree": "B.A. in Psychology", "year": "2016" }
+  ],
+  "skills": [
+    { "group": "Agent deployment", "items": "AI agents, LLMs, agent orchestration, Copilot Studio, Claude and GPT workflows, RAG, prompt engineering, human validation" },
+    { "group": "Customer delivery", "items": "Discovery, solutions architecture, implementation, proof of concept to adoption, training, measurable outcomes, reusable templates" },
+    { "group": "Integration", "items": "API integration, workflow automation, Power Apps, Power Automate, Power BI, Make.com, JSON, Salesforce, Gong, 6sense, BigMarker API, SharePoint, ServiceNow" }
+  ]
+}

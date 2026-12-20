@@ -1,0 +1,37 @@
+---
+// The opening ident: the logo builds itself. Shown once per visit, skippable, never under reduced motion.
+import raw from '../../brand/logo/ident.svg?raw';
+const svg = raw
+  .replace(/id="print"/g, 'id="print-ident"').replace(/url\(#print\)/g, 'url(#print-ident)')
+  .replace(/id="lamp"/g, 'id="lamp-ident"').replace(/url\(#lamp\)/g, 'url(#lamp-ident)')
+  .replace(/ width="\d+" height="\d+"/, '');
+---
+<div class="ident" id="ident" hidden>
+  <Fragment set:html={svg} />
+  <p class="skip-hint credit-caps">Press any key to skip</p>
+</div>
+<script is:inline>
+  // decide before first paint, so returning visitors never see a flash of it
+  (function () {
+    var el = document.getElementById('ident');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false;
+    try { seen = sessionStorage.getItem('shp-ident') === '1'; } catch (e) {}
+    if (!el || reduce || seen) return;
+    el.hidden = false;
+    document.documentElement.classList.add('ident-on');
+    var finished = false;
+    function finish() {
+      if (finished) return; finished = true;
+      try { sessionStorage.setItem('shp-ident', '1'); } catch (e) {}
+      el.classList.add('done');
+      document.documentElement.classList.remove('ident-on');
+      document.documentElement.classList.remove('lights-down');
+      setTimeout(function () { el.hidden = true; }, 950);
+      ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (t) { window.removeEventListener(t, finish); });
+    }
+    document.documentElement.classList.add('lights-down');
+    ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (t) { window.addEventListener(t, finish, { passive: true }); });
+    setTimeout(finish, 3400);
+  })();
+</script>

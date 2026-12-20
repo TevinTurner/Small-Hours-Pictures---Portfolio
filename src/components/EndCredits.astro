@@ -1,0 +1,26 @@
+---
+import site from '../data/site.json';
+const year = new Date().getFullYear();
+const c = site.contact;
+const links = [
+  c.email && { label: 'Email', href: `mailto:${c.email}` },
+  c.linkedin && { label: 'LinkedIn', href: c.linkedin },
+  c.instagram && { label: 'Instagram', href: c.instagram },
+  c.github && { label: 'GitHub', href: c.github },
+].filter(Boolean) as { label: string; href: string }[];
+---
+<footer class="end-credits" data-credits>
+  <div class="roll">
+    <div><span class="credit-caps">A Small Hours Pictures production</span></div>
+    <div><span class="credit-caps">Written, directed and built by</span><span class="display">{site.credit}</span></div>
+    {links.length > 0 && (
+      <div>
+        <span class="credit-caps">Find me</span>
+        <span class="display">
+          {links.map((l, i) => (<>{i > 0 && ' · '}<a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a></>))}
+        </span>
+      </div>
+    )}
+    <div class="fine">© {year} {site.credit}. Shot after midnight.</div>
+  </div>
+</footer>

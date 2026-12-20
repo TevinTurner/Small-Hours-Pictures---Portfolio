@@ -1,0 +1,79 @@
+# User guide
+
+Everything you'll want to change lives in three small files in `src/data/`. You never need to touch the page code to add work.
+
+## Add or update a show: `src/data/productions.json`
+
+Each show is one block. This is the placeholder that's live now:
+
+```json
+{
+  "slate": "001",
+  "slug": "production-001",
+  "title": "Production No. 001",
+  "status": "coming-soon",
+  "kind": "Series",
+  "year": "",
+  "pitch": "In development. The first episode is in production.",
+  "accent": "#F2C987",
+  "poster": null,
+  "trailer": null,
+  "credits": [{ "role": "Written and directed by", "name": "Tevin Turner" }],
+  "episodes": [
+    { "number": 1, "title": null, "runtime": null, "status": "in-production", "video": null, "made": null }
+  ]
+}
+```
+
+What each line does:
+
+| Field | What it does |
+|---|---|
+| `slate` | The production number shown in the programme ("No. 001") |
+| `slug` | The page address: `/shows/production-001`. Lowercase, dashes, no spaces. Don't change it after you've shared the link. |
+| `title` | The show's title |
+| `status` | Where it appears: `now-showing`, `coming-soon`, `post-production` or `workshop`. **Now Showing** appears on the home page by itself the moment one show has `now-showing`. |
+| `pitch` | One line. Say what it is the way you'd tell a friend. |
+| `accent` | The show's one color, picked from its poster. The room dims into this color on the show's page. Keep it light enough to read on black. |
+| `poster` | Path to the poster image, e.g. `"/shows/first-light/poster.webp"`. While it's `null`, the page shows the typographic title card. |
+| `posterShape` | Optional. Set to `"vertical"` for 9:16 key art instead of 2:3. |
+| `posterAlt` | A plain description of what's in the poster, for screen readers. |
+| `trailer` | Path to a short muted `.mp4`. It plays when someone holds the pointer over the poster (desktop only). |
+| `credits` | Real credits only. Add a line per role. |
+| `episodes` | One line per episode, in order. |
+
+**Episode fields:** `title`, `runtime` (e.g. `"2:41"`), `status` (`in-production`, `in-edit` or `released`), `video` (path to the episode file, for later), and `made`, the short "how it was made" note that opens under the episode.
+
+### Adding the first real episode, step by step
+1. Put the poster in `public/shows/<slug>/poster.webp` (WebP, about 1200 px tall, under 300 KB).
+2. In `productions.json`, set `poster`, `posterAlt` and `accent`.
+3. Update the episode: give it a `title`, `runtime`, set `status` to `"released"`, and write the `made` note.
+4. Change the show's `status` to `"now-showing"`.
+5. Run `npm run dev` and look at it. Then commit and push; Vercel updates the site.
+
+### Renaming the placeholder
+When the first series has a name, change `title`, `pitch` and (if you want a nicer address) `slug` all at once, before you share the link anywhere.
+
+## Contact links: `src/data/site.json`
+
+```json
+"contact": { "email": "", "linkedin": "", "instagram": "", "github": "" },
+"resumePdf": ""
+```
+
+Fill in what you want public. Anything left empty simply doesn't appear. Until at least one is filled in, the About page says "Contact details are on their way." The repo is public on GitHub, so whatever you put here is public too.
+
+- `email`: just the address, e.g. `"hello@yourdomain.com"`. Consider a studio address instead of your personal one.
+- `linkedin` etc.: the full `https://` link.
+- `resumePdf`: put the PDF in `public/` (e.g. `public/tevin-turner-resume.pdf`) and set `"/tevin-turner-resume.pdf"`. A **Download PDF** link appears on the Résumé page.
+
+The home page sentence is `sentence` in the same file. The part after ", and " is set in amber italic.
+
+## Résumé: `src/data/resume.json`
+
+Copied from your master résumé. Edit roles, points, education and skills here. Keep every number with its own context (the 100% adoption is Relias; the 70% is Deloitte).
+
+## Things to keep true
+- Only real work and real credits. Anything not ready stays a Coming Soon slot.
+- One line per show. Let the work do the talking.
+- The logo files in `brand/logo/` follow `brand/README.md`.

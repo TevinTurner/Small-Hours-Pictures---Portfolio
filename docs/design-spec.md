@@ -1,6 +1,6 @@
 # Small Hours Pictures: Design Spec
 
-**Status:** draft for approval, December 20, 2026
+**Status:** approved December 20, 2026; built on branch `claude/brand-identity`
 **Concept:** *House Lights.* A small screening room after hours.
 **Credit line:** Tevin Turner
 

@@ -175,3 +175,22 @@ open(os.path.join(OUT, "mark.svg"), "w").write(icon_svg("currentColor"))
 open(os.path.join(OUT, "mark-small.svg"), "w").write(icon_svg("currentColor", heavy=True))
 open(os.path.join(OUT, "favicon.svg"), "w").write(icon_svg("#F2C987", bg="#120D0A", heavy=True))
 print("logo", round(W), "x", round(Ht), "tracking", round(track))
+
+# ---- ident parts: the logo split into the order it's built (for the opening animation)
+XH = 424                     # x-height: the l's start drawing down from here
+STEM_LO = yb + 110           # ...to just above the H's foot serifs
+stem_box = box(c1 - w*0.75, STEM_LO, c2 + w*0.75, XH)
+bar_box = box(c1 + w/2 - 1, yb + BAR_Y[0] - BAR_GROW - 1, c2 - w/2 + 1, yb + BAR_Y[1] + BAR_GROW + 1)
+part_stems = g.intersection(stem_box).difference(bar_box)
+part_small = g.intersection(box(-1e4, -40, 1e5, 2000)).difference(stem_box)
+part_rest = g.difference(box(-1e4, -40, 1e5, 2000)).difference(stem_box).difference(bar_box)
+def P(geo, cls):
+    return f'<path class="{cls}" fill="currentColor" fill-rule="evenodd" d="{to_svg_d(geo, S, ox, oy)}"/>'
+ident = (FILTERS
+  + '<g filter="url(#print)">'
+  + P(part_small, "id-small") + P(part_stems, "id-stems") + P(part_rest, "id-hours")
+  + f'<path class="id-pictures" fill="currentColor" transform="translate({x_start:.1f} {pic_y:.1f})" d="{pic_d}"/>'
+  + '</g>'
+  + f'<path class="id-bar lit" filter="url(#lamp)" fill="{LIT}" d="{d_lit}"/>')
+open(os.path.join(OUT, "ident.svg"), "w").write(svg(W, Ht, ident, "Small Hours Pictures"))
+print("stems px:", round(oy - XH*S, 1), "to", round(oy - STEM_LO*S, 1))

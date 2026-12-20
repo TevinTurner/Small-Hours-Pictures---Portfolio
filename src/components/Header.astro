@@ -1,0 +1,17 @@
+---
+import Logo from './Logo.astro';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/about', label: 'About' },
+  { href: '/resume', label: 'Résumé' },
+  { href: '/about#contact', label: 'Contact' },
+];
+---
+<header class="site-head wrap">
+  <a class="home" href="/" aria-label="Small Hours Pictures, home"><Logo id="head" /></a>
+  <nav class="nav" aria-label="Main">
+    {links.map((l) => (
+      <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+</header>

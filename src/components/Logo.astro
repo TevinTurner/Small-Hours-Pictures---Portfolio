@@ -1,0 +1,12 @@
+---
+// The house logo (printed on film, lit crossbar), inlined so its glow renders and it inherits color.
+import raw from '../../brand/logo/logo-film.svg?raw';
+interface Props { id?: string }
+const { id = 'head' } = Astro.props;
+const svg = raw
+  .replace(/id="print"/g, `id="print-${id}"`).replace(/url\(#print\)/g, `url(#print-${id})`)
+  .replace(/id="lamp"/g, `id="lamp-${id}"`).replace(/url\(#lamp\)/g, `url(#lamp-${id})`)
+  .replace(/role="img" aria-label="[^"]*"><title>[^<]*<\/title>/, 'aria-hidden="true" focusable="false">')
+  .replace(/ width="\d+" height="\d+"/, '');
+---
+<Fragment set:html={svg} />

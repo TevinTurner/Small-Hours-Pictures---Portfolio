@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Ident from '../components/Ident.astro';
+import site from '../data/site.json';
+import productions from '../data/productions.json';
+
+// The programme. Sections appear only when they have something in them.
+const sections = [
+  { key: 'now-showing', label: 'Now Showing' },
+  { key: 'coming-soon', label: 'Coming Soon' },
+  { key: 'post-production', label: 'Post-Production' },
+  { key: 'workshop', label: 'The Workshop' },
+]
+  .map((s) => ({ ...s, items: productions.filter((p) => p.status === s.key) }))
+  .filter((s) => s.items.length > 0);
+
+const linked = (p: any) => p.status === 'now-showing' || p.status === 'coming-soon';
+const statusLabel: Record<string, string> = { 'now-showing': 'Now showing', 'coming-soon': 'In development' };
+
+// set the one-line sentence with its last phrase in italic Caslon
+const [lead, tail] = site.sentence.split(', and ');
+---
+<Base>
+  <Ident slot="before" />
+  <section class="lobby-intro wrap" aria-labelledby="intro">
+    <p class="credit-caps"><span class="nowrap">{site.studio} ·</span> <span class="nowrap">{site.credit}</span></p>
+    <h1 id="intro" class="sentence display">
+      {tail ? (<>{lead}, and <em>{tail}</em></>) : site.sentence}
+    </h1>
+  </section>
+
+  <section class="programme wrap" aria-label="The programme">
+    {sections.map((s) => (
+      <div class="prog-section">
+        <h2 class="credit-caps">{s.label}</h2>
+        <ul class="prog-list">
+          {s.items.map((p: any) => (
+            <li class="prog-row">
+              {linked(p) ? (
+                <a href={`/shows/${p.slug}`} data-accent={p.accent} style={`--accent-row:${p.accent}`}>
+                  <span class="slate">No. {p.slate}</span>
+                  <span><span class="title">{p.title}</span><span class="pitch">{p.pitch}</span></span>
+                  <span class="status">{statusLabel[p.status]}</span>
+                </a>
+              ) : (
+                <div class="door" aria-disabled="true">
+                  <span class="slate">{p.slate}</span>
+                  <span><span class="title">{p.title}</span><span class="pitch">{p.pitch}</span></span>
+                  <span class="status">{p.door}</span>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</Base>

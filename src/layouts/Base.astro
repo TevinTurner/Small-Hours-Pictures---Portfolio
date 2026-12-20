@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import EndCredits from '../components/EndCredits.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  accent?: string;      // a show's color: the room dims into it
+  screen?: boolean;     // true on show pages
+}
+const { title, description = site.description, accent, screen = false } = Astro.props;
+const fullTitle = title ? `${title} · ${site.studio}` : `${site.studio} · ${site.credit}`;
+const style = accent ? `--accent:${accent}` : undefined;
+---
+<!doctype html>
+<html lang="en" style={style} data-screen={screen ? 'on' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#120d0a" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // letterbox: if we arrived from an internal link, start with the bars closed, then open them
+      (function () {
+        var d = document.documentElement;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+          if (sessionStorage.getItem('shp-lb') === '1') { d.classList.add('lb-closed'); sessionStorage.removeItem('shp-lb'); }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="room-light" aria-hidden="true"></div>
+    <div class="screen-light" aria-hidden="true"></div>
+    <slot name="before" />
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <EndCredits />
+    <div class="grain" aria-hidden="true"></div>
+    <div class="letterbox" aria-hidden="true"></div>
+    <script src="../scripts/site.js"></script>
+  </body>
+</html>
