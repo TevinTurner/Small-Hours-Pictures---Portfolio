@@ -196,7 +196,36 @@ Short, human, specific. One line per show. Write the way you'd describe it to a 
 
 - Astro (static), plain CSS with custom properties, and a little vanilla JS for the ident and hover glow. No framework runtime.
 - Repo: `TevinTurner/small-hours-pictures---portfolio`. Hosting: Vercel (free), connected only when you say so.
-- Tested with Playwright on desktop (1440 px) and phone (iPhone 15 size), checking keyboard use, reduced motion and Lighthouse.
+- Tested with Playwright at every size below, checking layout, keyboard use, reduced motion and Lighthouse (see section 11).
+
+---
+
+## 11. Responsive layout and device testing
+
+The site is fully responsive. The layout is built from fluid sizes, so there are no fixed "phone" and "desktop" versions that break in between. Four layout points:
+
+| Range | Layout |
+|---|---|
+| Under 600 px (phones) | One column, 20 px margins. Show page: title card, pitch, then episodes. The ident is shorter. |
+| 600–1023 px (small tablets, phones in landscape) | Two columns on show pages; the programme list gets more room. |
+| 1024–1439 px (tablets in landscape, laptops) | The full 12-column layout. |
+| 1440 px and up (desktops, big monitors) | The same layout, capped at 1600 px wide and centred, so lines never get too long. |
+
+**Test sizes (screenshots at each, portrait and landscape where it applies):**
+
+| Device class | Sizes |
+|---|---|
+| Small iPhone | iPhone SE: 375 × 667 |
+| Standard iPhone | iPhone 15 / 16: 393 × 852 |
+| Large iPhone | iPhone 16 Pro Max: 440 × 956 |
+| Small Android | Galaxy S series: 360 × 780 |
+| Standard Android | Pixel 7: 412 × 915 |
+| Tablet | iPad mini: 768 × 1024; iPad Pro 11" landscape: 1194 × 834 |
+| Laptop | 1280 × 800 (13" MacBook Air), 1366 × 768 and 1536 × 864 (common Windows laptops) |
+| Desktop | 1920 × 1080, 2560 × 1440 |
+| Edge case | 320 px wide (the narrowest phones and zoomed-in browsers) |
+
+**What this testing covers and what it doesn't:** this build environment has Chrome's engine only, which is what Android phones and most laptops use. iPhones use Safari's engine, which can't be installed here. The tests check every iPhone size for layout, but the final Safari check happens on a real iPhone: you open the private Vercel preview link on your own phone before anything goes live. I'll give you a short checklist for that.
 - Delivered as a ZIP plus `docs/BUILD.md`, `docs/USER-GUIDE.md` and `docs/TECHNICAL.md`.
 
 ---
