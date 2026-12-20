@@ -124,7 +124,7 @@ Typography rules: curly quotes, real dashes and ellipses, no orphans in headline
 ### Grid and spacing
 - 12 columns, 24 px gutters, 6 vw outer margins on desktop; 4 columns and 20 px margins on phone.
 - Spacing scale: 4 · 8 · 16 · 24 · 40 · 64 · 104 · 168. Most of the screen stays empty on purpose.
-- One deliberate break: on the show page, the title overlaps the poster's edge by one column.
+- One deliberate break: on the show page, once a show has real poster art, the title crosses well into the poster (about two columns). While the poster slot is a placeholder title card, the title stays in its own column, so the same words never sit on top of each other.
 
 ---
 

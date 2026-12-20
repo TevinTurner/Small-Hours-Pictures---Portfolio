@@ -19,7 +19,7 @@ const nextUp = show.episodes.find((e: any) => e.status !== 'released');
 <Base title={show.title} description={show.pitch} accent={show.accent} screen>
   <article class="show wrap">
     <a class="back credit-caps" href="/">← The programme</a>
-    <div class="show-grid" style="margin-top: 32px">
+    <div class:list={['show-grid', { 'has-poster': !!show.poster }]} style="margin-top: 32px">
       <div class="show-poster">
         <div class:list={['poster-frame', { vertical: show.posterShape === 'vertical' }]} data-trailer={show.trailer ? '' : undefined}>
           {show.poster ? (

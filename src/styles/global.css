@@ -266,8 +266,10 @@ html.lb-closing .letterbox::before, html.lb-closing .letterbox::after { transfor
 }
 .show-poster { grid-column: 1 / span 5; position: relative; }
 .show-body { grid-column: 7 / span 6; position: relative; z-index: 2; padding-top: clamp(24px, 8vh, 96px); }
-/* the one deliberate break: the title crosses the poster's edge by one column */
-.show-title { position: relative; margin-left: calc(-2 * (100% / 6 + 24px)); text-shadow: 0 0 24px rgb(18 13 10 / .6); }
+/* the one deliberate break: with real poster art, the title crosses well into it.
+   No overlap while the poster slot is a placeholder title card (it would repeat itself). */
+.show-title { position: relative; }
+.has-poster .show-title { margin-left: calc(-2 * (100% / 6 + 24px)); text-shadow: 0 0 24px rgb(18 13 10 / .6); }
 .poster-frame {
   position: relative; aspect-ratio: 2 / 3; background: var(--surface); overflow: hidden;
   box-shadow: 0 0 0 1px rgb(110 99 86 / .35);
@@ -335,7 +337,7 @@ html.lb-closing .letterbox::before, html.lb-closing .letterbox::after { transfor
 @media (max-width: 1023px) {
   .show-poster { grid-column: 1 / span 6; }
   .show-body { grid-column: 7 / span 6; padding-top: 0; }
-  .show-title { margin-left: 0; }
+  .has-poster .show-title { margin-left: 0; }
 }
 @media (max-width: 699px) {
   .show-grid { grid-template-columns: 1fr; gap: var(--s5); }
