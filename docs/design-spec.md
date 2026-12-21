@@ -72,8 +72,8 @@ Source: One Page Love MCP (searched December 20, 2026). Recent (recent.design) l
 - **Letterbox open:** black bars slide away top and bottom (600 ms) as you arrive.
 - **The house lights dim** to the show's accent color, which spreads from the poster as a soft radial glow at 12–18% strength.
 - **Left column (desktop):** the poster in a 2:3 frame, or 9:16 for vertical key art.
-- **Right column:** slate number, title (Caslon), the one-line pitch, a credits line, then **Episodes** in order. Each episode row shows the number, title, runtime and status. Then the **Next episode** slot, then **How it was made** (an expandable panel per episode).
-- **Placeholder state (Production No. 001):** the poster slot shows a typographic title card ("Production No. 001" in Caslon on a slow, breathing glow) and an "In development" stamp in tracked capitals. Episodes list: "Episode 1 · In production". "How it was made": "Notes open when the first episode is final." No fake credits, runtimes or numbers.
+- **Right column:** slate number, title (Caslon), the one-line pitch, a credits line, then **Episodes** in order. Each episode row shows the number, title, runtime and status. Under each episode: its **Episode synopsis**, always shown, then a small typed footnote, **How it was made**. Then the **Next episode** slot. (Changed December 21, 2026: the synopsis replaced the expandable "How it was made" panel, which became the footnote.)
+- **Placeholder state (Production No. 001):** the poster slot shows a typographic title card ("Production No. 001" in Caslon on a slow, breathing glow) and an "In development" stamp in tracked capitals. Episodes list: "Episode 1 · In production". Synopsis: "Synopsis coming soon." Footnote: "How it was made: production notes are added once the episode is final." No fake credits, runtimes or numbers.
 - **Phone:** one column. Title card first, then pitch, then episodes. The glow sits behind the title card only.
 
 ### About ("Opening credits")
@@ -247,7 +247,7 @@ The site is fully responsive. The layout is built from fluid sizes, so there are
 **Pages.**
 - **Opening (home, once per visit):** a clapperboard on the dark desk, arm raised, with an Enter button. Enter claps it and lifts it away. Reel clips can play behind it.
 - **Home: the call sheet.** A ruled header (production co., director, call time "after midnight", shooting "vertical, 9:16"), the sentence typed with its last phrase in red marker, a blue-pencil note, a taped slate for the current production, and the programme as a ruled table: slate, title, rubber-stamped status, note.
-- **Show page: the title page.** The poster taped to the page (a slate until there is one), the title typed in capitals, an "In development" stamp, credits, then the episodes as script headings ("EP. 01 — UNTITLED") with "How it was made" notes. The next-episode line is in blue pencil.
+- **Show page: the title page.** The poster taped to the page (a slate until there is one), the title typed in capitals, an "In development" stamp, credits, then the episodes as script headings ("EP. 01 — UNTITLED") each with its synopsis and a "How it was made" footnote. The next-episode line is in blue pencil.
 - **About: the crew file.** Typed bio, then a ruled crew-list form, then contact.
 - **Résumé: typed but clean.** Same paper and type, no stamps, tape or handwriting.
 - **Production notes, 404 ("Reel not found", stamped MISSING).**

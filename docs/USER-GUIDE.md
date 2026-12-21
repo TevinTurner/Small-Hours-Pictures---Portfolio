@@ -20,7 +20,7 @@ Each show is one block. This is the placeholder that's live now:
   "trailer": null,
   "credits": [{ "role": "Written and directed by", "name": "Tevin Turner" }],
   "episodes": [
-    { "number": 1, "title": null, "runtime": null, "status": "in-production", "video": null, "made": null }
+    { "number": 1, "title": null, "runtime": null, "status": "in-production", "video": null, "synopsis": null, "made": null }
   ]
 }
 ```
@@ -43,7 +43,7 @@ What each line does:
 | `credits` | Real credits only. Add a line per role. |
 | `episodes` | One line per episode, in order. |
 
-**Episode fields:** `title`, `runtime` (e.g. `"2:41"`), `status` (`in-production`, `in-edit` or `released`), `video` (path to the episode file, for later), and `made`, the short "how it was made" note that opens under the episode. See `docs/PROJECT-NOTES-TEMPLATE.md` for how to write it.
+**Episode fields:** `title`, `runtime` (e.g. `"2:41"`), `status` (`in-production`, `in-edit` or `released`), `video` (path to the episode file, for later), `synopsis`, the episode summary shown right under the episode heading (until you add one it reads "Synopsis coming soon."), and `made`, the short "how it was made" note, shown as a small footnote under the synopsis. See `docs/PROJECT-NOTES-TEMPLATE.md` for how to write it.
 
 ### Adding the first real episode, step by step
 1. Put the poster in `public/shows/<slug>/poster.webp` (WebP, about 1200 px tall, under 300 KB).

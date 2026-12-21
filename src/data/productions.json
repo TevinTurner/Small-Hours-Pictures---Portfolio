@@ -12,7 +12,7 @@
     "trailer": null,
     "credits": [{ "role": "Written and directed by", "name": "Tevin Turner" }],
     "episodes": [
-      { "number": 1, "title": null, "runtime": null, "status": "in-production", "video": null, "made": null }
+      { "number": 1, "title": null, "runtime": null, "status": "in-production", "video": null, "synopsis": null, "made": null }
     ]
   },
   {

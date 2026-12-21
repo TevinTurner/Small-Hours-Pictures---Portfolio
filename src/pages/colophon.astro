@@ -5,7 +5,7 @@ import Stamp from '../components/Stamp.astro';
 import site from '../data/site.json';
 
 const colors = [
-  { name: 'Desk', hex: '#26221C', role: 'The table the sheet sits on', ratio: '' },
+  { name: 'Desk', hex: '#211912', role: 'The walnut desk under the paper', ratio: '' },
   { name: 'Paper', hex: '#ECE4D2', role: 'Every page', ratio: '' },
   { name: 'Ink', hex: '#1D1B17', role: 'Typed text and rules', ratio: '13.6 : 1' },
   { name: 'Second ink', hex: '#4F483D', role: 'Notes and descriptions', ratio: '7.1 : 1' },
@@ -13,14 +13,18 @@ const colors = [
   { name: 'Blue pencil', hex: '#2B4C8C', role: 'Margin notes, focus', ratio: '6.6 : 1' },
 ];
 const motion = [
-  ['Opening slate', 'First visit only. Waits for you; Enter claps it and lifts it away.'],
+  ['Opening slate', 'First visit only. Waits for you; Enter or Space claps it and lifts it away.'],
+  ['Home slate', 'Claps once when it comes into view · 0.9 s'],
   ['Stamps', 'Thunk down once as they come into view · 0.26 s'],
-  ['Page change', 'The sheet slides off, the next lands on the pile · 0.25 s out, 0.4 s in'],
-  ['Programme rows', 'A highlighter swipe across the title on hover · 0.3 s'],
+  ['Page change', 'The sheet slides off, the next lands on the pile · 0.26 s out, 0.44 s in'],
+  ['Folders', 'On hover, the poster lifts and a highlighter swipes across the title · 0.32 s'],
+  ['Tags', 'Swing on their nail when you hover · 0.6 s'],
+  ['Phone menu', 'Drops down from the header like a sheet of paper · 0.24 s'],
+  ['Desk', 'On wide screens, steam rises from the mug and the lamp light breathes · 6 s, 9 s'],
 ];
 const repo = 'https://github.com/TevinTurner/small-hours-pictures---portfolio';
 ---
-<Base title="Production notes" description="How the Small Hours Pictures site was made: the idea, the logo, the type, the color and the motion.">
+<Base title="Production notes" description="How the Small Hours Pictures site was made: the idea, the logo, the type, the color, and the motion.">
   <article class="notes wrap">
     <p class="label" style="margin-top: 40px">Colophon</p>
     <h1>Production notes</h1>
@@ -30,7 +34,7 @@ const repo = 'https://github.com/TevinTurner/small-hours-pictures---portfolio';
       <p class="note-num">01</p>
       <div>
         <h2 id="n-idea" class="note-title">The idea: the paperwork</h2>
-        <p>Small Hours Pictures is a one-person studio, so the site looks like the paperwork of a small shoot. The home page is a call sheet. Each production gets a slate, each show a typed title page, and rubber stamps say where things stand.</p>
+        <p>Small Hours Pictures is a one-person studio, so the site looks like the paperwork of a small shoot. The home page is a call sheet. Each series gets a manila folder, each tool an equipment tag, each show a typed title page, and rubber stamps say where things stand. On a wide screen, the rest of the desk shows: a mug, a pencil, a strip of film, a paper clip.</p>
         <p class="rule-line">One rule decides everything: <em>it could all have come out of a real production folder.</em></p>
       </div>
     </section>
@@ -79,7 +83,7 @@ const repo = 'https://github.com/TevinTurner/small-hours-pictures---portfolio';
             <p class="meta">Blue-pencil notes in the margin. Used sparingly.</p>
           </div>
         </div>
-        <p class="meta">All three are free (SIL Open Font License, Apache License), self-hosted and trimmed to the characters the site uses: about 115 KB together. The logo is the only Caslon.</p>
+        <p class="meta">All three are free (SIL Open Font License, Apache License), self-hosted, and trimmed to the characters the site uses: about 115 KB together. The logo is the only Caslon.</p>
       </div>
     </section>
 
@@ -109,7 +113,7 @@ const repo = 'https://github.com/TevinTurner/small-hours-pictures---portfolio';
         <dl class="kv">
           {motion.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
         </dl>
-        <p class="meta">With your device set to reduce motion, everything is already in place: no slate, stamps already down, pages simply change.</p>
+        <p class="meta">With your device set to reduce motion, everything is already in place: no slate, stamps already down, the desk sits still, and pages simply change.</p>
       </div>
     </section>
 
@@ -119,7 +123,7 @@ const repo = 'https://github.com/TevinTurner/small-hours-pictures---portfolio';
         <h2 id="n-build" class="note-title">How it's built</h2>
         <dl class="kv">
           <div><dt>Framework</dt><dd>Astro, static. Plain HTML and hand-written CSS, no UI kit, very little JavaScript.</dd></div>
-          <div><dt>Texture</dt><dd>The paper grain, fibers and rough stamp edges are generated in the browser from SVG noise. No photos of paper.</dd></div>
+          <div><dt>Texture</dt><dd>The paper grain, fibers, wood grain, and rough stamp edges are generated in the browser from SVG noise, and the desk props are drawn in SVG. No photos of paper or wood.</dd></div>
           <div><dt>Content</dt><dd>One small data file per kind of thing. Adding an episode is a few lines.</dd></div>
           <div><dt>Tested</dt><dd>14 screen sizes from a 320 px phone to a 2560 px monitor, keyboard-only use, and reduced motion. Lighthouse: 100 for accessibility, best practices and SEO; 98 to 100 for performance.</dd></div>
           <div><dt>Made with</dt><dd>Directed by {site.credit}. Designed and built with Claude as studio partner.</dd></div>

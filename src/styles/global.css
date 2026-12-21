@@ -429,12 +429,15 @@ main { flex: 1; position: relative; }
 .ep-head { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
 .ep-head .pending { color: var(--ink-3); }
 .ep-status { color: var(--stamp); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
-.made { margin-top: var(--s2); }
-.made summary { cursor: pointer; list-style: none; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); display: inline-flex; gap: 8px; padding: 4px 0; }
-.made summary::-webkit-details-marker { display: none; }
-.made summary::before { content: "[+]"; }
-.made[open] summary::before { content: "[–]"; }
-.made p { margin: var(--s2) 0 0 2.6em; color: var(--ink-2); max-width: 52ch; }
+.synopsis { margin-top: var(--s3); }
+.synopsis .label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 400; }
+.synopsis p { margin: 0; max-width: 56ch; }
+.synopsis p.pending { color: var(--ink-3); }
+/* "How it was made" sits under the synopsis as a typed footnote */
+.footnote { position: relative; margin: var(--s3) 0 0; padding-top: 8px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); max-width: 60ch; }
+.footnote::before { content: ""; position: absolute; top: 0; left: 0; width: 72px; border-top: 1px solid var(--rule); }
+.fn-mark { margin-right: 4px; }
+.fn-k { letter-spacing: .06em; text-transform: uppercase; font-size: 12px; margin-right: 2px; }
 .next-ep { margin-top: var(--s4); }
 .next-ep .hand { display: inline-block; transform: rotate(-2deg); }
 

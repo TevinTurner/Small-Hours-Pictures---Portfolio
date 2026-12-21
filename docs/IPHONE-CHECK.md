@@ -6,7 +6,7 @@ The automated tests ran Chrome's engine. iPhones use Safari's, so check these by
 2. **The paper** looks like paper: faint grain, no banding, no flicker. The stamps have slightly rough edges but are easy to read. (If the stamps look blurry or blank, tell me: the rough-edge filter is the one Safari-specific risk.)
 3. **The logo in the header** is crisp black ink.
 4. **Tap "Production No. 001."** The page slides off and the show page lands, with a taped "Poster coming soon" sheet. Tap "← Back to the projects": you land on the projects list.
-5. **On the show page,** tap "How it was made": it opens and closes.
+5. **On the show page,** each episode shows its synopsis, with a small "How it was made" footnote under it. Nothing runs off the right edge.
 6. **Rotate the phone** to landscape and back: nothing spills off the side.
 7. **Tap Menu** (top right): a paper sheet drops down with Projects, About, Résumé and Contact, and the button changes to Close. The page you're on is circled in blue pencil. Tap outside the sheet: it closes.
 8. **Scroll the home page:** each stamp lands once as it comes into view.

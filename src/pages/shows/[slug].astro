@@ -15,6 +15,7 @@ const statusWords: Record<string, string> = {
   'in-edit': 'In the edit',
   released: 'Out now',
 };
+const kindLabel = show.kind === 'Series' ? 'Short Series' : show.kind;
 const released = show.episodes.filter((e: any) => e.status === 'released');
 const nextUp = show.episodes.find((e: any) => e.status !== 'released');
 const nextText = released.length === 0
@@ -36,9 +37,9 @@ const nextText = released.length === 0
           <div class:list={['poster', 'placeholder', { vertical: show.posterShape === 'vertical' }]} role="img" aria-label={`Poster for ${show.title}: coming soon.`}>
             <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
             <div class="ph">
-              <span class="label">No. {show.slate} · {show.kind}</span>
+              <span class="label">No. {show.slate} · {kindLabel}</span>
               <span class="ph-title">{show.title}</span>
-              <span class="ph-credit">A {show.kind.toLowerCase()} by <span class="nw">{site.credit}</span></span>
+              <span class="ph-credit">A {kindLabel.toLowerCase()} by <span class="nw">{site.credit}</span></span>
               <Stamp text="Poster coming soon" tilt={-6} />
             </div>
           </div>
@@ -46,7 +47,7 @@ const nextText = released.length === 0
       </div>
 
       <div class="title-page">
-        <p class="label">No. {show.slate} · {show.kind}{show.year ? ` · ${show.year}` : ''}</p>
+        <p class="label">No. {show.slate} · {kindLabel}{show.year ? ` · ${show.year}` : ''}</p>
         <h1>{show.title}</h1>
         {show.status === 'coming-soon' && <Stamp text="In development" tilt={-4} />}
         <p class="pitch">{show.pitch}</p>
@@ -66,10 +67,11 @@ const nextText = released.length === 0
                   <span class="ep-head">Ep. {String(e.number).padStart(2, '0')} — <span class:list={{ pending: !e.title }}>{e.title ?? 'Untitled'}</span></span>
                   <span class="ep-status">{e.runtime ? e.runtime : statusWords[e.status] ?? e.status}</span>
                 </div>
-                <details class="made">
-                  <summary>How it was made</summary>
-                  <p>{e.made ?? 'Notes open when this episode is final.'}</p>
-                </details>
+                <div class="synopsis">
+                  <h3 class="label">Episode synopsis</h3>
+                  <p class:list={{ pending: !e.synopsis }}>{e.synopsis ?? 'Synopsis coming soon.'}</p>
+                </div>
+                <p class="footnote"><span class="fn-mark" aria-hidden="true">*</span><span class="fn-k">How it was made:</span> {e.made ?? 'production notes are added once the episode is final.'}</p>
               </li>
             ))}
           </ol>

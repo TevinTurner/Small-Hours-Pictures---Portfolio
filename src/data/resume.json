@@ -1,6 +1,6 @@
 {
   "_source": "Tevin's master résumé (two pages, read December 15, 2026). Keep every number with its own context; don't add claims that aren't on the résumé.",
-  "headline": "I moved from psychology to computer science because I wanted to understand how technology is made, and what makes people want to use it. At Relias, I built a marketing content agent that lets the whole Marketing department produce ads, press releases, blogs and derivatives in minutes instead of hours. Before that, I spent nearly four years at Deloitte building Power Apps and automations for security and customer success teams.",
+  "headline": "I moved from psychology to computer science because I wanted to understand how technology is made, and what makes people want to use it. At Relias, I built a marketing content agent that lets the whole Marketing department produce ads, press releases, blogs, and derivatives in minutes instead of hours. Before that, I spent nearly four years at Deloitte building Power Apps and automations for security and customer success teams.",
   "roles": [
     {
       "title": "AI & Automation Specialist (Acting Lead AI & Automation Manager)",
@@ -8,10 +8,10 @@
       "place": "Raleigh, NC · Hybrid",
       "dates": "April 2026 – Present",
       "points": [
-        "Took 9+ AI solutions from ambiguous request to 100% adoption across six Marketing teams as the sole engineer, owning scoping, build, launch and training.",
+        "Took 9+ AI solutions from ambiguous request to 100% adoption across six Marketing teams as the sole engineer, owning scoping, build, launch, and training.",
         "Built a Copilot Studio agent that gives every team visibility into work across the organization, to expose duplicated work and silo-driven slowdowns.",
         "Reduced sales guide creation from 45 minutes to 3 by connecting the Salesforce, Gong, 6sense and BigMarker APIs, supporting 25–30 reps with 120 outreach briefs and expert-reviewed, opportunity-matched guides.",
-        "Cut content and social production from two hours to 15–20 minutes per piece with a derivative generator built in Copilot Studio on a Power Automate backend, using structured JSON, prompt design and expert validation."
+        "Cut content and social production from two hours to 15–20 minutes per piece with a derivative generator built in Copilot Studio on a Power Automate backend, using structured JSON, prompt design, and expert validation."
       ]
     },
     {
@@ -21,7 +21,7 @@
       "dates": "July 2021 – March 2025",
       "points": [
         "Ran 200+ discovery sessions across six business units, mapping how teams actually operated and exposing repeated handoffs and unclear ownership.",
-        "Reached adoption above 70% for a centralized customer success application serving the Identity and Access Management organization, leading training and communications with Legal, Engineering and Compliance.",
+        "Reached adoption above 70% for a centralized customer success application serving the Identity and Access Management organization, leading training and communications with Legal, Engineering, and Compliance.",
         "Cut manual effort 40% across security and customer success operations by rebuilding manual compliance processes as governed Power Apps and Power Automate workflows.",
         "Created visibility across 100+ initiatives by replacing spreadsheet tracking with real-time Power BI dashboards fed by standardized intake.",
         "Informed multimillion-dollar technology prioritization with adoption and efficiency evidence."

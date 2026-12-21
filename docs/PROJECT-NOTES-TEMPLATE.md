@@ -51,7 +51,7 @@ One line on what you'd change or build next.
 
 ## The short version (goes on the site)
 
-The show page has a **How it was made** note under each episode (the `made` field in `src/data/productions.json`). Use two or three sentences pulled from sections 2, 3 and 7:
+The show page has a **How it was made** footnote under each episode's synopsis (the `made` field in `src/data/productions.json`). Use two or three sentences pulled from sections 2, 3 and 7:
 
 > [The hard part] + [how the workflow solved it] + [the result].
 
