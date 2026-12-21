@@ -654,6 +654,18 @@ html { scroll-padding-top: var(--head-h, 84px); }
 .kv dd { margin: 0; color: var(--ink-2); }
 .kv a { text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 3px 0; }
 
+/* A tool's spec sheet (tools/*): the production-notes layout, plus a running order */
+.spec { position: relative; }
+.spec-stamp { margin-top: var(--s3); }
+.spec-stamp .stamp { font-size: 18px; }
+.run-order { list-style: none; margin: var(--s2) 0 0; padding: 0; counter-reset: run; border-top: 2px solid var(--rule); }
+.run-order li { counter-increment: run; display: grid; grid-template-columns: 3em 14em 1fr; gap: var(--s3); padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.run-order li::before { content: counter(run, decimal-leading-zero); color: var(--stamp); font-weight: 700; }
+.run-k { font-weight: 700; }
+.run-v { color: var(--ink-2); }
+.back-link { text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 3px 0; }
+.back-link:hover { color: var(--stamp); }
+
 /* ==========================================================================
    404
    ========================================================================== */
@@ -769,6 +781,8 @@ html.sheet-in .sheet { animation: sheet-in 250ms ease-out both; }
   .step-art { aspect-ratio: 16 / 9; padding: 8% 20%; }
   .note { grid-template-columns: 1fr; gap: var(--s2); }
   .kv > div { grid-template-columns: 1fr; gap: 2px; }
+  .run-order li { grid-template-columns: 2.6em 1fr; gap: 2px var(--s2); }
+  .run-order .run-v { grid-column: 2; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
