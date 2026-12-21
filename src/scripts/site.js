@@ -21,11 +21,15 @@ if (reduce.matches || !('IntersectionObserver' in window)) {
   stamps.forEach((s) => io.observe(s));
 }
 
-/* ---------- page changes: this page fades, the next one glides up into place ---------- */
-// The outgoing page keeps no named sheet, so the new page lands at its top (or its #section), never mid-page.
-window.addEventListener('pageswap', () => {
+/* ---------- page changes: the top sheet is pulled off, the next page is underneath ---------- */
+// The outgoing sheet gets its own name, so the browser slides it away instead of morphing it into
+// the new page, and the new page lands at its top (or its #section), never mid-page.
+window.addEventListener('pageswap', (e) => {
   const s = document.querySelector('.sheet');
-  if (s) s.style.viewTransitionName = 'none';
+  if (!s || !e.viewTransition) return;
+  s.style.viewTransitionName = 'sheet-old';
+  const r = s.getBoundingClientRect();
+  try { sessionStorage.setItem('shp-pull', `${Math.round(innerWidth / 2 - r.left)}px ${Math.round(innerHeight / 2 - r.top)}px`); } catch {}
 });
 window.addEventListener('pageshow', () => {
   const s = document.querySelector('.sheet');
@@ -43,7 +47,7 @@ function isInternal(a, e) {
 }
 // Browsers with cross-document view transitions (recent Chrome, Edge, Safari) swap the sheets
 // themselves (see @view-transition in global.css), with no empty desk between pages.
-// Everyone else gets this scripted slide.
+// Everyone else gets this scripted pull: the sheet slides off, then the next page appears.
 const nativeSwap = 'onpagereveal' in window;
 document.addEventListener('click', (e) => {
   const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
@@ -51,7 +55,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   try { sessionStorage.setItem('shp-sheet', '1'); } catch {}
   root.classList.add('sheet-out');
-  setTimeout(() => { location.href = a.href; }, 420);
+  setTimeout(() => { location.href = a.href; }, 600);
 });
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) root.classList.remove('sheet-out', 'sheet-in');

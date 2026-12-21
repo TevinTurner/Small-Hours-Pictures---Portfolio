@@ -259,6 +259,6 @@ The site is fully responsive. The layout is built from fluid sizes, so there are
 
 **Texture.** Paper grain and fibers from SVG noise; stamps get rough edges from one SVG displacement filter. No photos of paper.
 
-**Motion.** Paper doesn't glide; things land. Stamps thunk down once when seen (0.26 s). Pages: the sheet slides off (0.26 s) and the next lands on the pile (0.42 s). The slate claps once. Programme titles get a highlighter swipe on hover (0.32 s). Reduced motion: everything already in place.
+**Motion.** Paper doesn't glide; things land. Stamps thunk down once when seen (0.26 s). Pages: the top sheet is pulled off the pile from where you were reading (0.75 s), with the next page already underneath. The slate claps once. Programme titles get a highlighter swipe on hover (0.32 s). Reduced motion: everything already in place.
 
 **Unchanged.** Logo (the mono version on paper), content files, three-link nav, contact (LinkedIn only), accessibility targets, the 14-size device matrix.
