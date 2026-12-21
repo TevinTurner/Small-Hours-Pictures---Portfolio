@@ -30,7 +30,7 @@ npm run dev
 
 Open http://localhost:4321 in your browser. The page reloads by itself every time you save a file. Stop it with `Ctrl + C`.
 
-To see the opening slate again, open the site in a new tab or a private window (it shows once per visit).
+To see the opening slate again, open the site in a new tab or a private window (it shows once per visit, and only when the visit starts on the home page).
 
 ### About the `npm audit` warning
 `npm install` reports 4 moderate issues in `css-what`, a library used by the SVG optimizer that Astro runs while building. They only matter when processing untrusted CSS or SVG during the build, and none of that code is sent to visitors: the live site is plain HTML and CSS. **Don't run `npm audit fix --force`.** It would downgrade Astro from 7 to 5 and break the site. The issue goes away when Astro updates that dependency; `npm update` picks it up then.

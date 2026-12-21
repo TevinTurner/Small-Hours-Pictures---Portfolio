@@ -97,7 +97,7 @@ The home page sentence is `sentence` in the same file. The part after ", and " i
 
 ## Opening posters: `openingStills` in `src/data/site.json`
 
-The home page opens with a clapperboard and an **Enter** button, once per visit. It claps and lifts away by itself about 2.6 seconds after it's in (so someone skimming never has to find a button), or straight away on a click, Enter, Space, Esc, the down arrow or a scroll. Behind the slate, the series posters (the `poster` field in `productions.json`) fade in and out across the dark desk, dimmed, each at a new spot and tilt, never over the slate or the Enter button. Up to four show at once on a computer, two on a phone. Until there are a few posters, add stills so the same picture doesn't keep coming back (up to twelve pictures in all, posters first):
+The home page opens with a clapperboard and an **Enter** button, once per visit, and only when the visit starts on the home page (someone who lands on a show page or the résumé and then clicks through to home goes straight to the call sheet). It claps and lifts away by itself about 2.6 seconds after it's in (so someone skimming never has to find a button), or straight away on a click, Enter, Space, Esc, the down arrow or a scroll. Behind the slate, the series posters (the `poster` field in `productions.json`) fade in and out across the dark desk, dimmed, each at a new spot and tilt, never over the slate or the Enter button. Up to four show at once on a computer, two on a phone. Until there are a few posters, add stills so the same picture doesn't keep coming back (up to twelve pictures in all, posters first):
 
 ```json
 "openingStills": ["/opening/ep1-still-1.webp", "/opening/ep1-still-2.webp"]
