@@ -18,6 +18,7 @@ Each show is one block. This is the placeholder that's live now:
   "accent": "#F2C987",
   "poster": null,
   "trailer": null,
+  "extras": [],
   "credits": [{ "role": "Written and directed by", "name": "Tevin Turner" }],
   "episodes": [
     { "number": 1, "title": null, "runtime": null, "status": "in-production", "video": null, "synopsis": null, "made": null }
@@ -39,11 +40,12 @@ What each line does:
 | `poster` | Path to the poster image, e.g. `"/shows/first-light/poster.webp"`. While it's `null`, the show page shows a taped "Poster coming soon" sheet. The same poster is paper-clipped to the front of the series' manila folder in the projects list. |
 | `posterShape` | Optional. Set to `"vertical"` for 9:16 key art instead of 2:3. |
 | `posterAlt` | A plain description of what's in the poster, for screen readers. |
-| `trailer` | Path to a short muted `.mp4`. It plays when someone holds the pointer over the poster (desktop only). |
+| `trailer` | A YouTube link to the trailer. A **Watch the trailer** button appears under the poster and plays it, with sound, in the screening room. Before any episode is out it's the main button; after that it sits under **Play**. |
+| `extras` | Montages, behind-the-scenes clips, collages. See **Extras** below. |
 | `credits` | Real credits only. Add a line per role. |
 | `episodes` | One line per episode, in order. |
 
-**Episode fields:** `title`, `runtime` (e.g. `"2:41"`), `status` (`in-production`, `in-edit` or `released`), `video` (path to the episode file, for later), `synopsis`, the episode summary shown right under the episode heading (until you add one it reads "Synopsis coming soon."), and `made`, the short "how it was made" note, shown as a small footnote under the synopsis. See `docs/PROJECT-NOTES-TEMPLATE.md` for how to write it.
+**Episode fields:** `title`, `runtime` (e.g. `"2:41"`), `status` (`in-production`, `in-edit` or `released`), `video` (the episode's YouTube link; see **Episodes on YouTube**), `synopsis`, the episode summary shown right under the episode heading (until you add one it reads "Synopsis coming soon."), and `made`, the short "how it was made" note, shown as a small footnote under the synopsis. See `docs/PROJECT-NOTES-TEMPLATE.md` for how to write it.
 
 ### Adding the first real episode, step by step
 1. Put the poster in `public/shows/<slug>/poster.webp` (WebP, about 1200 px tall, under 300 KB).
@@ -92,6 +94,24 @@ Upload each episode to YouTube (public or unlisted both work), then paste its li
 ```
 
 Any YouTube link works (`youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/shorts/…`). The series page then shows a **Play Ep. 01** button under the poster and a **Play** link on each released episode. They open the screening room: a dark screen with the episode in a vertical frame, Previous and Next, and Close (or Esc). When an episode ends, an "Up next: Ep. 02" card shows for 1.5 seconds and the next episode plays. After the last released one, a card says "That's all for now." and names the next episode's status. A visitor who stops partway sees **Continue Ep. 03** next time. Nothing from YouTube loads until someone presses Play.
+
+## Extras
+
+Each series page can have an **Extras** section under the episodes, laid out like a contact sheet. It only appears once there's at least one extra. Add them to the show's `extras` list:
+
+```json
+"extras": [
+  { "type": "video", "title": "Season montage", "video": "https://youtu.be/XXXXXXXXXXX", "runtime": "1:05", "thumb": "/shows/production-001/montage.webp" },
+  { "type": "video", "title": "Behind the scenes: the rooftop", "video": "https://youtu.be/XXXXXXXXXXX", "afterEpisode": 3 },
+  { "type": "image", "title": "Episode 1 collage", "src": "/shows/production-001/ep1-collage.webp", "alt": "Nine stills from episode 1's opening" },
+  { "type": "image", "title": "Character board", "src": "/shows/production-001/board.webp", "kind": "Board" }
+]
+```
+
+- **Videos** (`"type": "video"`) play in the screening room, on their own (no rolling on). `thumb` is optional: without it the print shows the title in marker. `runtime` is optional.
+- **Pictures** (`"type": "image"`) open full size in a lightbox, with Previous and Next (or the arrow keys). `kind` is the small label under the title; it says "Collage" unless you set it. Write `alt` as a plain description for screen readers.
+- **`afterEpisode`**: the episode an extra spoils. The extra stays hidden until that episode is released, then shows "After Ep. 03". Leave it out for extras that spoil nothing.
+- Put the files in `public/shows/<slug>/`. Keep pictures under about 400 KB (WebP or JPEG, 1600 px on the long side is plenty).
 
 ## Résumé: `src/data/resume.json`
 

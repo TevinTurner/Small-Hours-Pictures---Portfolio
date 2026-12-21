@@ -16,7 +16,8 @@ src/data/              site.json, productions.json, resume.json  ← the content
 src/components/        Header, Logo, Ident (opening slate), Slate, Stamp, EndCredits
 src/layouts/Base.astro page shell: head, #rough filter, the sheet, scripts
 src/pages/             index (call sheet), shows/[slug], about (crew file), resume, colophon (Production notes), 404
-src/scripts/site.js    stamps, page changes, trailers
+src/scripts/site.js    stamps, page changes, home slate, phone menu
+src/scripts/player.js  screening room (episodes, trailer, video extras) and the lightbox
 src/styles/global.css  tokens + every style
 ```
 
@@ -30,7 +31,7 @@ src/styles/global.css  tokens + every style
 | Home slate | `site.js`. Once the slate is half in view (and after the opening has lifted), the arm lifts and claps shut once (0.9 s), with a small shake. None under reduced motion. |
 | Projects section | Grouped by `kind`. **Short Series** (`kind: "Series"`): manila production folders in a grid, each with a typed tab, a sheet sticking out, the poster paper-clipped to the front (2:3, or 9:16 with `posterShape: "vertical"`; a blank print until a poster is set), the status stamp and the pitch; the whole folder is the link, and hover or focus lifts the print and swipes the highlighter over the title. **Tools** (`"Tool"`): manila equipment tags hung on a nail by a string ("Property of Small Hours Pictures", slate number in marker, title, pitch, stamp); they swing slightly on hover. From 700 px, Short Series and Tools sit side by side (about 2:1). **Workshop** (`"Hardware"`): while every item has status `workshop`, it shows only as a pencil note ("Workshop: lights off for now."); once one is ready it gets a section. Any other kind falls back to the ruled table. |
 | Projects rows | Linked rows: the title's `::after` covers the whole row, so the row is the link. Hover/focus swipes a highlighter (the show's `accent`, else `--highlight`) across the title and shows "→". |
-| Trailer on hover | A `.poster[data-trailer]` with a `<video>` plays muted after a 300 ms held hover, only on fine pointers and never under reduced motion. |
+| Trailer and extras | `trailer` (YouTube link) adds a Watch the trailer button that opens the screening room for that one video. `extras` render as a contact sheet under the episodes: video extras open in the screening room (no roll-on), picture extras in a lightbox `<dialog>` (arrow keys, Previous and Next). An extra with `afterEpisode` is left out of the build until that episode is released. The old muted hover trailer is gone. |
 
 Only `transform`, `opacity` and `background-size` are animated.
 

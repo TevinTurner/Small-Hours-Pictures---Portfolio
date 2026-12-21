@@ -48,21 +48,6 @@ window.addEventListener('pageshow', (e) => {
   if (e.persisted) root.classList.remove('sheet-out', 'sheet-in');
 });
 
-/* ---------- trailers: play muted after a held hover (desktop only, never under reduced motion) ---------- */
-const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-document.querySelectorAll('[data-trailer]').forEach((frame) => {
-  const video = frame.querySelector('video');
-  if (!video) return;
-  let t;
-  frame.addEventListener('pointerenter', () => {
-    if (!canHover.matches || reduce.matches) return;
-    t = setTimeout(() => { frame.classList.add('playing'); video.play().catch(() => {}); }, 300);
-  });
-  frame.addEventListener('pointerleave', () => {
-    clearTimeout(t); frame.classList.remove('playing'); video.pause();
-  });
-});
-
 /* ---------- the slate on the home page claps once, after the opening has lifted ---------- */
 const homeSlate = document.querySelector('.intro .slate');
 if (homeSlate && !reduce.matches && 'IntersectionObserver' in window) {

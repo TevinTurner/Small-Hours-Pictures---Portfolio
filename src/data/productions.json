@@ -10,6 +10,7 @@
     "accent": "#F2C987",
     "poster": null,
     "trailer": null,
+    "extras": [],
     "credits": [{ "role": "Written and directed by", "name": "Tevin Turner" }],
     "episodes": [
       { "number": 1, "title": null, "runtime": null, "status": "in-production", "video": null, "synopsis": null, "made": null }

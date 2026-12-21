@@ -28,6 +28,16 @@ const playable = show.episodes
 const after = show.episodes.find((e: any) => e.status !== 'released');
 const endText = after ? `Ep. ${pad(after.number)} is ${(statusWords[after.status] ?? 'coming').toLowerCase()}.` : 'That was the last episode.';
 const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+// the trailer and the extras. An extra tied to an episode ("afterEpisode") stays
+// hidden until that episode is out, so nothing turns up ahead of the story.
+const trailerId = ytId(show.trailer);
+const isOut = (n: number | undefined) => !n || show.episodes.some((e: any) => e.number === n && e.status === 'released');
+const extras = (show.extras ?? [])
+  .filter((x: any) => isOut(x.afterEpisode))
+  .map((x: any) => ({ ...x, id: x.type === 'video' ? ytId(x.video) : null }))
+  .filter((x: any) => (x.type === 'video' && x.id) || (x.type === 'image' && x.src));
+const stills = extras.filter((x: any) => x.type === 'image');
+const hasRoom = playable.length > 0 || trailerId || extras.some((x: any) => x.type === 'video');
 const kindLabel = show.kind === 'Series' ? 'Short Series' : show.kind;
 const released = show.episodes.filter((e: any) => e.status === 'released');
 const nextUp = show.episodes.find((e: any) => e.status !== 'released');
@@ -41,10 +51,9 @@ const nextText = released.length === 0
     <div class="show-grid">
       <div>
         {show.poster ? (
-          <div class:list={['poster', { vertical: show.posterShape === 'vertical' }]} data-trailer={show.trailer ? '' : undefined}>
+          <div class:list={['poster', { vertical: show.posterShape === 'vertical' }]}>
             <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
             <img src={show.poster} alt={show.posterAlt ?? ''} width="800" height="1200" decoding="async" />
-            {show.trailer && <video src={show.trailer} muted playsinline loop preload="none" aria-label={`Trailer: ${show.title}`}></video>}
           </div>
         ) : (
           <div class:list={['poster', 'placeholder', { vertical: show.posterShape === 'vertical' }]} role="img" aria-label={`Poster for ${show.title}: coming soon.`}>
@@ -61,6 +70,12 @@ const nextText = released.length === 0
           <a class="play-btn" href={watchUrl(playable[0].id)} data-play={playable[0].n} data-continue>
             <span class="play-tri" aria-hidden="true">▶</span>
             <span class="play-text">Play Ep. {pad(playable[0].n)}</span>
+          </a>
+        )}
+        {trailerId && (
+          <a class:list={['play-btn', { alt: playable.length > 0 }]} href={watchUrl(trailerId)} data-clip={trailerId} data-clip-title="Trailer">
+            <span class="play-tri" aria-hidden="true">▶</span>
+            <span class="play-text">Watch the trailer</span>
           </a>
         )}
       </div>
@@ -102,11 +117,39 @@ const nextText = released.length === 0
           </ol>
           <p class="next-ep" aria-live="polite"><span class="hand">{nextText}</span></p>
         </section>
+
+        {extras.length > 0 && (
+          <section class="extras" aria-labelledby="extras-h">
+            <h2 id="extras-h" class="spaced">Extras</h2>
+            <ul class="contact">
+              {extras.map((x: any, i: number) => (
+                <li class="extra" style={`--tilt:${[-1.5, 1.2, -0.6, 1.8][i % 4]}deg`}>
+                  {x.type === 'video' ? (
+                    <a class="extra-link" href={watchUrl(x.id)} data-clip={x.id} data-clip-title={x.title}>
+                      <span class:list={['extra-print', { blank: !x.thumb }]}>
+                        {x.thumb ? <img src={x.thumb} alt="" loading="lazy" decoding="async" /> : <span class="extra-blank" aria-hidden="true">{x.title}</span>}
+                        <span class="extra-play" aria-hidden="true">▶</span>
+                      </span>
+                      <span class="extra-title">{x.title}</span>
+                      <span class="extra-k">Video{x.runtime && ` · ${x.runtime}`}{x.afterEpisode && <> · <span class="nw">After Ep. {pad(x.afterEpisode)}</span></>}</span>
+                    </a>
+                  ) : (
+                    <button type="button" class="extra-link" data-still={stills.indexOf(x)}>
+                      <span class="extra-print"><img src={x.src} alt="" loading="lazy" decoding="async" /></span>
+                      <span class="extra-title">{x.title}</span>
+                      <span class="extra-k">{x.kind ?? 'Collage'}{x.afterEpisode && <> · <span class="nw">After Ep. {pad(x.afterEpisode)}</span></>}</span>
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   </article>
 
-  {playable.length > 0 && (
+  {hasRoom && (
     <dialog class="screening" id="screening" aria-labelledby="sr-title" data-slug={show.slug} data-episodes={JSON.stringify(playable)} data-end={endText}>
       <div class="sr-top">
         <div>
@@ -127,6 +170,24 @@ const nextText = released.length === 0
         </div>
       </div>
       <p class="sr-note hand" aria-live="polite" hidden></p>
+      <div class="sr-controls">
+        <button type="button" class="sr-nav" data-step="-1">← Previous</button>
+        <span class="sr-count"></span>
+        <button type="button" class="sr-nav" data-step="1">Next →</button>
+      </div>
+    </dialog>
+  )}
+
+  {stills.length > 0 && (
+    <dialog class="screening lightbox" id="lightbox" aria-labelledby="lb-title" data-stills={JSON.stringify(stills.map((x: any) => ({ src: x.src, title: x.title, alt: x.alt ?? '' })))}>
+      <div class="sr-top">
+        <div>
+          <p class="label">Extras · {show.title}</p>
+          <h2 id="lb-title" class="sr-title"></h2>
+        </div>
+        <button type="button" class="sr-close" data-close>Close <span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="lb-stage"><img class="lb-img" alt="" /></div>
       <div class="sr-controls">
         <button type="button" class="sr-nav" data-step="-1">← Previous</button>
         <span class="sr-count"></span>
