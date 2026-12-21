@@ -21,7 +21,7 @@ if (reduce.matches || !('IntersectionObserver' in window)) {
   stamps.forEach((s) => io.observe(s));
 }
 
-/* ---------- page changes: this sheet slides off, the next one lands on the pile ---------- */
+/* ---------- page changes: this page fades, the next one glides up into place ---------- */
 function isInternal(a, e) {
   if (!a || e.defaultPrevented || e.button !== 0) return false;
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
@@ -42,7 +42,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   try { sessionStorage.setItem('shp-sheet', '1'); } catch {}
   root.classList.add('sheet-out');
-  setTimeout(() => { location.href = a.href; }, 240);
+  setTimeout(() => { location.href = a.href; }, 420);
 });
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) root.classList.remove('sheet-out', 'sheet-in');

@@ -71,7 +71,7 @@ LinkedIn is filled in (your choice, December 20, 2026); email stays off the site
 
 - `email`: just the address, e.g. `"hello@yourdomain.com"`. Consider a studio address instead of your personal one.
 - `linkedin` etc.: the full `https://` link.
-- `resumePdf`: put the PDF in `public/` (e.g. `public/tevin-turner-resume.pdf`) and set `"/tevin-turner-resume.pdf"`. A **Download PDF** link appears on the Résumé page.
+- `resumePdf`: put the PDF in `public/` (e.g. `public/Tevin_Turner_Resume.pdf`) and set `"/Tevin_Turner_Resume.pdf"`. A **Download PDF** link appears on the Résumé page.
 
 The home page sentence is `sentence` in the same file. The part after ", and " is written over in red marker. The blue-pencil note under it is `note` (e.g. `"first episode coming soon"`); leave it empty to hide it.
 
@@ -122,7 +122,7 @@ Each series page can have an **Extras** section under the episodes, laid out lik
 
 Copied from your master résumé. Edit roles, points, education and skills here. Keep every number with its own context (the 100% adoption is Relias; the 70% is Deloitte).
 
-**The PDF** (`public/tevin-turner-resume.pdf`) is printed from the Résumé page, so it always matches it. It has no email or phone, only your LinkedIn. After you change `resume.json`, ask me to reprint it (or open the Résumé page in Chrome, choose Print, then Save as PDF: the page has its own print layout, one letter-size page). To hide the Download PDF button, set `resumePdf` in `site.json` to `""`.
+**The PDF** (`public/Tevin_Turner_Resume.pdf`) is your own résumé file, supplied by you (December 21, 2026). It's linked from **Download PDF** on the Résumé page, including the At a glance box. It is not generated from the page, so its wording can differ from `resume.json`. It includes your email and phone number, by your choice, so they're public in the repo and on the site. To replace it, drop a new file in `public/` with the same name. The Résumé page still has its own print layout (one letter-size page, LinkedIn only) if someone prints the page itself. To hide the Download PDF button, set `resumePdf` in `site.json` to `""`.
 
 ## Your photo (About page): `photo` in `src/data/site.json`
 

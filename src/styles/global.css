@@ -10,6 +10,7 @@
 @font-face { font-family: "Caveat"; src: url("/fonts/caveat.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
 :root {
+  --glide: cubic-bezier(0.16, 1, 0.3, 1); /* long, soft ease-out for page changes */
   /* color: paper, ink, one stamp, one pencil */
   --desk: #26221c;        /* the table the sheet sits on */
   --paper: #ece4d2;
@@ -693,19 +694,20 @@ html.ident-on { overflow: hidden; }
 /* ==========================================================================
    Page changes: a new sheet goes on the pile
    ========================================================================== */
-html.sheet-out .sheet { transform: translateX(-28px) rotate(-.6deg); opacity: 0; transition: transform 260ms var(--ease), opacity 260ms var(--ease); }
-html.sheet-in .sheet { animation: sheet-in 420ms var(--ease) both; }
-@keyframes sheet-in { from { transform: translateY(28px) rotate(.5deg); opacity: 0; } to { transform: none; opacity: 1; } }
+html.sheet-out .sheet { transform: translateY(-10px); opacity: 0; transition: transform 450ms cubic-bezier(.4, 0, .2, 1), opacity 450ms cubic-bezier(.4, 0, .2, 1); }
+html.sheet-in .sheet { animation: sheet-in 900ms var(--glide) both; }
+@keyframes sheet-in { from { transform: translateY(36px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* Native page swap: the old sheet slides off and the new one lands, in one movement, while the desk stays put */
 @view-transition { navigation: auto; }
 .sheet { view-transition-name: sheet; }
-::view-transition-group(sheet) { animation-duration: 460ms; animation-timing-function: var(--ease); }
-::view-transition-old(sheet) { animation: sheet-off 260ms var(--ease) both; }
-::view-transition-new(sheet) { animation: sheet-on 440ms var(--ease) 60ms both; }
+::view-transition-group(sheet) { animation-duration: 1050ms; animation-timing-function: var(--glide); }
+/* the old page fades and lifts a touch while the next one glides up into place, overlapping */
+::view-transition-old(sheet) { animation: sheet-off 450ms cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-new(sheet) { animation: sheet-on 900ms var(--glide) 150ms both; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-@keyframes sheet-off { to { transform: translateX(-28px) rotate(-.6deg); opacity: 0; } }
-@keyframes sheet-on { from { transform: translateY(28px) rotate(.5deg); opacity: 0; } }
+@keyframes sheet-off { to { transform: translateY(-10px); opacity: 0; } }
+@keyframes sheet-on { from { transform: translateY(36px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
