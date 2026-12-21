@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stamp from '../../components/Stamp.astro';
+import site from '../../data/site.json';
+import productions from '../../data/productions.json';
+
+// The tool's spec sheet. Its name, slate, pitch and status come from productions.json,
+// so the home page tag and this page always agree.
+const tool = (productions as any[]).find((p) => p.slug === 'beat-sheet');
+
+const steps = [
+  ['Find the shots', 'Plain video analysis marks every cut in the episode, so each shot can be handled on its own.'],
+  ['Read them against the script', "An AI model looks at frames from each shot next to the episode's script: who's in it, what's happening, which line it belongs to, and how charged the moment is. This is the only step that uses AI."],
+  ['Hold back the ending', "Rules built on the script's timing keep the last scenes and the cliffhanger out of every cut."],
+  ['Measure the music', 'Songs are uploaded as audio files and kept in the library for reuse. The beats are measured from the file itself, so every cut can land on one.'],
+  ['Cut', 'The strongest shots are laid onto the beats in the shape of the chosen mode, with the series title on the end card.'],
+  ['Mix the sound', 'Clip by clip: the song, the scene, or both (more below).'],
+  ['Watermark and export', 'Vertical 9:16, with the studio mark burned in, ready for TikTok, Reels and the site.'],
+];
+
+const modes = [
+  ['Teaser', '10 to 30 seconds. The most charged moments, building to one held shot, then the title.'],
+  ['Trailer', '30 to 60 seconds. A small story: setup, tension, the turn, a fast run of moments, the title, the date.'],
+  ['Episode promo', 'Under 10 seconds. "Episode 3," one moment, the title. Quick enough to make for every release.'],
+  ['Fan montage', '10 to 25 seconds, in the style of the edits fans make: cut hard to a song, slowing into a beat and snapping back on it, a quick push in on a face for the big hits, stills mixed in with the clips.'],
+];
+---
+<Base title={`${tool.title}: a tool`} description={`${tool.title}, a tool from ${site.studio}. ${tool.pitch}`}>
+  <article class="notes spec wrap">
+    <p class="label" style="margin-top: 40px">Tool · {tool.slate}</p>
+    <h1>{tool.title}</h1>
+    <p class="notes-lede">{tool.pitch}</p>
+    <div class="spec-stamp"><Stamp text={tool.door} tilt={-6} /></div>
+
+    <section class="note" aria-labelledby="t-why">
+      <p class="note-num">01</p>
+      <div>
+        <h2 id="t-why" class="note-title">Why it exists</h2>
+        <p>Every episode needs promos: a teaser before it drops, a short promo when it's out, a trailer for the season, and the kind of fan edit people actually share. Cutting each one by hand is slow, fiddly work.</p>
+        <p>The tools out there weren't built for a scripted drama. AI clipping tools go looking for someone talking to the camera. AI trailer makers write a new trailer and generate new footage for it. Neither knows what happens in the story, or which shot gives the ending away.</p>
+        <p class="rule-line">The idea: <em>let the script do the choosing.</em></p>
+        <p>A beat sheet is the page a writer uses to list a story's turning points. Beats are also what an editor cuts to. The tool works with both at once, lining up the script's beats with the song's.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="t-how">
+      <p class="note-num">02</p>
+      <div>
+        <h2 id="t-how" class="note-title">How it works</h2>
+        <ol class="run-order">
+          {steps.map(([k, v]) => (<li><span class="run-k">{k}</span><span class="run-v">{v}</span></li>))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="t-modes">
+      <p class="note-num">03</p>
+      <div>
+        <h2 id="t-modes" class="note-title">Four modes</h2>
+        <dl class="kv">
+          {modes.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+        <p class="meta">Every cut comes from the finished episodes, so the faces on screen are the series' own cast. Nothing is regenerated.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="t-sound">
+      <p class="note-num">04</p>
+      <div>
+        <h2 id="t-sound" class="note-title">Sound, clip by clip</h2>
+        <p>Each clip gets a switch: the song, the scene's own sound, or both. When a line needs to be heard, the song dips under it with a short fade and comes back after. A moment can also be marked for silence, the half-second of nothing before the drop.</p>
+        <p>The AI suggests where a line should come through, since it knows which shots carry dialogue. The final call stays with the editor.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="t-mark">
+      <p class="note-num">05</p>
+      <div>
+        <h2 id="t-mark" class="note-title">The watermark station</h2>
+        <p>Not everything needs cutting. Drop in a finished episode, a collage or a still, and it comes back with the {site.studio} mark on it. Everything that gets posted carries the mark; the clean master stays private and can still be downloaded.</p>
+        <p>The mark is a file uploaded once (a PNG with a transparent background, or the vector logo), with its size, opacity and position set once. Swap the file and every new export picks it up.</p>
+        <p>A watermark won't stop a determined thief, so it sits where cropping it out would ruin the shot.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="t-build">
+      <p class="note-num">06</p>
+      <div>
+        <h2 id="t-build" class="note-title">Under the hood</h2>
+        <dl class="kv">
+          <div><dt>AI</dt><dd>One model, one job: reading shots against the script. It sees frames and the script, nothing else, and it can't take actions. No agents.</dd></div>
+          <div><dt>Backend</dt><dd>Supabase. Episodes, songs, stills and finished edits are stored together, and each edit's settings are saved so it can be reopened and re-cut.</dd></div>
+          <div><dt>Sign-in</dt><dd>Google sign-in, with a single account allowed. There's no public sign-up.</dd></div>
+          <div><dt>Data</dt><dd>Row-level rules on every table, so only the owner can read or write a row. Queries are parameterized; nothing typed into the app is ever pasted into SQL.</dd></div>
+          <div><dt>Uploads</dt><dd>Each file's real type and size are checked, and uploads and requests are rate-limited.</dd></div>
+          <div><dt>Files</dt><dd>Private storage. Download links expire after a short time. Keys live on the server, never in the page.</dd></div>
+          <div><dt>Music</dt><dd>Uploaded audio files (MP3 or WAV), any track the studio has the rights to. Or the cut is timed to a song and exported without music, and the song is added from TikTok's or Instagram's own sound library when posting. Spotify's rules don't allow its music in videos, so it isn't used for audio.</dd></div>
+          <div><dt>Still deciding</dt><dd>Where the heavy video work runs: a small processing server, or the browser itself. Cost and speed on full-length episodes will decide it.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="t-status">
+      <p class="note-num">07</p>
+      <div>
+        <h2 id="t-status" class="note-title">Where it stands</h2>
+        <p>In planning. The design is set and nothing is built yet. The first real test will be the first episode of Production No. 001, once it's final. The cuts Beat Sheet makes will show up here, next to how they were made.</p>
+        <p><a class="back-link" href="/">← Back to the call sheet</a></p>
+      </div>
+    </section>
+  </article>
+</Base>

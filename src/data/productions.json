@@ -18,11 +18,12 @@
   },
   {
     "slate": "T-01",
-    "slug": "teaser-cutter",
-    "title": "The Teaser Cutter",
+    "slug": "beat-sheet",
+    "title": "Beat Sheet",
     "status": "planning",
     "kind": "Tool",
-    "pitch": "A tool that cuts a teaser from an episode using its own script, and never spoils the ending.",
+    "pitch": "Cuts teasers, trailers and fan-style edits from an episode, using its own script. Keeps the ending out.",
+    "page": true,
     "door": "In planning"
   },
   {
