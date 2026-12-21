@@ -68,7 +68,7 @@ const [before, tail] = site.sentence.split(', and ');
       <div class="shelf">
       {series && (
         <section class="series" aria-labelledby="grp-series">
-          <h3 class="series-h" id="grp-series">Series<span class="n">{String(series.items.length).padStart(2, '0')}</span></h3>
+          <h3 class="series-h" id="grp-series">Short Series<span class="n">{String(series.items.length).padStart(2, '0')}</span></h3>
           <ul class="folders">
             {series.items.map((p: any, i: number) => (
               <li class:list={['folder', linked(p) ? 'linked' : 'closed']} style={`--tilt:${[-0.8, 0.7, -0.4][i % 3]}deg;${p.accent ? `--hl:${p.accent}` : ''}`}>
