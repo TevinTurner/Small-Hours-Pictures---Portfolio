@@ -12,7 +12,7 @@ const steps = [
   ['Find the shots', 'Plain video analysis marks every cut in the episode, so each shot can be handled on its own.'],
   ['Read them against the script', "An AI model looks at frames from each shot next to the episode's script: who's in it, what's happening, which line it belongs to, and how charged the moment is. This is the only step that uses AI."],
   ['Hold back the ending', "Rules built on the script's timing keep the last scenes and the cliffhanger out of every cut."],
-  ['Measure the music', 'The beats are measured from the song file itself, so every cut can land on one.'],
+  ['Measure the music', 'Songs are uploaded as audio files and kept in the library for reuse. The beats are measured from the file itself, so every cut can land on one.'],
   ['Cut', 'The strongest shots are laid onto the beats in the shape of the chosen mode, with the series title on the end card.'],
   ['Mix the sound', 'Clip by clip: the song, the scene, or both (more below).'],
   ['Watermark and export', 'Vertical 9:16, with the studio mark burned in, ready for TikTok, Reels and the site.'],
@@ -78,6 +78,7 @@ const modes = [
       <div>
         <h2 id="t-mark" class="note-title">The watermark station</h2>
         <p>Not everything needs cutting. Drop in a finished episode, a collage or a still, and it comes back with the {site.studio} mark on it. Everything that gets posted carries the mark; the clean master stays private and can still be downloaded.</p>
+        <p>The mark is a file uploaded once (a PNG with a transparent background, or the vector logo), with its size, opacity and position set once. Swap the file and every new export picks it up.</p>
         <p>A watermark won't stop a determined thief, so it sits where cropping it out would ruin the shot.</p>
       </div>
     </section>
@@ -93,7 +94,7 @@ const modes = [
           <div><dt>Data</dt><dd>Row-level rules on every table, so only the owner can read or write a row. Queries are parameterized; nothing typed into the app is ever pasted into SQL.</dd></div>
           <div><dt>Uploads</dt><dd>Each file's real type and size are checked, and uploads and requests are rate-limited.</dd></div>
           <div><dt>Files</dt><dd>Private storage. Download links expire after a short time. Keys live on the server, never in the page.</dd></div>
-          <div><dt>Music</dt><dd>Any track the studio has the rights to. Or the cut is timed to a song and exported without music, and the song is added from TikTok's or Instagram's own sound library when posting. Spotify's rules don't allow its music in videos, so it isn't used for audio.</dd></div>
+          <div><dt>Music</dt><dd>Uploaded audio files (MP3 or WAV), any track the studio has the rights to. Or the cut is timed to a song and exported without music, and the song is added from TikTok's or Instagram's own sound library when posting. Spotify's rules don't allow its music in videos, so it isn't used for audio.</dd></div>
           <div><dt>Still deciding</dt><dd>Where the heavy video work runs: a small processing server, or the browser itself. Cost and speed on full-length episodes will decide it.</dd></div>
         </dl>
       </div>
