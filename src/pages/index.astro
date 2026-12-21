@@ -12,6 +12,14 @@ const rows = [...productions].sort((a: any, b: any) => order.indexOf(a.status) -
 const linked = (p: any) => p.status === 'now-showing' || p.status === 'coming-soon';
 const stampText = (p: any) => (p.status === 'now-showing' ? 'Now showing' : p.status === 'coming-soon' ? 'In development' : p.door);
 
+// the list is split into sections, like a call sheet: series first, then tools, then the workshop
+const groupOf: Record<string, string> = { Series: 'Series', Tool: 'Tools', Hardware: 'Workshop' };
+const groupOrder = ['Series', 'Tools', 'Workshop'];
+const groups = [...new Set(rows.map((p: any) => groupOf[p.kind] ?? `${p.kind}s`))]
+  .sort((a, b) => (groupOrder.indexOf(a) + 1 || 99) - (groupOrder.indexOf(b) + 1 || 99))
+  .map((name) => ({ name, id: `grp-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, items: rows.filter((p: any) => (groupOf[p.kind] ?? `${p.kind}s`) === name) }));
+const tilt = [-3, 2.5, -1.5, 3];
+
 // the slate shows the newest linked production
 const lead = rows.find(linked);
 const [first, ...rest] = site.credit.split(' ');
@@ -51,21 +59,33 @@ const [before, tail] = site.sentence.split(', and ');
 
     <section class="programme" id="projects" aria-labelledby="prog-h">
       <h2 id="prog-h" class="spaced">The projects</h2>
-      <ul class="prog">
-        <li class="prog-head label" aria-hidden="true"><span>Slate</span><span>Title</span><span>Status</span><span>Note</span></li>
-        {rows.map((p: any, i: number) => (
-          <li class:list={['prog-row', linked(p) ? 'linked' : 'closed']} style={p.accent ? `--hl:${p.accent}` : undefined}>
-            <span class="sl">{p.slate}</span>
-            <span class="t">
-              {linked(p)
-                ? <a href={`/shows/${p.slug}`}><span class="title">{p.title}</span><span class="go" aria-hidden="true">→</span></a>
-                : <span>{p.title}</span>}
-            </span>
-            <span class="s"><Stamp text={stampText(p)} tone={linked(p) ? 'red' : 'ink'} tilt={[-6, 4, -2, 5][i % 4]} /></span>
-            <span class="p">{p.pitch}</span>
-          </li>
+      <div class="prog">
+        <div class="prog-head label" aria-hidden="true"><span>Slate</span><span>Title</span><span>Status</span><span>Note</span></div>
+        {groups.map((g, gi) => (
+          <section class="prog-group" aria-labelledby={g.id}>
+            <h3 class="prog-group-h" id={g.id}>{g.name}<span class="n">{String(g.items.length).padStart(2, '0')}</span></h3>
+            <ul class="prog-list">
+              {g.items.map((p: any, i: number) => (
+                <li class:list={['prog-row', linked(p) ? 'linked' : 'closed']} style={p.accent ? `--hl:${p.accent}` : undefined}>
+                  <span class="sl">{p.slate}</span>
+                  <span class="t">
+                    {p.kind === 'Series' && (
+                      <span class:list={['thumb', { vertical: p.posterShape === 'vertical', empty: !p.poster }]} style={`--tilt:${tilt[(gi + i) % 4]}deg`} aria-hidden="true">
+                        {p.poster ? <img src={p.poster} alt="" width="92" height="138" loading="lazy" decoding="async" /> : <span class="thumb-no">{p.slate}</span>}
+                      </span>
+                    )}
+                    {linked(p)
+                      ? <a href={`/shows/${p.slug}`}><span class="title">{p.title}</span><span class="go" aria-hidden="true">→</span></a>
+                      : <span>{p.title}</span>}
+                  </span>
+                  <span class="s"><Stamp text={stampText(p)} tone={linked(p) ? 'red' : 'ink'} tilt={[-6, 4, -2, 5][(gi + i) % 4]} /></span>
+                  <span class="p">{p.pitch}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
     </section>
   </div>
 </Base>

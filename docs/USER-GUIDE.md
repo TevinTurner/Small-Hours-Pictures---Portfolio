@@ -32,10 +32,11 @@ What each line does:
 | `slate` | The production number shown in the projects list ("No. 001") |
 | `slug` | The page address: `/shows/production-001`. Lowercase, dashes, no spaces. Don't change it after you've shared the link. |
 | `title` | The show's title |
+| `kind` | Which section of the projects list it goes in: `"Series"` → **Series**, `"Tool"` → **Tools**, `"Hardware"` → **Workshop**. Any other word makes its own section (e.g. `"Film"` → **Films**). |
 | `status` | Where it appears: `now-showing`, `coming-soon`, `post-production` or `workshop`. **Now Showing** appears on the home page by itself the moment one show has `now-showing`. |
 | `pitch` | One line. Say what it is the way you'd tell a friend. |
 | `accent` | The show's one color, picked from its poster. It's the highlighter that swipes across the show's title on the call sheet. Pick a light, bright color (black text sits on top of it). |
-| `poster` | Path to the poster image, e.g. `"/shows/first-light/poster.webp"`. While it's `null`, the page shows the typographic title card. |
+| `poster` | Path to the poster image, e.g. `"/shows/first-light/poster.webp"`. While it's `null`, the show page shows a taped "Poster coming soon" sheet. The same poster also appears as a small taped print next to the series in the projects list. |
 | `posterShape` | Optional. Set to `"vertical"` for 9:16 key art instead of 2:3. |
 | `posterAlt` | A plain description of what's in the poster, for screen readers. |
 | `trailer` | Path to a short muted `.mp4`. It plays when someone holds the pointer over the poster (desktop only). |
@@ -50,6 +51,9 @@ What each line does:
 3. Update the episode: give it a `title`, `runtime`, set `status` to `"released"`, and write the `made` note.
 4. Change the show's `status` to `"now-showing"`.
 5. Run `npm run dev` and look at it. Then commit and push; Vercel updates the site.
+
+### Adding a second series
+Copy the whole first series block in `productions.json`, paste it after it, and change `slate` (`"002"`), `slug`, `title`, `pitch`, `accent`, `poster` and the episodes. It appears under **Series** on the home page automatically, with its own page.
 
 ### Renaming the placeholder
 When the first series has a name, change `title`, `pitch` and (if you want a nicer address) `slug` all at once, before you share the link anywhere.
