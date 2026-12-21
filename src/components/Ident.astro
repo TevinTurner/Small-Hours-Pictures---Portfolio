@@ -37,6 +37,8 @@ const director = `${first[0]}. ${rest.join(' ')}`;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var seen = false;
     try { seen = sessionStorage.getItem('shp-ident') === '1'; } catch (e) {}
+    // someone already moving around the site isn't arriving: no slate when they come from another page here
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin) seen = true; } catch (e) {}
     if (!el || reduce || seen) return;
     var root = document.documentElement;
     el.hidden = false;

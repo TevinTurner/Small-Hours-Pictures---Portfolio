@@ -4,6 +4,10 @@
 const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// the opening slate greets people arriving at the home page. Landing on any other page counts as
+// arriving, so the slate doesn't show later in the same visit when they click through to home.
+if (!document.getElementById('ident')) { try { sessionStorage.setItem('shp-ident', '1'); } catch {} }
+
 /* ---------- stamps thunk down once when they come into view ---------- */
 const stamps = document.querySelectorAll('[data-stamp]');
 if (reduce.matches || !('IntersectionObserver' in window)) {
