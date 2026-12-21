@@ -32,7 +32,7 @@ const c = site.contact;
         {cv.roles.map((r) => (
           <div class="row">
             <h3 class="row-title">{r.title}</h3>
-            <p class="meta row-sub"><span class="role-org">{r.org}</span> · {r.place} · <span class="nowrap">{r.dates}</span></p>
+            <p class="meta row-sub"><span class="role-org">{r.org}</span> – {r.place} <span class="nowrap">{r.dates}</span></p>
             <ul>{r.points.map((p) => <li>{p}</li>)}</ul>
           </div>
         ))}
@@ -54,7 +54,7 @@ const c = site.contact;
         <div class="form-bar spaced">At a glance</div>
         <div class="cell"><span class="label">Now</span><b>{cv.roles[0].title}</b><span class="meta">{cv.roles[0].org}</span></div>
         <div class="cell"><span class="label">Before</span><b>{cv.roles[1].title}</b><span class="meta">{cv.roles[1].org}</span></div>
-        <div class="cell"><span class="label">Based in</span><b>{cv.roles[0].place.split(' · ')[0]}</b></div>
+        <div class="cell"><span class="label">Based in</span><b>{cv.roles[0].place.replace(/\s*\(.*\)$/, '')}</b></div>
         {c.linkedin && <div class="cell"><span class="label">Contact</span><b><a href={c.linkedin} target="_blank" rel="me noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></b></div>}
         {site.resumePdf && <a class="pdf" href={site.resumePdf} download>Download PDF ↓</a>}
       </div>

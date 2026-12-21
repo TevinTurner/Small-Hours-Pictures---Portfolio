@@ -122,7 +122,7 @@ Each series page can have an **Extras** section under the episodes, laid out lik
 
 Copied from your master résumé. Edit roles, points, education and skills here. Keep every number with its own context (the 100% adoption is Relias; the 70% is Deloitte).
 
-**The PDF** (`public/Tevin_Turner_Resume.pdf`) is your own résumé file, supplied by you (December 21, 2026). It's linked from **Download PDF** on the Résumé page, including the At a glance box. It is not generated from the page, so its wording can differ from `resume.json`. It includes your email and phone number, by your choice, so they're public in the repo and on the site. To replace it, drop a new file in `public/` with the same name. The Résumé page still has its own print layout (one letter-size page, LinkedIn only) if someone prints the page itself. To hide the Download PDF button, set `resumePdf` in `site.json` to `""`.
+**The PDF** (`public/Tevin_Turner_Resume.pdf`) is your own résumé file, supplied by you (December 21, 2026). It's linked from **Download PDF** on the Résumé page, including the At a glance box. It is not generated from the page. The Experience section of the page uses the same wording as this PDF (bullets, plus lines like "Relias – Raleigh, NC (Hybrid) April 2026 – Present"); if you change one, change the other in `resume.json`. It includes your email and phone number, by your choice, so they're public in the repo and on the site. To replace it, drop a new file in `public/` with the same name. The Résumé page still has its own print layout (one letter-size page, LinkedIn only) if someone prints the page itself. To hide the Download PDF button, set `resumePdf` in `site.json` to `""`.
 
 ## Your photo (About page): `photo` in `src/data/site.json`
 
