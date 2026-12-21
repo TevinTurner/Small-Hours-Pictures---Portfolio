@@ -19,6 +19,8 @@ const style = accent ? `--hl:${accent}` : undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- the desk colour before any stylesheet arrives, so there is never a white flash -->
+    <style is:inline>html{background:#26221c}</style>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#26221c" />
@@ -31,6 +33,7 @@ const style = accent ? `--hl:${accent}` : undefined;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/courier-prime.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/courier-prime-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
       // before first paint: mark JS on (stamps wait to thunk), and slide the new sheet in if we came from an internal link
       (function () {

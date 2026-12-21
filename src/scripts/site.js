@@ -29,6 +29,8 @@ window.addEventListener('pageswap', (e) => {
   const sheet = document.querySelector('.sheet');
   if (!e.viewTransition || !sheet) return;
   const r = sheet.getBoundingClientRect();
+  const hd = sheet.querySelector('.site-head');
+  const hdTop = hd ? hd.getBoundingClientRect().top : 0;
   // a stand-in of the same height keeps the page its length, so the browser remembers your spot for Back
   const stand = document.createElement('div');
   stand.className = 'pull-stand';
@@ -42,6 +44,8 @@ window.addEventListener('pageswap', (e) => {
   sheet.replaceWith(stand);
   frame.append(sheet);
   document.body.append(frame);
+  // the header was stuck at the top of the screen; keep it there in the picture
+  if (hd) hd.style.transform = `translateY(${hdTop - hd.getBoundingClientRect().top}px)`;
 });
 // coming back with the back button: put the sheet back on the desk
 window.addEventListener('pageshow', () => {
@@ -50,6 +54,8 @@ window.addEventListener('pageshow', () => {
   if (!stand || !sheet) return;
   sheet.style.width = '';
   sheet.style.marginTop = '';
+  const hd = sheet.querySelector('.site-head');
+  if (hd) hd.style.transform = '';
   const frame = sheet.parentElement;
   stand.replaceWith(sheet);
   frame.remove();
@@ -126,3 +132,17 @@ if (menuBtn) {
 window.addEventListener('load', () => {
   requestAnimationFrame(() => document.documentElement.classList.add('smooth'));
 });
+
+/* ---------- sticky header: its height (for anchor links and the résumé side column) and a line under it once scrolled ---------- */
+if (head) {
+  const measure = () => {
+    const pad = parseFloat(getComputedStyle(head).paddingTop) || 0;
+    root.style.setProperty('--head-h', `${Math.round(head.offsetHeight - pad + 10)}px`);
+  };
+  measure();
+  addEventListener('resize', measure, { passive: true });
+  if (document.fonts) document.fonts.ready.then(measure);
+  const flag = () => root.classList.toggle('scrolled', scrollY > 30);
+  flag();
+  addEventListener('scroll', flag, { passive: true });
+}

@@ -185,6 +185,16 @@ main { flex: 1; position: relative; }
    Header and footer
    ========================================================================== */
 .site-head { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding-top: clamp(20px, 4vw, 40px); }
+/* the header stays at the top while you scroll: its top padding scrolls away, then it sticks with 10px
+   above the logo, on its own strip of paper. A soft line appears under it once the page has moved. */
+.site-head {
+  position: sticky; top: calc(10px - clamp(20px, 4vw, 40px)); padding-bottom: 10px;
+  background-color: var(--paper); background-image: var(--grain); background-blend-mode: multiply;
+  transition: box-shadow 200ms var(--ease);
+}
+html.scrolled .site-head { box-shadow: 0 1px 0 rgb(29 27 23 / .16), 0 10px 14px -12px rgb(0 0 0 / .4); }
+/* anchor links (#projects, #contact) land below the header, not under it */
+html { scroll-padding-top: var(--head-h, 84px); }
 .site-head .home { display: block; width: clamp(108px, 13vw, 150px); min-width: 0; padding: 4px 0; color: var(--ink); }
 .site-head .home svg { width: 100%; height: auto; }
 .nav { display: flex; gap: clamp(14px, 2.6vw, 30px); }
@@ -576,7 +586,7 @@ main { flex: 1; position: relative; }
    Résumé: typed, but clean. Recruiters read it fast.
    ========================================================================== */
 .resume { display: grid; grid-template-columns: minmax(0, 760px) 280px; column-gap: clamp(40px, 6vw, 88px); align-items: start; }
-.resume-side { position: sticky; top: 32px; margin-top: 40px; }
+.resume-side { position: sticky; top: calc(var(--head-h, 84px) + 24px); margin-top: 40px; }
 .resume-side .cell { border-left: 0; border-top: 1px solid var(--rule); }
 .resume-side .form-bar { border-top: 0; text-align: left; }
 .resume-side .cell b { display: block; font-size: 15px; line-height: 1.35; }
@@ -674,7 +684,9 @@ html.ident-on { overflow: hidden; }
 .ident .up.in { opacity: .9; transform: translate(-50%, -50%) rotate(var(--r)); }
 .ident .up.out { opacity: 0; transform: translate(-50%, -50%) rotate(var(--r)) translateY(8px); transition-duration: 1200ms; }
 .ident-inner { position: relative; z-index: 1; display: grid; justify-items: center; gap: clamp(28px, 6vh, 56px); width: min(86vw, 460px); }
-.ident .slate { width: 100%; animation: slate-in 700ms var(--ease) both; }
+.ident .slate { width: 100%; }
+.ident:not(.ready) .slate { opacity: 0; }
+.ident.ready .slate { animation: slate-in 1100ms var(--glide) both; }
 .ident .slate-board .v { font-size: clamp(24px, 6vw, 32px); }
 .ident .slate-arm { transform: rotate(-24deg); }
 .ident.clap .slate-arm { transform: rotate(0); transition: transform 110ms cubic-bezier(.6, 0, 1, 1); }
@@ -683,11 +695,12 @@ html.ident-on { overflow: hidden; }
   background: none; border: 2.5px solid var(--paper); color: var(--paper); border-radius: 3px; cursor: pointer;
   font: 700 16px/1 var(--type); letter-spacing: .32em; text-transform: uppercase; padding: 13px 14px 12px 20px;
   transform: rotate(-3deg);
-  opacity: 0; animation: fade-in 500ms var(--ease) 900ms forwards;
+  opacity: 0;
 }
+.ident.ready .enter { animation: fade-in 700ms var(--ease) 650ms forwards; }
 .ident .enter:hover, .ident .enter:focus-visible { background: var(--paper); color: var(--ink); outline-offset: 6px; outline-color: var(--paper); }
-.ident.done { transform: translateY(-100%); transition: transform 700ms cubic-bezier(.65, 0, .35, 1) 260ms; }
-@keyframes slate-in { from { opacity: 0; transform: translateY(24px) rotate(-2deg); } to { opacity: 1; transform: none; } }
+.ident.done { transform: translate3d(0, -100%, 0); transition: transform 800ms cubic-bezier(.65, 0, .35, 1) 260ms; will-change: transform; }
+@keyframes slate-in { from { opacity: 0; transform: translate3d(0, 28px, 0) rotate(-2deg); } to { opacity: 1; transform: none; } }
 @keyframes clap-shake { 25% { transform: translate(2px, 1px); } 50% { transform: translate(-2px, -1px); } 75% { transform: translate(1px, 0); } }
 @keyframes fade-in { to { opacity: 1; } }
 

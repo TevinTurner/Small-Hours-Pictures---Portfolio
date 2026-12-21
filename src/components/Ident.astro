@@ -43,6 +43,18 @@ const director = `${first[0]}. ${rest.join(' ')}`;
     root.classList.add('ident-on');
     root.classList.remove('sheet-in');
 
+    // the slate waits for its lettering, so it never comes in wearing a stand-in typeface and then
+    // swaps mid-move; it also waits a frame so the entrance doesn't share time with the page loading
+    function ready() { if (!el.classList.contains('ready')) requestAnimationFrame(function () { el.classList.add('ready'); }); }
+    try {
+      Promise.all([
+        document.fonts.load('400 1em "Permanent Marker"'),
+        document.fonts.load('400 1em "Courier Prime"'),
+        document.fonts.load('700 1em "Courier Prime"')
+      ]).then(ready, ready);
+    } catch (e) { ready(); }
+    setTimeout(ready, 1500); // never wait longer than this
+
     // keep keyboard and screen readers inside the opening while it's up
     var done = false;
     function others() { return [].slice.call(document.body.children).filter(function (n) { return n !== el && n.tagName !== 'SCRIPT'; }); }
