@@ -6,7 +6,7 @@
     "status": "coming-soon",
     "kind": "Series",
     "year": "",
-    "pitch": "In development. The first episode is in production.",
+    "pitch": "A vertical short-drama series. The first episode is in production.",
     "accent": "#F2C987",
     "poster": null,
     "trailer": null,
@@ -20,7 +20,7 @@
     "slate": "T-01",
     "slug": "teaser-cutter",
     "title": "The Teaser Cutter",
-    "status": "post-production",
+    "status": "planning",
     "kind": "Tool",
     "pitch": "A tool that cuts a teaser from an episode using its own script, and never spoils the ending.",
     "door": "In planning"

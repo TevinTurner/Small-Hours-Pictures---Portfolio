@@ -131,10 +131,26 @@ const director = `${first[0]}. ${rest.join(' ')}`;
       setTimeout(function () { root.classList.remove('ident-on'); setInert(false); }, 380);
       clearInterval(timer);
       setTimeout(function () { el.hidden = true; }, 1200);
+      clearTimeout(auto);
+      // don't leave focus on the button that's lifting away; Tab starts again from the top of the page
+      setTimeout(function () { if (el.contains(document.activeElement)) document.activeElement.blur(); }, 380);
+      window.removeEventListener('wheel', enter);
+      window.removeEventListener('touchmove', enter);
       el.removeEventListener('click', enter);
       window.removeEventListener('keydown', onKey);
     }
-    function onKey(e) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); enter(); } }
+    // hiring managers skim: the slate claps and lifts by itself a moment after it's in,
+    // or straight away on a click, a key, or a scroll
+    var auto = 0;
+    function arm() { if (!auto && !done) auto = setTimeout(enter, 2600); }
+    if (el.classList.contains('ready')) arm();
+    else new MutationObserver(function (m, o) { if (el.classList.contains('ready')) { o.disconnect(); arm(); } }).observe(el, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('wheel', enter, { passive: true, once: true });
+    window.addEventListener('touchmove', enter, { passive: true, once: true });
+    function onKey(e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); enter(); }
+      else if (e.key === 'ArrowDown' || e.key === 'PageDown') enter();
+    }
     el.addEventListener('click', enter);
     window.addEventListener('keydown', onKey);
   })();

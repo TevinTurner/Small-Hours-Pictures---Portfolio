@@ -48,7 +48,7 @@ What each line does:
 | `slug` | The page address: `/shows/production-001`. Lowercase, dashes, no spaces. Don't change it after you've shared the link. |
 | `title` | The show's title |
 | `kind` | How it's shown in the projects list: `"Series"` → a manila folder with its poster, `"Tool"` → a hanging equipment tag, `"Hardware"` → the Workshop (a pencil note while its status is `workshop`). Any other word makes its own section in a ruled table (e.g. `"Film"` → **Films**). |
-| `status` | Where it appears: `now-showing`, `coming-soon`, `post-production` or `workshop`. **Now Showing** appears on the home page by itself the moment one show has `now-showing`. |
+| `status` | Where it appears: `now-showing`, `coming-soon`, `post-production`, `planning` or `workshop`. Projects that aren't `now-showing` or `coming-soon` aren't linked yet and show their `door` text on the stamp (e.g. `"In planning"`); keep the two saying the same thing. **Now Showing** appears on the home page by itself the moment one show has `now-showing`. |
 | `pitch` | One line. Say what it is the way you'd tell a friend. |
 | `accent` | The show's one color, picked from its poster. It's the highlighter that swipes across the show's title on the call sheet. Pick a light, bright color (black text sits on top of it). |
 | `poster` | Path to the poster image, e.g. `"/shows/first-light/poster.webp"`. While it's `null`, the show page shows a taped "Poster coming soon" sheet. The same poster is paper-clipped to the front of the series' manila folder in the projects list. |
@@ -97,7 +97,7 @@ The home page sentence is `sentence` in the same file. The part after ", and " i
 
 ## Opening posters: `openingStills` in `src/data/site.json`
 
-The home page opens with a clapperboard and an **Enter** button, once per visit. Enter claps the slate and lifts it away. Behind the slate, the series posters (the `poster` field in `productions.json`) fade in and out across the dark desk, dimmed, each at a new spot and tilt, never over the slate or the Enter button. Up to four show at once on a computer, two on a phone. Until there are a few posters, add stills so the same picture doesn't keep coming back (up to twelve pictures in all, posters first):
+The home page opens with a clapperboard and an **Enter** button, once per visit. It claps and lifts away by itself about 2.6 seconds after it's in (so someone skimming never has to find a button), or straight away on a click, Enter, Space, Esc, the down arrow or a scroll. Behind the slate, the series posters (the `poster` field in `productions.json`) fade in and out across the dark desk, dimmed, each at a new spot and tilt, never over the slate or the Enter button. Up to four show at once on a computer, two on a phone. Until there are a few posters, add stills so the same picture doesn't keep coming back (up to twelve pictures in all, posters first):
 
 ```json
 "openingStills": ["/opening/ep1-still-1.webp", "/opening/ep1-still-2.webp"]
