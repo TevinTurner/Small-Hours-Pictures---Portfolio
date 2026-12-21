@@ -326,6 +326,39 @@ main { flex: 1; position: relative; }
 .folder:has(a:focus-visible) .folder-front { outline: 2px solid var(--pencil); outline-offset: 4px; }
 .folder-title a:focus-visible { outline: none; }
 
+/* Series and Tools side by side from 700px; stacked on phones */
+.shelf { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); margin-bottom: var(--s6); }
+@media (min-width: 700px) {
+  .shelf { grid-template-columns: minmax(0, 2.1fr) minmax(250px, 1fr); gap: clamp(32px, 4vw, 56px); align-items: start; }
+  .shelf .folders { margin-bottom: 0; }
+}
+
+/* --- Tools: manila equipment tags hung on nails --- */
+.tools { margin: 0; }
+.tags { list-style: none; margin: 0; padding: 8px 0 0; display: flex; flex-wrap: wrap; gap: 28px 40px; }
+.tag { position: relative; width: 250px; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 4px; transform: rotate(var(--tilt, -2deg)); transition: transform 600ms cubic-bezier(.3, 1.6, .5, 1); }
+.tag:hover { transform: rotate(calc(var(--tilt, -2deg) * -1)); }
+.tag-string { display: block; margin-bottom: -14px; position: relative; z-index: 2; }
+.tag-card {
+  position: relative; width: 100%; padding: 40px 22px 22px; text-align: left;
+  background: #ddc187 var(--grain); color: var(--ink);
+  clip-path: polygon(26px 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%, 0 26px);
+}
+.tag { filter: drop-shadow(0 8px 10px rgb(0 0 0 / .22)); }
+.tag-hole {
+  position: absolute; top: 10px; left: 50%; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%;
+  background: radial-gradient(circle, #e6dccb 0 6px, rgb(0 0 0 / .25) 6.5px 7.5px, #c4a466 8px 13px, transparent 13.5px);
+}
+.tag-prop { display: block; text-align: center; font-size: 10px; letter-spacing: .18em; color: var(--ink); opacity: .8; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid rgb(120 90 40 / .35); }
+.tag-no { display: block; font-family: var(--marker); font-size: 34px; line-height: 1; margin-bottom: 8px; }
+.tag-title { font-size: 19px; line-height: 1.25; margin: 0 0 8px; }
+.tag-title a { text-decoration: underline; text-underline-offset: 3px; }
+.tag-title a::after { content: ""; position: absolute; inset: 0; }
+.tag-pitch { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); margin: 0 0 16px; }
+.tag .stamp { margin-left: -2px; }
+.workshop-note { margin: var(--s5) 0 0; }
+.workshop-note .hand { display: inline-block; transform: rotate(-2deg); font-size: 26px; }
+
 /* a small taped print of the poster, clipped to the row */
 .prog-row .t { gap: 16px; }
 .thumb {
@@ -614,6 +647,7 @@ html.sheet-in .sheet { animation: sheet-in 420ms var(--ease) both; }
   .prog-row > :first-child { grid-row: span 3; }
   .prog-row .t { font-size: 18px; padding-bottom: 6px; gap: 12px; }
   .folders { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 48px; }
+  .tags { justify-content: center; }
   .folder { width: 100%; }
   .prog-row .sl { font-size: 13px; white-space: nowrap; padding-left: 8px; padding-right: 6px; }
   .nav a[aria-current="page"]::after { inset: -2px -5px; }

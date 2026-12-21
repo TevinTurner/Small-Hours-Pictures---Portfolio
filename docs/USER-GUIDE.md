@@ -32,7 +32,7 @@ What each line does:
 | `slate` | The production number shown in the projects list ("No. 001") |
 | `slug` | The page address: `/shows/production-001`. Lowercase, dashes, no spaces. Don't change it after you've shared the link. |
 | `title` | The show's title |
-| `kind` | Which section of the projects list it goes in: `"Series"` → **Series**, `"Tool"` → **Tools**, `"Hardware"` → **Workshop**. Any other word makes its own section (e.g. `"Film"` → **Films**). |
+| `kind` | How it's shown in the projects list: `"Series"` → a manila folder with its poster, `"Tool"` → a hanging equipment tag, `"Hardware"` → the Workshop (a pencil note while its status is `workshop`). Any other word makes its own section in a ruled table (e.g. `"Film"` → **Films**). |
 | `status` | Where it appears: `now-showing`, `coming-soon`, `post-production` or `workshop`. **Now Showing** appears on the home page by itself the moment one show has `now-showing`. |
 | `pitch` | One line. Say what it is the way you'd tell a friend. |
 | `accent` | The show's one color, picked from its poster. It's the highlighter that swipes across the show's title on the call sheet. Pick a light, bright color (black text sits on top of it). |

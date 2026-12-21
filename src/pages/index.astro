@@ -20,7 +20,11 @@ const groups = [...new Set(rows.map((p: any) => groupOf[p.kind] ?? `${p.kind}s`)
   .map((name) => ({ name, id: `grp-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, items: rows.filter((p: any) => (groupOf[p.kind] ?? `${p.kind}s`) === name) }));
 const tilt = [-3, 2.5, -1.5, 3];
 const series = groups.find((g) => g.name === 'Series');
-const others = groups.filter((g) => g.name !== 'Series');
+const tools = groups.find((g) => g.name === 'Tools');
+// the workshop is a pencil note until something in it is ready to show
+const workshop = groups.find((g) => g.name === 'Workshop');
+const workshopShut = workshop && workshop.items.every((p: any) => p.status === 'workshop');
+const others = groups.filter((g) => g.name !== 'Series' && g.name !== 'Tools' && !(g.name === 'Workshop' && workshopShut));
 
 // the slate shows the newest linked production
 const lead = rows.find(linked);
@@ -61,6 +65,7 @@ const [before, tail] = site.sentence.split(', and ');
 
     <section class="programme" id="projects" aria-labelledby="prog-h">
       <h2 id="prog-h" class="spaced">The projects</h2>
+      <div class="shelf">
       {series && (
         <section class="series" aria-labelledby="grp-series">
           <h3 class="series-h" id="grp-series">Series<span class="n">{String(series.items.length).padStart(2, '0')}</span></h3>
@@ -88,6 +93,36 @@ const [before, tail] = site.sentence.split(', and ');
           </ul>
         </section>
       )}
+
+      <div class="shelf-side">
+      {tools && (
+        <section class="tools" aria-labelledby="grp-tools">
+          <h3 class="series-h" id="grp-tools">Tools<span class="n">{String(tools.items.length).padStart(2, '0')}</span></h3>
+          <ul class="tags">
+            {tools.items.map((p: any, i: number) => (
+              <li class:list={['tag', linked(p) ? 'linked' : 'closed']} style={`--tilt:${[-1.6, 1.4, -1][i % 3]}deg`}>
+                <svg class="tag-string" viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><circle cx="20" cy="5" r="4" fill="#3a352d" /><circle cx="19" cy="4" r="1.4" fill="#8d8579" /><path d="M20 8 C 13 22, 27 30, 20 46" fill="none" stroke="#cfc3a8" stroke-width="2" stroke-linecap="round" /><path d="M20 8 C 13 22, 27 30, 20 46" fill="none" stroke="#7d7363" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 3" /></svg>
+                <div class="tag-card">
+                  <span class="tag-hole" aria-hidden="true"></span>
+                  <span class="tag-prop label">Property of {site.studio}</span>
+                  <span class="tag-no">{p.slate}</span>
+                  <h4 class="tag-title">
+                    {linked(p) ? <a href={`/shows/${p.slug}`}>{p.title}</a> : p.title}
+                  </h4>
+                  <p class="tag-pitch">{p.pitch}</p>
+                  <Stamp text={stampText(p)} tone={linked(p) ? 'red' : 'ink'} tilt={[-5, 4, -3][i % 3]} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {workshopShut && (
+        <p class="workshop-note"><span class="hand">Workshop: {(workshop.items[0].door ?? 'closed').toLowerCase()} for now.</span></p>
+      )}
+      </div>
+      </div>
 
       {others.length > 0 && (
       <div class="prog">
