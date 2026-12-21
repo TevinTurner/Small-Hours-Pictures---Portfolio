@@ -83,11 +83,11 @@ Each section of **The projects** (Series, Tools, and any other `kind`) shows its
 ## Contact links: `src/data/site.json`
 
 ```json
-"contact": { "email": "", "linkedin": "", "instagram": "", "github": "" },
+"contact": { "email": "", "linkedin": "", "instagram": "" },
 "resumePdf": ""
 ```
 
-LinkedIn is filled in (your choice, December 20, 2026); email stays off the site. Fill in anything else you want public. Anything left empty simply doesn't appear. Until at least one is filled in, the About page says "Contact details are on their way." The repo is public on GitHub, so whatever you put here is public too.
+LinkedIn is filled in (your choice, December 20, 2026); email stays off the site. Fill in anything else you want public. Anything left empty simply doesn't appear. Until at least one is filled in, the About page says "Contact details are on their way." The repo is public on GitHub, so whatever you put here is public too. The site never links to or mentions your GitHub (your choice, December 21, 2026).
 
 - `email`: just the address, e.g. `"hello@yourdomain.com"`. Consider a studio address instead of your personal one.
 - `linkedin` etc.: the full `https://` link.

@@ -7,7 +7,6 @@ const links = [
   c.email && { label: 'Email', href: `mailto:${c.email}` },
   c.linkedin && { label: 'LinkedIn', href: c.linkedin },
   c.instagram && { label: 'Instagram', href: c.instagram },
-  c.github && { label: 'GitHub', href: c.github },
 ].filter(Boolean) as { label: string; href: string }[];
 ---
 <footer class="site-foot wrap">
