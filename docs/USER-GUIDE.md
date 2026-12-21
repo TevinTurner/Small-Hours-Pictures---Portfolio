@@ -2,6 +2,20 @@
 
 Everything you'll want to change lives in three small files in `src/data/`. You never need to touch the page code to add work.
 
+## How changes go live: a preview branch per project
+
+`main` is the live site: Vercel publishes whatever is on it. Nothing is edited on `main` directly.
+
+For each new series, batch of episodes, poster, extra or other change:
+
+1. **Branch.** Start a branch from `main` named for the work, e.g. `content/production-002` or `content/ep-03`. Site changes (design, code) use `site/<what>`.
+2. **Add the content** on that branch: edit `productions.json` / `site.json` and put the files in `public/`, as described below.
+3. **Preview.** Push the branch. Vercel builds a private preview link for it (shown on the pull request and in the Vercel dashboard). Check it on a phone and a computer: poster, synopsis, play buttons, extras.
+4. **Merge.** Open a pull request into `main` and merge it once the preview looks right. The live site updates about a minute later.
+5. **Undo, if needed.** Revert that pull request on GitHub; the site goes back to how it was before it.
+
+One branch per project keeps each change easy to check, and easy to take back out on its own.
+
 ## Add or update a show: `src/data/productions.json`
 
 Each show is one block. This is the placeholder that's live now:
