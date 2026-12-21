@@ -514,6 +514,18 @@ main { flex: 1; position: relative; }
 .extra-link { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; text-decoration: none; cursor: pointer; }
 .extra-print { position: relative; display: block; aspect-ratio: 4 / 5; background: #f4eee0 var(--grain); border: 1px solid var(--rule); padding: 6px; box-shadow: 0 6px 14px rgb(0 0 0 / .2); margin-bottom: 8px; }
 .extra-print img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.extra-print.v { aspect-ratio: 9 / 16; }
+/* a collage: separate stills piled on the desk, overlapping, tilted, some taped */
+.extra-pile, .pile-big { position: relative; display: block; aspect-ratio: 4 / 5; margin-bottom: 8px; }
+.pp { position: absolute; aspect-ratio: 9 / 16; padding: 4%; padding: max(3px, 4%) max(3px, 4%) max(6px, 9%); background: #f4eee0; border: 0; box-shadow: 0 4px 10px rgb(0 0 0 / .28); transform: translate(-50%, -50%) rotate(var(--r)); }
+.pp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pp-tape { position: absolute; top: -6%; left: 50%; width: 46%; height: 9%; margin-left: -23%; background: rgb(236 228 210 / .7); box-shadow: 0 1px 2px rgb(0 0 0 / .15); transform: rotate(-5deg); }
+.extra-link:hover .pp { box-shadow: 0 6px 14px rgb(0 0 0 / .32); }
+.pile-big { width: min(100cqw, 100cqh * 4 / 5); }
+.pile-big .pp { cursor: zoom-in; transition: transform 220ms var(--ease), box-shadow 220ms var(--ease); }
+.pile-big .pp:hover, .pile-big .pp:focus-visible { transform: translate(-50%, -50%) rotate(0deg) scale(1.06); z-index: 20 !important; box-shadow: 0 14px 30px rgb(0 0 0 / .5); }
+.pile-big .pp:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .pile-big .pp { transition: none; } }
 .extra-print.blank { display: flex; }
 .extra-blank { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; border: 1.5px dashed rgb(29 27 23 / .35); font-family: var(--marker); font-size: 20px; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
 .extra-play { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 13px; padding-left: 3px; box-shadow: 0 3px 8px rgb(0 0 0 / .3); }

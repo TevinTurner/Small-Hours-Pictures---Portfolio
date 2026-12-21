@@ -31,12 +31,56 @@ const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 // the trailer and the extras. An extra tied to an episode ("afterEpisode") stays
 // hidden until that episode is out, so nothing turns up ahead of the story.
 const trailerId = ytId(show.trailer);
+
+// A collage is a pile of separate stills, laid out here: overlapping, each at its
+// own tilt, some taped. Seeded by the title, so the pile looks the same every build.
+// Positions are percentages of a 4:5 frame, so one layout serves the thumbnail and
+// the big view in the lightbox.
+function picsOf(x: any) {
+  const list = x.type === 'collage' ? (x.stills ?? []) : x.type === 'image' && x.src ? [{ src: x.src, alt: x.alt }] : [];
+  return list.slice(0, 9).map((p: any) => (typeof p === 'string' ? { src: p, alt: '' } : { src: p.src, alt: p.alt ?? '' }));
+}
+function pileLayout(n: number, seed: string) {
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h ^= h >>> 13; return ((h >>> 0) % 10000) / 10000; };
+  const w = n <= 2 ? 50 : n <= 3 ? 46 : n <= 5 ? 40 : 36;
+  const ht = w * (16 / 9) * 0.8; // height in % of the 4:5 frame
+  const lo = { x: w / 2 + 2, y: ht / 2 + 2 }, hi = { x: 100 - w / 2 - 2, y: 100 - ht / 2 - 2 };
+  // each photo lands where it overlaps its nearest neighbour by about the same
+  // amount: scattered, never stacked dead on top, never off on its own
+  const want = w * 0.62;
+  const pts: { x: number; y: number }[] = [];
+  for (let i = 0; i < n; i++) {
+    let best = { x: 50, y: 50 }, score = Infinity;
+    for (let t = 0; t < 80; t++) {
+      const c = { x: lo.x + rnd() * (hi.x - lo.x), y: lo.y + rnd() * (hi.y - lo.y) };
+      const d = pts.length ? Math.min(...pts.map((p) => Math.hypot(p.x - c.x, (p.y - c.y) * 0.75))) : want;
+      const sc = Math.abs(d - want) + (d < want * 0.55 ? 40 : 0);
+      if (sc < score) { score = sc; best = c; }
+    }
+    pts.push(best);
+  }
+  // centre the pile in its frame
+  const mid = (k: 'x' | 'y') => (Math.min(...pts.map((p) => p[k])) + Math.max(...pts.map((p) => p[k]))) / 2;
+  const dx = 50 - mid('x'), dy = 50 - mid('y');
+  const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+  const spots = pts.map((p, i) => ({
+    x: +clamp(p.x + dx, lo.x, hi.x).toFixed(1),
+    y: +clamp(p.y + dy, lo.y, hi.y).toFixed(1),
+    w,
+    r: +((2 + rnd() * 10) * (rnd() < 0.5 ? -1 : 1)).toFixed(1),
+    tape: rnd() < 0.4,
+    z: i + 1,
+  }));
+  return spots;
+}
 const isOut = (n: number | undefined) => !n || show.episodes.some((e: any) => e.number === n && e.status === 'released');
 const extras = (show.extras ?? [])
   .filter((x: any) => isOut(x.afterEpisode))
-  .map((x: any) => ({ ...x, id: x.type === 'video' ? ytId(x.video) : null }))
-  .filter((x: any) => (x.type === 'video' && x.id) || (x.type === 'image' && x.src));
-const stills = extras.filter((x: any) => x.type === 'image');
+  .map((x: any) => ({ ...x, id: x.type === 'video' ? ytId(x.video) : null, pics: picsOf(x) }))
+  .filter((x: any) => (x.type === 'video' && x.id) || (x.type === 'image' && x.src) || (x.type === 'collage' && x.pics.length));
+const hasPictures = extras.some((x: any) => x.type !== 'video');
 const hasRoom = playable.length > 0 || trailerId || extras.some((x: any) => x.type === 'video');
 const kindLabel = show.kind === 'Series' ? 'Short Series' : show.kind;
 const released = show.episodes.filter((e: any) => e.status === 'released');
@@ -126,7 +170,7 @@ const nextText = released.length === 0
                 <li class="extra" style={`--tilt:${[-1.5, 1.2, -0.6, 1.8][i % 4]}deg`}>
                   {x.type === 'video' ? (
                     <a class="extra-link" href={watchUrl(x.id)} data-clip={x.id} data-clip-title={x.title}>
-                      <span class:list={['extra-print', { blank: !x.thumb }]}>
+                      <span class:list={['extra-print', 'v', { blank: !x.thumb }]}>
                         {x.thumb ? <img src={x.thumb} alt="" loading="lazy" decoding="async" /> : <span class="extra-blank" aria-hidden="true">{x.title}</span>}
                         <span class="extra-play" aria-hidden="true">▶</span>
                       </span>
@@ -134,10 +178,22 @@ const nextText = released.length === 0
                       <span class="extra-k">Video{x.runtime && ` · ${x.runtime}`}{x.afterEpisode && <> · <span class="nw">After Ep. {pad(x.afterEpisode)}</span></>}</span>
                     </a>
                   ) : (
-                    <button type="button" class="extra-link" data-still={stills.indexOf(x)}>
-                      <span class="extra-print"><img src={x.src} alt="" loading="lazy" decoding="async" /></span>
+                    <button type="button" class="extra-link" data-pics={JSON.stringify(x.pics)} data-title={x.title}
+                      data-layout={x.type === 'collage' ? JSON.stringify(pileLayout(x.pics.length, x.title)) : undefined}>
+                      {x.type === 'collage' ? (
+                        <span class="extra-pile">
+                          {pileLayout(x.pics.length, x.title).map((sp, k) => (
+                            <span class="pp" style={`left:${sp.x}%;top:${sp.y}%;width:${sp.w}%;--r:${sp.r}deg;z-index:${sp.z}`}>
+                              <img src={x.pics[k].src} alt="" loading="lazy" decoding="async" />
+                              {sp.tape && <span class="pp-tape"></span>}
+                            </span>
+                          ))}
+                        </span>
+                      ) : (
+                        <span class="extra-print"><img src={x.src} alt="" loading="lazy" decoding="async" /></span>
+                      )}
                       <span class="extra-title">{x.title}</span>
-                      <span class="extra-k">{x.kind ?? 'Collage'}{x.afterEpisode && <> · <span class="nw">After Ep. {pad(x.afterEpisode)}</span></>}</span>
+                      <span class="extra-k">{x.type === 'collage' ? `Collage · ${x.pics.length} ${x.pics.length === 1 ? 'photo' : 'photos'}` : x.kind ?? 'Picture'}{x.afterEpisode && <> · <span class="nw">After Ep. {pad(x.afterEpisode)}</span></>}</span>
                     </button>
                   )}
                 </li>
@@ -178,8 +234,8 @@ const nextText = released.length === 0
     </dialog>
   )}
 
-  {stills.length > 0 && (
-    <dialog class="screening lightbox" id="lightbox" aria-labelledby="lb-title" data-stills={JSON.stringify(stills.map((x: any) => ({ src: x.src, title: x.title, alt: x.alt ?? '' })))}>
+  {hasPictures && (
+    <dialog class="screening lightbox" id="lightbox" aria-labelledby="lb-title">
       <div class="sr-top">
         <div>
           <p class="label">Extras · {show.title}</p>
@@ -187,8 +243,9 @@ const nextText = released.length === 0
         </div>
         <button type="button" class="sr-close" data-close>Close <span aria-hidden="true">✕</span></button>
       </div>
-      <div class="lb-stage"><img class="lb-img" alt="" /></div>
+      <div class="lb-stage"></div>
       <div class="sr-controls">
+        <button type="button" class="sr-nav lb-back" hidden>Back to the pile</button>
         <button type="button" class="sr-nav" data-step="-1">← Previous</button>
         <span class="sr-count"></span>
         <button type="button" class="sr-nav" data-step="1">Next →</button>

@@ -103,15 +103,20 @@ Each series page can have an **Extras** section under the episodes, laid out lik
 "extras": [
   { "type": "video", "title": "Season montage", "video": "https://youtu.be/XXXXXXXXXXX", "runtime": "1:05", "thumb": "/shows/production-001/montage.webp" },
   { "type": "video", "title": "Behind the scenes: the rooftop", "video": "https://youtu.be/XXXXXXXXXXX", "afterEpisode": 3 },
-  { "type": "image", "title": "Episode 1 collage", "src": "/shows/production-001/ep1-collage.webp", "alt": "Nine stills from episode 1's opening" },
-  { "type": "image", "title": "Character board", "src": "/shows/production-001/board.webp", "kind": "Board" }
+  { "type": "collage", "title": "Episode 1 collage", "stills": [
+      "/shows/production-001/ep1-a.webp",
+      { "src": "/shows/production-001/ep1-b.webp", "alt": "Maya on the rooftop at night" },
+      "/shows/production-001/ep1-c.webp"
+  ] },
+  { "type": "image", "title": "Character board", "src": "/shows/production-001/board.webp", "kind": "Board", "alt": "The four leads, side by side" }
 ]
 ```
 
-- **Videos** (`"type": "video"`) play in the screening room, on their own (no rolling on). `thumb` is optional: without it the print shows the title in marker. `runtime` is optional.
-- **Pictures** (`"type": "image"`) open full size in a lightbox, with Previous and Next (or the arrow keys). `kind` is the small label under the title; it says "Collage" unless you set it. Write `alt` as a plain description for screen readers.
+- **Videos** (`"type": "video"`) play in the screening room, on their own (no rolling on). Their print is 9:16, like the episodes. `thumb` is optional: a 9:16 frame from the video (about 720×1280). Without it, the print shows the title in marker. `runtime` is optional.
+- **Collages** (`"type": "collage"`): list the separate stills (2 to 9) and the site piles them up: overlapping, each at its own tilt, some taped. The pile is the thumbnail; it's the same every time the site is built (rename the collage to shuffle it). Tapping it opens the pile large; tap any photo to see it on its own, then use Previous and Next (or the arrow keys), or **Back to the pile**. Stills are shown 9:16, so vertical frames work best. Each still can be a plain path, or `{ "src": …, "alt": … }` with a description for screen readers.
+- **Single pictures** (`"type": "image"`), like a character board: shown whole, and tapping opens them full size. `kind` is the small label under the title ("Picture" unless you set it).
 - **`afterEpisode`**: the episode an extra spoils. The extra stays hidden until that episode is released, then shows "After Ep. 03". Leave it out for extras that spoil nothing.
-- Put the files in `public/shows/<slug>/`. Keep pictures under about 400 KB (WebP or JPEG, 1600 px on the long side is plenty).
+- Put the files in `public/shows/<slug>/`. Keep each picture small: WebP or JPEG, about 1280 px on the long side and under 250 KB (a collage loads all its stills).
 
 ## Résumé: `src/data/resume.json`
 

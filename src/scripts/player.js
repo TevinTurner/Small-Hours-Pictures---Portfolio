@@ -168,32 +168,64 @@ if (dlg) {
 
 const lb = document.getElementById('lightbox');
 if (lb) {
-  const stills = JSON.parse(lb.dataset.stills || '[]');
-  const img = lb.querySelector('.lb-img'), t = lb.querySelector('.sr-title'), count = lb.querySelector('.sr-count');
-  const prev = lb.querySelector('[data-step="-1"]'), next = lb.querySelector('[data-step="1"]');
-  let at = 0;
-  function show(i) {
+  // One extra at a time: a single picture, or a collage that opens as its pile.
+  // Tap a photo in the pile to see it on its own, then page through the rest.
+  const stage = lb.querySelector('.lb-stage'), t = lb.querySelector('.sr-title'), count = lb.querySelector('.sr-count');
+  const prev = lb.querySelector('[data-step="-1"]'), next = lb.querySelector('[data-step="1"]'), back = lb.querySelector('.lb-back');
+  let pics = [], layout = null, at = -1;
+
+  function nav(on) { prev.hidden = next.hidden = !on; }
+  function showPile(focusIndex) {
+    at = -1;
+    stage.innerHTML = '';
+    const pile = document.createElement('div');
+    pile.className = 'pile-big';
+    layout.forEach((sp, k) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pp';
+      b.style.cssText = `left:${sp.x}%;top:${sp.y}%;width:${sp.w}%;--r:${sp.r}deg;z-index:${sp.z}`;
+      b.setAttribute('aria-label', `Photo ${k + 1} of ${pics.length}${pics[k].alt ? `: ${pics[k].alt}` : ''}`);
+      b.innerHTML = `<img src="${pics[k].src}" alt="">${sp.tape ? '<span class="pp-tape"></span>' : ''}`;
+      b.addEventListener('click', () => showPhoto(k));
+      pile.appendChild(b);
+    });
+    stage.appendChild(pile);
+    count.textContent = `${pics.length} photos · tap one`;
+    nav(false); back.hidden = true;
+    if (focusIndex != null) pile.children[focusIndex]?.focus();
+  }
+  function showPhoto(i) {
     at = i;
-    const s = stills[i];
-    img.src = s.src; img.alt = s.alt || s.title;
-    t.textContent = s.title;
-    count.textContent = stills.length > 1 ? `${i + 1} of ${stills.length}` : '';
-    prev.hidden = next.hidden = stills.length < 2;
-    prev.disabled = i === 0; next.disabled = i === stills.length - 1;
+    stage.innerHTML = '';
+    const img = document.createElement('img');
+    img.className = 'lb-img'; img.src = pics[i].src; img.alt = pics[i].alt || `Photo ${i + 1}`;
+    stage.appendChild(img);
+    count.textContent = pics.length > 1 ? `${i + 1} of ${pics.length}` : '';
+    nav(pics.length > 1);
+    prev.disabled = i === 0; next.disabled = i === pics.length - 1;
+    back.hidden = !layout;
+    // the photo that was tapped is gone from the page now; keep focus inside the dialog
+    if (!lb.contains(document.activeElement)) (layout ? back : lb.querySelector('[data-close]')).focus();
   }
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-still]');
+    const b = e.target.closest('[data-pics]');
     if (!b) return;
-    show(Number(b.dataset.still));
+    pics = JSON.parse(b.dataset.pics || '[]');
+    layout = b.dataset.layout ? JSON.parse(b.dataset.layout) : null;
+    t.textContent = b.dataset.title || '';
     lb.showModal();
+    layout ? showPile() : showPhoto(0);
   });
+  back.addEventListener('click', () => { const i = at; showPile(i); });
   lb.addEventListener('click', (e) => {
-    if (e.target.closest('[data-close]') || e.target === lb.querySelector('.lb-stage')) lb.close();
+    if (e.target.closest('[data-close]') || e.target === stage) lb.close();
     const step = e.target.closest('[data-step]');
-    if (step) { const i = at + Number(step.dataset.step); if (i >= 0 && i < stills.length) show(i); }
+    if (step && at >= 0) { const i = at + Number(step.dataset.step); if (i >= 0 && i < pics.length) showPhoto(i); }
   });
   lb.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft' && at > 0) show(at - 1);
-    if (e.key === 'ArrowRight' && at < stills.length - 1) show(at + 1);
+    if (at < 0) return;
+    if (e.key === 'ArrowLeft' && at > 0) showPhoto(at - 1);
+    if (e.key === 'ArrowRight' && at < pics.length - 1) showPhoto(at + 1);
   });
+  lb.addEventListener('close', () => { stage.innerHTML = ''; });
 }
