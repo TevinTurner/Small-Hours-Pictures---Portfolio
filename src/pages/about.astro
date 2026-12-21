@@ -7,7 +7,6 @@ const links = [
   c.email && { label: c.email, href: `mailto:${c.email}`, kind: 'Email' },
   c.linkedin && { label: 'LinkedIn', href: c.linkedin, kind: 'LinkedIn' },
   c.instagram && { label: 'Instagram', href: c.instagram, kind: 'Instagram' },
-  c.github && { label: 'GitHub', href: c.github, kind: 'GitHub' },
 ].filter(Boolean) as { label: string; href: string; kind: string }[];
 ---
 <Base title="About" description="Tevin Turner: short-drama series and the tools built to make them.">

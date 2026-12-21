@@ -22,7 +22,6 @@ const motion = [
   ['Phone menu', 'Drops down from the header like a sheet of paper · 0.24 s'],
   ['Desk', 'On wide screens, steam rises from the mug and the lamp light breathes · 6 s, 9 s'],
 ];
-const repo = 'https://github.com/TevinTurner/small-hours-pictures---portfolio';
 ---
 <Base title="Production notes" description="How the Small Hours Pictures site was made: the idea, the logo, the type, the color, and the motion.">
   <article class="notes wrap">
@@ -59,7 +58,7 @@ const repo = 'https://github.com/TevinTurner/small-hours-pictures---portfolio';
             <p><span class="label">Light</span>On a dark screen, one stroke is lit: the H's crossbar, a light left on in the small hours. On paper it's printed in plain ink.</p>
           </li>
         </ol>
-        <p class="meta">Made with Python (fontTools and Shapely). The script that draws it is in the <code>brand/tools</code> folder of the source.</p>
+        <p class="meta">Drawn with a short Python script (fontTools and Shapely).</p>
       </div>
     </section>
 
@@ -128,7 +127,6 @@ const repo = 'https://github.com/TevinTurner/small-hours-pictures---portfolio';
           <div><dt>Content</dt><dd>One small data file per kind of thing. Adding an episode is a few lines.</dd></div>
           <div><dt>Tested</dt><dd>14 screen sizes from a 320 px phone to a 2560 px monitor, keyboard-only use, and reduced motion. Lighthouse: 100 for accessibility, best practices and SEO; 98 to 100 for performance.</dd></div>
           <div><dt>Made with</dt><dd>Directed by {site.credit}. Designed and built with Claude as studio partner.</dd></div>
-          <div><dt>Source</dt><dd><a href={repo} rel="noopener">The whole site is on GitHub</a></dd></div>
         </dl>
       </div>
     </section>
