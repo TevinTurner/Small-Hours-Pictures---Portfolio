@@ -165,7 +165,7 @@ const nextText = released.length === 0
         {extras.length > 0 && (
           <section class="extras" aria-labelledby="extras-h">
             <h2 id="extras-h" class="spaced">Extras</h2>
-            <ul class="contact">
+            <ul class="contact-sheet">
               {extras.map((x: any, i: number) => (
                 <li class="extra" style={`--tilt:${[-1.5, 1.2, -0.6, 1.8][i % 4]}deg`}>
                   {x.type === 'video' ? (
