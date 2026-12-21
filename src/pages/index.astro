@@ -38,6 +38,15 @@ const [before, tail] = site.sentence.split(', and ');
   <Ident slot="before" />
   <div class="wrap">
     <div class="form callsheet">
+      <svg class="coffee-ring" viewBox="0 0 150 150" aria-hidden="true" focusable="false">
+        <defs><filter id="ring-rough"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="6" /></filter></defs>
+        <g filter="url(#ring-rough)" fill="none">
+          <circle cx="75" cy="75" r="56" stroke="#8a5a2b" stroke-opacity=".32" stroke-width="5" />
+          <circle cx="75" cy="75" r="56" stroke="#6b4220" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="120 18 60 30 200 12" />
+          <circle cx="76" cy="77" r="50" fill="#a87a45" fill-opacity=".05" />
+          <path d="M28 60 A50 50 0 0 1 60 22" stroke="#8a5a2b" stroke-opacity=".18" stroke-width="3" />
+        </g>
+      </svg>
       <div class="form-row">
         <div class="cell"><span class="label">Production co.</span><b>{site.studio}</b></div>
         <div class="cell"><span class="label">Director</span><b>{site.credit}</b></div>
@@ -50,7 +59,7 @@ const [before, tail] = site.sentence.split(', and ');
     <section class="intro" aria-labelledby="intro">
       <div>
         <h1 id="intro">{tail ? (<>{before},<br /><span class="marker">and {tail}</span></>) : site.sentence}</h1>
-        {site.note && <p class="hand" aria-label={`Note: ${site.note}`}>{site.note} →</p>}
+        {site.note && <p class="hand scrap" aria-label={`Note: ${site.note}`}>{site.note} →</p>}
       </div>
       {lead && (
         <Slate tape label={`Slate: production number ${lead.slate}, directed by ${site.credit}`} rows={[
@@ -119,7 +128,7 @@ const [before, tail] = site.sentence.split(', and ');
       )}
 
       {workshopShut && (
-        <p class="workshop-note"><span class="hand">Workshop: {(workshop.items[0].door ?? 'closed').toLowerCase()} for now.</span></p>
+        <p class="workshop-note"><span class="hand scrap">Workshop: {(workshop.items[0].door ?? 'closed').toLowerCase()} for now.</span></p>
       )}
       </div>
       </div>
