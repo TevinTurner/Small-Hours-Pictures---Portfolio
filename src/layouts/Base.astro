@@ -36,7 +36,7 @@ const style = accent ? `--hl:${accent}` : undefined;
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || 'onpagereveal' in window) return;
         try { if (sessionStorage.getItem('shp-sheet') === '1') { d.classList.add('sheet-in'); sessionStorage.removeItem('shp-sheet'); } } catch (e) {}
       })();
     </script>

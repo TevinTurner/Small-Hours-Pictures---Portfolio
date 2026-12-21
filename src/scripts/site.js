@@ -32,9 +32,13 @@ function isInternal(a, e) {
   if (url.pathname === location.pathname) return false; // same page, or a jump within it
   return true;
 }
+// Browsers with cross-document view transitions (recent Chrome, Edge, Safari) swap the sheets
+// themselves (see @view-transition in global.css), with no empty desk between pages.
+// Everyone else gets this scripted slide.
+const nativeSwap = 'onpagereveal' in window;
 document.addEventListener('click', (e) => {
   const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
-  if (reduce.matches || !isInternal(a, e)) return;
+  if (reduce.matches || nativeSwap || !isInternal(a, e)) return;
   e.preventDefault();
   try { sessionStorage.setItem('shp-sheet', '1'); } catch {}
   root.classList.add('sheet-out');

@@ -6,4 +6,6 @@ export default defineConfig({
   // site: 'https://smallhourspictures.com',
   build: { inlineStylesheets: 'auto' },
   devToolbar: { enabled: false },
+  // start loading a page as soon as a visitor hovers or focuses its link, so the click feels instant
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });

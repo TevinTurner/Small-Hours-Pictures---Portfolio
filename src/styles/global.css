@@ -479,6 +479,19 @@ html.sheet-out .sheet { transform: translateX(-28px) rotate(-.6deg); opacity: 0;
 html.sheet-in .sheet { animation: sheet-in 420ms var(--ease) both; }
 @keyframes sheet-in { from { transform: translateY(28px) rotate(.5deg); opacity: 0; } to { transform: none; opacity: 1; } }
 
+/* Native page swap: the old sheet slides off and the new one lands, in one movement, while the desk stays put */
+@view-transition { navigation: auto; }
+.sheet { view-transition-name: sheet; }
+::view-transition-group(sheet) { animation-duration: 460ms; animation-timing-function: var(--ease); }
+::view-transition-old(sheet) { animation: sheet-off 260ms var(--ease) both; }
+::view-transition-new(sheet) { animation: sheet-on 440ms var(--ease) 60ms both; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+@keyframes sheet-off { to { transform: translateX(-28px) rotate(-.6deg); opacity: 0; } }
+@keyframes sheet-on { from { transform: translateY(28px) rotate(.5deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 /* ==========================================================================
    Smaller screens
    ========================================================================== */
