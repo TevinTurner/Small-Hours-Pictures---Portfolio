@@ -625,24 +625,14 @@ html.ident-on { overflow: hidden; }
 .ident .wall::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgb(38 34 28 / .82) 0 30%, rgb(38 34 28 / .35) 70%); }
 .ident .up {
   position: absolute; width: clamp(96px, 14vw, 200px); aspect-ratio: 2 / 3; background: #f4eee0; padding: 6px; box-shadow: 0 12px 28px rgb(0 0 0 / .5);
-  transform: translate(-50%, -50%) rotate(var(--r)) scale(1.15); opacity: 0;
-  transition: opacity 500ms var(--ease) var(--d), transform 500ms cubic-bezier(.2, .9, .3, 1.15) var(--d);
+  transform: translate(-50%, -50%) rotate(var(--r)) translateY(-10px) scale(1.06); opacity: 0;
+  transition: opacity 900ms var(--ease), transform 900ms var(--ease);
 }
 .ident .up.vertical { aspect-ratio: 9 / 16; width: clamp(84px, 11vw, 160px); }
 .ident .up img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.6) saturate(.85); }
 .ident .up .tape { position: absolute; top: -10px; left: 50%; width: 64px; height: 20px; margin-left: -32px; transform: rotate(-4deg); background: rgb(236 228 210 / .45); z-index: 1; }
-.ident.wall-on .up { opacity: .9; transform: translate(-50%, -50%) rotate(var(--r)); }
-.ident .p1 { left: 14%; top: 24%; --r: -7deg; }
-.ident .p2 { left: 86%; top: 22%; --r: 6deg; }
-.ident .p3 { left: 11%; top: 76%; --r: 4deg; }
-.ident .p4 { left: 89%; top: 74%; --r: -5deg; }
-.ident .p5 { left: 32%; top: 92%; --r: -3deg; }
-.ident .p6 { left: 68%; top: 8%; --r: 3deg; }
-@media (max-width: 700px) {
-  .ident .p1 { left: 8%; top: 12%; } .ident .p2 { left: 92%; top: 10%; }
-  .ident .p3 { left: 7%; top: 90%; } .ident .p4 { left: 93%; top: 88%; }
-  .ident .p5, .ident .p6 { display: none; }
-}
+.ident .up.in { opacity: .9; transform: translate(-50%, -50%) rotate(var(--r)); }
+.ident .up.out { opacity: 0; transform: translate(-50%, -50%) rotate(var(--r)) translateY(8px); transition-duration: 1200ms; }
 .ident-inner { position: relative; z-index: 1; display: grid; justify-items: center; gap: clamp(28px, 6vh, 56px); width: min(86vw, 460px); }
 .ident .slate { width: 100%; animation: slate-in 700ms var(--ease) both; }
 .ident .slate-board .v { font-size: clamp(24px, 6vw, 32px); }

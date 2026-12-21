@@ -1,8 +1,9 @@
 ---
 // The opening: a slate. Enter claps it and lifts it away.
 // Home page only, once per browser session, never under reduced motion.
-// Behind it, the series posters are taped to the dark desk. Until there are a few,
-// stills listed in site.json "openingStills" fill the gaps (up to six in all).
+// Behind it, the series posters fade in and out across the dark desk, each at its
+// own spot and tilt, like prints being laid down and picked back up. Until there
+// are a few posters, stills listed in site.json "openingStills" join them.
 // Posters and early stills only, so nothing is spoiled.
 import Slate from './Slate.astro';
 import site from '../data/site.json';
@@ -11,20 +12,13 @@ const posters = (productions as any[])
   .filter((p) => p.kind === 'Series' && p.poster)
   .map((p) => ({ src: p.poster as string, vertical: p.posterShape === 'vertical' }));
 const stills = ((site as { openingStills?: string[] }).openingStills ?? []).map((src) => ({ src, vertical: true }));
-const wall = [...posters, ...stills].slice(0, 6);
+const wall = [...posters, ...stills].slice(0, 12);
 const [first, ...rest] = site.credit.split(' ');
 const director = `${first[0]}. ${rest.join(' ')}`;
 ---
 <div class="ident" id="ident" role="dialog" aria-modal="true" aria-label="Small Hours Pictures" hidden>
   {wall.length > 0 && (
-    <div class="wall" aria-hidden="true">
-      {wall.map((w, i) => (
-        <div class:list={['up', `p${i + 1}`, { vertical: w.vertical }]} style={`--d:${300 + i * 120}ms`}>
-          <span class="tape"></span>
-          <img data-src={w.src} alt="" decoding="async" />
-        </div>
-      ))}
-    </div>
+    <div class="wall" aria-hidden="true" data-pics={JSON.stringify(wall)}></div>
   )}
   <div class="ident-inner">
     <Slate label={`Clapperboard: ${site.studio}, directed by ${site.credit}`} rows={[
@@ -59,11 +53,63 @@ const director = `${first[0]}. ${rest.join(' ')}`;
     var btn = document.getElementById('enter');
     if (window.matchMedia('(hover: hover)').matches) setTimeout(function () { if (!done && btn) btn.focus({ preventScroll: true }); }, 900);
 
-    // the poster wall: images only load when the opening is shown
-    [].slice.call(el.querySelectorAll('.wall img')).forEach(function (img) {
-      img.src = img.getAttribute('data-src');
-    });
-    requestAnimationFrame(function () { el.classList.add('wall-on'); });
+    // the prints: fade in and out across the width, never over the slate's middle.
+    // Images only load once the opening is shown.
+    var wall = el.querySelector('.wall'), timer = 0, live = [];
+    var pics = wall ? JSON.parse(wall.getAttribute('data-pics') || '[]') : [];
+    var order = [], HOLD = 5200, EVERY = 1700;
+    function maxUp() { return Math.min(pics.length, window.innerWidth < 700 ? 2 : 4); }
+    function nextPic() {
+      if (!order.length) order = pics.map(function (_, k) { return k; }).sort(function () { return Math.random() - .5; });
+      for (var t = 0; t < order.length; t++) {
+        var k = order[t];
+        if (!live.some(function (l) { return l.k === k; })) { order.splice(t, 1); return k; }
+      }
+      return -1;
+    }
+    function spot(vertical) {
+      // measure the slate and Enter button on this screen and keep every print clear of them
+      var W = window.innerWidth, H = window.innerHeight, keep = el.querySelector('.ident-inner').getBoundingClientRect(), pad = 14;
+      var w = vertical ? Math.min(160, Math.max(84, W * .11)) : Math.min(200, Math.max(96, W * .14));
+      var h = vertical ? w * 16 / 9 : w * 1.5;
+      var best = null, bestD = -1;
+      for (var t = 0; t < 40; t++) {
+        var x = W * (.05 + Math.random() * .9), y = H * (.06 + Math.random() * .88);
+        var l = x - w * .55, r = x + w * .55, tp = y - h * .55, b = y + h * .55;
+        // the raised arm tilts up past the top of the box, so leave extra room above
+        if (r > keep.left - pad && l < keep.right + pad && b > keep.top - pad - 48 && tp < keep.bottom + pad) continue;
+        var d = live.reduce(function (m, o) { return Math.min(m, Math.hypot(o.x - x, o.y - y)); }, 1e9);
+        if (d > bestD) { bestD = d; best = { x: x / W * 100, y: y / H * 100, px: x, py: y }; }
+        if (d > w * 1.6) break;
+      }
+      return best;
+    }
+    function lay() {
+      if (done || live.length >= maxUp()) return;
+      var k = nextPic(); if (k < 0) return;
+      var p = pics[k], s = spot(p.vertical); if (!s) { order.unshift(k); return; }
+      var r = (3 + Math.random() * 4) * (Math.random() < .5 ? -1 : 1);
+      var up = document.createElement('div');
+      up.className = 'up' + (p.vertical ? ' vertical' : '');
+      up.style.left = s.x + '%'; up.style.top = s.y + '%'; up.style.setProperty('--r', r.toFixed(1) + 'deg');
+      up.innerHTML = '<span class="tape"></span>';
+      var img = new Image(); img.alt = ''; img.src = p.src; up.appendChild(img);
+      var item = { k: k, x: s.px, y: s.py, node: up };
+      live.push(item);
+      var show = function () {
+        if (done) return;
+        wall.appendChild(up);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { up.classList.add('in'); }); });
+        setTimeout(function () {
+          up.classList.remove('in'); up.classList.add('out');
+          setTimeout(function () { up.remove(); live = live.filter(function (l) { return l !== item; }); }, 1300);
+        }, HOLD);
+      };
+      img.decode ? img.decode().then(show, show) : show();
+    }
+    if (pics.length) {
+      setTimeout(function () { lay(); timer = setInterval(lay, EVERY); }, 500);
+    }
 
     function enter() {
       if (done) return; done = true;
@@ -71,6 +117,7 @@ const director = `${first[0]}. ${rest.join(' ')}`;
       el.classList.add('clap');
       setTimeout(function () { el.classList.add('done'); }, 120);
       setTimeout(function () { root.classList.remove('ident-on'); setInert(false); }, 380);
+      clearInterval(timer);
       setTimeout(function () { el.hidden = true; }, 1200);
       el.removeEventListener('click', enter);
       window.removeEventListener('keydown', onKey);
