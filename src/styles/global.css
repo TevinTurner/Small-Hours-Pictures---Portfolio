@@ -887,3 +887,24 @@ html.sheet-in .sheet { animation: sheet-in 250ms ease-out both; }
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / .32) 45%, rgb(0 0 0 / .07));
 }
 @media print { .sheet { clip-path: none !important; } .sheet::after, .dogear, .coffee-ring { display: none !important; } .scrap::before, .scrap::after { display: none; } }
+
+/* ==========================================================================
+   Call sheet: a few blue-pencil marks (light touch). Decorative; screen readers skip them.
+   ========================================================================== */
+.callsheet .cell { position: relative; }
+.circled, .underlined { position: relative; display: inline-block; white-space: nowrap; }
+.pencil-mark { position: absolute; pointer-events: none; overflow: visible; max-width: none; }
+.pencil-mark path { fill: none; stroke: var(--pencil); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: .85; }
+.circled .pencil-mark { left: -12px; right: -14px; top: -9px; bottom: -8px; width: calc(100% + 26px); height: calc(100% + 17px); transform: rotate(-2deg); }
+.underlined .pencil-mark { left: -3px; width: calc(100% + 8px); height: 9px; bottom: -8px; }
+.jot { position: absolute; font-size: 21px; line-height: 1; white-space: nowrap; pointer-events: none; }
+.jot-always { right: 12px; top: 8px; transform: rotate(-7deg); }
+.jot-phones { right: 10px; top: 6px; transform: rotate(4deg); }
+/* "made for phones" only where the cell has room beside its label */
+@media (max-width: 1199px) { .jot-phones { display: none; } }
+/* phones: one note. "After midnight" wraps here, so it's underlined in pencil (which wraps with it) instead of circled */
+@media (max-width: 760px) {
+  .underlined .pencil-mark, .circled .pencil-mark { display: none; }
+  .circled { display: inline; white-space: normal; text-decoration: underline 2px var(--pencil); text-decoration-skip-ink: none; text-underline-offset: 6px; }
+}
+@media print { .pencil-mark, .jot { display: none !important; } }
