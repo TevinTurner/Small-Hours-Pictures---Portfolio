@@ -698,15 +698,15 @@ html.sheet-out .sheet { transform: translateY(-10px); opacity: 0; transition: tr
 html.sheet-in .sheet { animation: sheet-in 900ms var(--glide) both; }
 @keyframes sheet-in { from { transform: translateY(36px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* Native page swap: the old sheet slides off and the new one lands, in one movement, while the desk stays put */
+/* Native page swap: the old view fades where you left it, and the new sheet glides up into place, top first.
+   Only the new page names its sheet (site.js drops the name on the way out), so the browser never
+   morphs a scrolled-down page into the new one. */
 @view-transition { navigation: auto; }
 .sheet { view-transition-name: sheet; }
-::view-transition-group(sheet) { animation-duration: 1050ms; animation-timing-function: var(--glide); }
-/* the old page fades and lifts a touch while the next one glides up into place, overlapping */
-::view-transition-old(sheet) { animation: sheet-off 450ms cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-old(root) { animation: sheet-fade 450ms cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-new(root) { animation: none; }
 ::view-transition-new(sheet) { animation: sheet-on 900ms var(--glide) 150ms both; }
-::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-@keyframes sheet-off { to { transform: translateY(-10px); opacity: 0; } }
+@keyframes sheet-fade { to { opacity: 0; } }
 @keyframes sheet-on { from { transform: translateY(36px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
@@ -785,7 +785,8 @@ html.sheet-in .sheet { animation: sheet-in 900ms var(--glide) both; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
   .js .stamp[data-stamp]:not(.thunk) { opacity: .9; }
 }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* smooth only for jumps within a page you are already on; a new page lands on its #section at once */
+@media (prefers-reduced-motion: no-preference) { html.smooth { scroll-behavior: smooth; } }
 
 /* ==========================================================================
    Print: the résumé prints as a clean page (this is also how the PDF is made)

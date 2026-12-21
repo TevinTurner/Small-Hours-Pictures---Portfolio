@@ -22,6 +22,15 @@ if (reduce.matches || !('IntersectionObserver' in window)) {
 }
 
 /* ---------- page changes: this page fades, the next one glides up into place ---------- */
+// The outgoing page keeps no named sheet, so the new page lands at its top (or its #section), never mid-page.
+window.addEventListener('pageswap', () => {
+  const s = document.querySelector('.sheet');
+  if (s) s.style.viewTransitionName = 'none';
+});
+window.addEventListener('pageshow', () => {
+  const s = document.querySelector('.sheet');
+  if (s) s.style.viewTransitionName = '';
+});
 function isInternal(a, e) {
   if (!a || e.defaultPrevented || e.button !== 0) return false;
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
@@ -88,3 +97,9 @@ if (menuBtn) {
   head.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 }
+
+/* ---------- smooth scrolling only after the page has landed ---------- */
+// Arriving at /about#contact jumps straight there; in-page links (skip link, #projects) still glide.
+window.addEventListener('load', () => {
+  requestAnimationFrame(() => document.documentElement.classList.add('smooth'));
+});
