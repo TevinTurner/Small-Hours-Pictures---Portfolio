@@ -36,11 +36,6 @@ const style = accent ? `--hl:${accent}` : undefined;
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
-        // the sheet being pulled off tilts about the middle of what was on screen (measured by the old page)
-        window.addEventListener('pagereveal', function (e) {
-          if (!e.viewTransition) return;
-          try { var o = sessionStorage.getItem('shp-pull'); if (o) d.style.setProperty('--pull-origin', o); sessionStorage.removeItem('shp-pull'); } catch (err) {}
-        });
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || 'onpagereveal' in window) return;
         try { if (sessionStorage.getItem('shp-sheet') === '1') { d.classList.add('sheet-in'); sessionStorage.removeItem('shp-sheet'); } } catch (e) {}
       })();

@@ -694,29 +694,26 @@ html.ident-on { overflow: hidden; }
 /* ==========================================================================
    Page changes: a new sheet goes on the pile
    ========================================================================== */
-html.sheet-out .sheet { transform: translate(-115vw, 50px) rotate(-8deg); transition: transform 700ms cubic-bezier(.5, 0, .75, .3); }
+html.sheet-out .sheet { transform: translate3d(-110vw, 0, 0); transition: transform 650ms cubic-bezier(.55, 0, .7, .4); }
 html.sheet-in .sheet { animation: sheet-in 250ms ease-out both; }
 @keyframes sheet-in { from { opacity: .6; } }
 
 /* Native page swap: the top sheet is pulled off the pile and the next page is already lying underneath.
-   The old page names its sheet "sheet-old" (site.js, on pageswap) and the new page names its own "sheet",
-   so the browser never morphs one into the other: the old one slides away from where you were reading,
-   and the new one sits still at its top (or at its #section). --pull-origin comes from the old page:
-   the middle of what you could see, so the sheet tilts about the part in your hand. */
+   Just before the browser takes its picture of the old page (pageswap, in site.js), the sheet is put in
+   a screen-tall frame (.pull-frame) at exactly the spot it was showing. That frame is the only thing
+   pictured on its own, so the picture is just the paper you were looking at: small, cheap to move,
+   nothing cut off. It slides straight off to the left, above the new page, which does not move. */
 @view-transition { navigation: auto; }
-.sheet { view-transition-name: sheet; }
-::view-transition-old(root), ::view-transition-new(root), ::view-transition-new(sheet) { animation: none; }
+.pull-frame {
+  position: fixed; top: 0; height: 100vh; overflow: hidden; z-index: 5;
+  view-transition-name: sheet-old;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / .35)) drop-shadow(14px 0 22px rgb(0 0 0 / .35)); /* baked into the picture once */
+}
+.pull-frame > .sheet { margin: 0; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 ::view-transition-group(sheet-old) { z-index: 2; animation: none; }
-::view-transition-old(sheet-old) {
-  transform-origin: var(--pull-origin, 50% 50%);
-  animation: sheet-pull 750ms cubic-bezier(.5, 0, .75, .3) both;
-  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .35));
-}
-@keyframes sheet-pull {
-  0% { transform: none; }
-  18% { transform: translate(6px, -8px) rotate(.6deg); }
-  100% { transform: translate(-118vw, 60px) rotate(-9deg); }
-}
+::view-transition-old(sheet-old) { animation: sheet-pull 650ms cubic-bezier(.55, 0, .7, .4) both; }
+@keyframes sheet-pull { to { transform: translate3d(-110vw, 0, 0); } }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }

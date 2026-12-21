@@ -22,18 +22,37 @@ if (reduce.matches || !('IntersectionObserver' in window)) {
 }
 
 /* ---------- page changes: the top sheet is pulled off, the next page is underneath ---------- */
-// The outgoing sheet gets its own name, so the browser slides it away instead of morphing it into
-// the new page, and the new page lands at its top (or its #section), never mid-page.
+// Just before the browser pictures the outgoing page, put the sheet in a screen-tall frame at the spot it
+// was showing, so the picture is only the paper on screen; it slides away over the next page
+// (see @view-transition in global.css).
 window.addEventListener('pageswap', (e) => {
-  const s = document.querySelector('.sheet');
-  if (!s || !e.viewTransition) return;
-  s.style.viewTransitionName = 'sheet-old';
-  const r = s.getBoundingClientRect();
-  try { sessionStorage.setItem('shp-pull', `${Math.round(innerWidth / 2 - r.left)}px ${Math.round(innerHeight / 2 - r.top)}px`); } catch {}
+  const sheet = document.querySelector('.sheet');
+  if (!e.viewTransition || !sheet) return;
+  const r = sheet.getBoundingClientRect();
+  // a stand-in of the same height keeps the page its length, so the browser remembers your spot for Back
+  const stand = document.createElement('div');
+  stand.className = 'pull-stand';
+  stand.style.height = `${r.height}px`;
+  const frame = document.createElement('div');
+  frame.className = 'pull-frame';
+  frame.style.left = `${r.left}px`;
+  frame.style.width = `${r.width}px`;
+  sheet.style.width = `${r.width}px`;
+  sheet.style.marginTop = `${r.top}px`;
+  sheet.replaceWith(stand);
+  frame.append(sheet);
+  document.body.append(frame);
 });
+// coming back with the back button: put the sheet back on the desk
 window.addEventListener('pageshow', () => {
-  const s = document.querySelector('.sheet');
-  if (s) s.style.viewTransitionName = '';
+  const stand = document.querySelector('.pull-stand');
+  const sheet = document.querySelector('.pull-frame > .sheet');
+  if (!stand || !sheet) return;
+  sheet.style.width = '';
+  sheet.style.marginTop = '';
+  const frame = sheet.parentElement;
+  stand.replaceWith(sheet);
+  frame.remove();
 });
 function isInternal(a, e) {
   if (!a || e.defaultPrevented || e.button !== 0) return false;
@@ -55,7 +74,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   try { sessionStorage.setItem('shp-sheet', '1'); } catch {}
   root.classList.add('sheet-out');
-  setTimeout(() => { location.href = a.href; }, 600);
+  setTimeout(() => { location.href = a.href; }, 560);
 });
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) root.classList.remove('sheet-out', 'sheet-in');
