@@ -50,7 +50,7 @@ const links = [
     <section class="contact" id="contact" aria-labelledby="contact-h">
       <h2 id="contact-h" class="spaced">Contact</h2>
       {links.length > 0 ? (
-        <p class="big">{links.map((l, i) => (<>{i > 0 && <br />}<a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a></>))}</p>
+        <p class="big">{links.map((l, i) => (<>{i > 0 && <br />}<a href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'me noopener' } : {})}>{l.label}{l.href.startsWith('http') && <span class="sr-only"> (opens in a new tab)</span>}</a></>))}</p>
       ) : (
         <p class="big">Contact details are on their way.</p>
       )}
