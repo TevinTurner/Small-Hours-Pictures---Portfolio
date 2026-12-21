@@ -83,6 +83,12 @@ Keep each clip 5 to 8 seconds, vertical or horizontal, under 2 MB (they're dimme
 
 Copied from your master résumé. Edit roles, points, education and skills here. Keep every number with its own context (the 100% adoption is Relias; the 70% is Deloitte).
 
+**The PDF** (`public/tevin-turner-resume.pdf`) is printed from the Résumé page, so it always matches it. It has no email or phone, only your LinkedIn. After you change `resume.json`, ask me to reprint it (or open the Résumé page in Chrome, choose Print, then Save as PDF: the page has its own print layout, one letter-size page). To hide the Download PDF button, set `resumePdf` in `site.json` to `""`.
+
+## Your photo (About page): `photo` in `src/data/site.json`
+
+Until you add one, the About page shows a taped "Photo coming soon" print. To add yours, put a portrait at `public/about/photo.webp` (about 600 × 750, under 150 KB) and set `"photo": "/about/photo.webp"` and `"photoAlt"` to a short description.
+
 ## Production notes: `src/pages/colophon.astro`
 
 The page at `/colophon` explains how the site was made: the idea, the logo in three steps, the type, the colors, the motion and the build. It's linked from the About page and the end credits, not the top nav. The "Made with" line reads "Directed by Tevin Turner. Designed and built with Claude as studio partner." (your choice, December 20, 2026). If you change a color or font, update its entry here too.

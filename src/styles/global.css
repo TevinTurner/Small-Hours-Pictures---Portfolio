@@ -186,7 +186,7 @@ main { flex: 1; position: relative; }
   .js .nav a[aria-current="page"]::after { inset: 8px auto 8px -10px; width: calc(100% + 20px); max-width: 9em; }
 }
 
-.site-foot { margin-top: var(--s7); padding-bottom: clamp(24px, 4vw, 48px); }
+.site-foot { margin-top: var(--s6); padding-bottom: clamp(24px, 4vw, 48px); }
 .site-foot .form-row { grid-template-columns: repeat(4, 1fr); }
 .site-foot .cell b { font-size: 16px; }
 .site-foot a { text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 2px 0; }
@@ -214,7 +214,7 @@ main { flex: 1; position: relative; }
   100% { transform: rotate(0); }
 }
 
-.programme { margin-top: clamp(56px, 8vw, 88px); }
+.programme { margin-top: clamp(40px, 5vw, 56px); }
 .programme h2 { margin-bottom: 12px; }
 .prog { list-style: none; margin: 0; padding: 0; border: 2px solid var(--rule); }
 .prog-row, .prog-head { display: grid; grid-template-columns: 80px minmax(0, 1.4fr) 170px minmax(0, 1.6fr); }
@@ -292,9 +292,22 @@ main { flex: 1; position: relative; }
 /* ==========================================================================
    About: the crew file
    ========================================================================== */
-.crew { max-width: 900px; }
+.crew {
+  display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: clamp(40px, 6vw, 88px);
+  grid-template-areas: "head side" "body side"; align-items: start; padding-top: 40px;
+}
+.crew-head { grid-area: head; }
+.crew-head { padding-bottom: var(--s5); }
+.crew-head .stamp { margin-top: var(--s3); }
+.crew-body { grid-area: body; max-width: 760px; }
+.crew-side { grid-area: side; padding-top: 8px; }
+.snap { position: relative; margin: 0; padding: 12px 12px 44px; background: #f4eee0 var(--grain); border: 1px solid var(--rule); box-shadow: 0 10px 22px rgb(0 0 0 / .2); transform: rotate(2deg); }
+.snap .tape { top: -14px; left: 50%; margin-left: -55px; transform: rotate(-4deg); }
+.snap img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.snap.empty .snap-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; aspect-ratio: 4 / 5; border: 1.5px dashed rgb(29 27 23 / .4); background: rgb(29 27 23 / .04); }
+.snap-note { margin-top: var(--s4); transform: rotate(-2deg); font-size: 26px; text-align: center; }
 .crew h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.05; margin-top: var(--s2); text-transform: uppercase; }
-.crew .bio { margin-top: var(--s5); font-size: 18px; max-width: 40em; }
+.crew .bio { margin-top: 0; font-size: 18px; max-width: 40em; }
 .crew .form { margin-top: var(--s6); }
 .crew .form-row { grid-template-columns: 220px 1fr; border-top: 1px solid var(--rule); }
 .crew .form-row:first-child { border-top: 0; }
@@ -311,10 +324,21 @@ main { flex: 1; position: relative; }
 /* ==========================================================================
    Résumé: typed, but clean. Recruiters read it fast.
    ========================================================================== */
-.resume { max-width: 860px; }
+.resume { display: grid; grid-template-columns: minmax(0, 760px) 280px; column-gap: clamp(40px, 6vw, 88px); align-items: start; }
+.resume-side { position: sticky; top: 32px; margin-top: 40px; }
+.resume-side .cell { border-left: 0; border-top: 1px solid var(--rule); }
+.resume-side .form-bar { border-top: 0; text-align: left; }
+.resume-side .cell b { display: block; font-size: 15px; line-height: 1.35; }
+.resume-side .cell .meta { display: block; font-size: 14px; margin-top: 2px; }
+.resume-side .cell a { display: inline-block; padding: 3px 0; text-decoration: underline; text-underline-offset: 3px; }
+.resume-side .cell a:hover { color: var(--stamp); }
+.resume-side .pdf { display: block; text-decoration: none; padding: 14px 16px; border-top: 2px solid var(--rule); background: var(--ink); color: var(--paper); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; text-align: center; }
+.resume-side .pdf:hover { background: var(--stamp); }
+.print-only { display: none; }
 .resume h1 { font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; text-transform: uppercase; margin-top: var(--s2); }
 .resume .lede { font-size: 18px; margin-top: var(--s4); max-width: 40em; }
-.resume-actions { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); margin-top: var(--s4); }
+.resume-actions { display: none; }
+.resume-actions { flex-wrap: wrap; gap: var(--s3) var(--s5); margin-top: var(--s4); }
 .resume-actions a { text-decoration: underline; text-underline-offset: 3px; }
 .resume-actions a:hover { color: var(--stamp); }
 .resume section { margin-top: var(--s6); }
@@ -419,6 +443,11 @@ html.sheet-in .sheet { animation: sheet-in 420ms var(--ease) both; }
    Smaller screens
    ========================================================================== */
 @media (max-width: 1023px) {
+  .resume { grid-template-columns: minmax(0, 1fr); }
+  .resume-side { display: none; }
+  .resume-actions { display: flex; }
+  .crew { grid-template-columns: minmax(0, 1fr) 220px; }
+
   .swatches { grid-template-columns: repeat(3, 1fr); }
   .prog-row, .prog-head { grid-template-columns: 70px minmax(0, 1fr) 170px; }
   .prog-head span:nth-child(4) { display: none; }
@@ -426,6 +455,12 @@ html.sheet-in .sheet { animation: sheet-in 420ms var(--ease) both; }
   .prog-row .p { grid-column: 2 / -1; border-top: 1px dashed rgb(29 27 23 / .4); padding-top: 10px; padding-bottom: 14px; }
 }
 @media (max-width: 760px) {
+  .crew { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "side" "body"; }
+  .crew-head { padding-bottom: 0; }
+  .crew-side { display: grid; grid-template-columns: 150px 1fr; gap: var(--s4); align-items: center; margin: var(--s5) 0; }
+  .snap { padding: 8px 8px 26px; }
+  .snap .tape { width: 80px; margin-left: -40px; }
+  .snap-note { margin-top: 0; font-size: 23px; text-align: left; }
   .sheet { box-shadow: none; }
   .callsheet .form-row, .site-foot .form-row { grid-template-columns: 1fr 1fr; }
   .callsheet .cell:nth-child(n+3), .site-foot .cell:nth-child(n+3) { border-top: 1px solid var(--rule); }
@@ -475,3 +510,30 @@ html.sheet-in .sheet { animation: sheet-in 420ms var(--ease) both; }
   .js .stamp[data-stamp]:not(.thunk) { opacity: .9; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ==========================================================================
+   Print: the résumé prints as a clean page (this is also how the PDF is made)
+   ========================================================================== */
+@media print {
+  @page { size: letter; margin: 0.45in 0.6in; }
+  html, body { background: #fff !important; color: #000; font-size: 9pt; }
+  body::before, body::after, .sheet::before { display: none !important; }
+  .sheet { background: #fff !important; box-shadow: none !important; max-width: none; margin: 0; padding: 0; animation: none !important; transform: none !important; }
+  .wrap { padding: 0; }
+  .site-head, .site-foot, .skip, .ident, .resume-side, .resume-actions, svg[aria-hidden="true"] { display: none !important; }
+  .resume { display: block; }
+  .resume .label { display: none; }
+  .resume h1 { font-size: 18pt; margin: 0; }
+  .print-only { display: block; margin-top: 1pt; font-size: 9pt; }
+  .resume .lede { font-size: 9pt; line-height: 1.38; margin-top: 6pt; max-width: none; }
+  .resume section { margin-top: 10pt; }
+  .resume h2 { font-size: 9.5pt; margin-bottom: 4pt; padding-bottom: 3pt; border-bottom: 1.2pt solid #000; }
+  .resume .row { padding: 3pt 0; border: 0 !important; break-inside: avoid; }
+  .resume .row-title { font-size: 9.5pt; }
+  .resume .row-body, .resume .row li { font-size: 8.6pt; line-height: 1.32; }
+  .resume .row ul { margin-top: 2pt; }
+  .resume .row-body { margin-top: 1pt; }
+  .resume .row li { margin: 1pt 0 0; }
+  .resume .meta { color: #333; font-size: 8.4pt; }
+  a { color: inherit; text-decoration: none; }
+}

@@ -11,7 +11,7 @@
 ```
 brand/                 logo source, fonts + licenses, logo build scripts
 docs/                  spec and guides
-public/                served as-is: fonts, favicon.svg
+public/                served as-is: fonts, favicon.svg (clapperboard), favicon-32.png, apple-touch-icon.png (180 px), tevin-turner-resume.pdf
 src/data/              site.json, productions.json, resume.json  ← the content
 src/components/        Header, Logo, Ident (opening slate), Slate, Stamp, EndCredits
 src/layouts/Base.astro page shell: head, #rough filter, the sheet, scripts

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+import Stamp from '../components/Stamp.astro';
 const c = site.contact;
 const links = [
   c.email && { label: c.email, href: `mailto:${c.email}`, kind: 'Email' },
@@ -11,8 +12,28 @@ const links = [
 ---
 <Base title="About" description="Tevin Turner: short-drama series and the tools built to make them.">
   <div class="crew wrap">
-    <p class="label" style="margin-top: 40px">Crew file · {site.studio}</p>
-    <h1>{site.credit}</h1>
+    <div class="crew-head">
+      <p class="label">Crew file · {site.studio}</p>
+      <h1>{site.credit}</h1>
+      <Stamp text="Crew · Director" tilt={-4} />
+    </div>
+
+    <aside class="crew-side">
+      {site.photo ? (
+        <figure class="snap">
+          <span class="tape" aria-hidden="true"></span>
+          <img src={site.photo} alt={site.photoAlt || site.credit} width="600" height="750" decoding="async" />
+        </figure>
+      ) : (
+        <div class="snap empty" role="img" aria-label="Photo coming soon">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="snap-frame"><span class="label">Photo</span><span class="label">coming soon</span></span>
+        </div>
+      )}
+      <p class="snap-note hand">AI by day.<br />Short dramas after midnight.</p>
+    </aside>
+
+    <div class="crew-body">
     <div class="bio">
       <p>I got into short dramas by watching them. It's one of my favorite ways to spend free time, mostly on Pine Drama, TikTok's short-drama platform. After enough episodes, I wanted to try making one myself.</p>
       <p>Small Hours Pictures is where that work lives: the shows, and the tools I build to make them.</p>
@@ -35,5 +56,6 @@ const links = [
         <p class="big">Contact details are on their way.</p>
       )}
     </section>
+    </div>
   </div>
 </Base>

@@ -13,7 +13,7 @@ It's custom lettering built from the real outlines of Libre Caslon Display, cut 
 | `wordmark.svg` | The ligature without "PICTURES", for very large uses (a title card, a poster) |
 | `mark.svg` | The ligature alone (two tall strokes that turn into an H), 48 px tall and up |
 | `mark-small.svg` | Shorter, heavier version of the mark for under 48 px |
-| `favicon.svg` | Browser tab: the small mark in house-light amber on warm black |
+| `favicon.svg` (in `public/`) | Browser tab: a small black clapperboard with a red hinge on a paper tile, matching the slate on the home page. `favicon-32.png` and `apple-touch-icon.png` are rendered from it. |
 | `test-sheet-lit.png` | Before and after the lit crossbar, plus clean, header, amber and paper versions |
 | `test-sheet-film.png` | Clean vs. printed on film, side by side |
 | `test-sheet.png` | The test: dark, light and photo grounds, the site header, and 16, 24, 32 and 64 px |
