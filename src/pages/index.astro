@@ -19,6 +19,8 @@ const groups = [...new Set(rows.map((p: any) => groupOf[p.kind] ?? `${p.kind}s`)
   .sort((a, b) => (groupOrder.indexOf(a) + 1 || 99) - (groupOrder.indexOf(b) + 1 || 99))
   .map((name) => ({ name, id: `grp-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, items: rows.filter((p: any) => (groupOf[p.kind] ?? `${p.kind}s`) === name) }));
 const tilt = [-3, 2.5, -1.5, 3];
+const series = groups.find((g) => g.name === 'Series');
+const others = groups.filter((g) => g.name !== 'Series');
 
 // the slate shows the newest linked production
 const lead = rows.find(linked);
@@ -59,9 +61,38 @@ const [before, tail] = site.sentence.split(', and ');
 
     <section class="programme" id="projects" aria-labelledby="prog-h">
       <h2 id="prog-h" class="spaced">The projects</h2>
+      {series && (
+        <section class="series" aria-labelledby="grp-series">
+          <h3 class="series-h" id="grp-series">Series<span class="n">{String(series.items.length).padStart(2, '0')}</span></h3>
+          <ul class="folders">
+            {series.items.map((p: any, i: number) => (
+              <li class:list={['folder', linked(p) ? 'linked' : 'closed']} style={`--tilt:${[-0.8, 0.7, -0.4][i % 3]}deg;${p.accent ? `--hl:${p.accent}` : ''}`}>
+                <span class="folder-tab" aria-hidden="true">No. {p.slate}</span>
+                <div class="folder-front">
+                  <div class:list={['print', { vertical: p.posterShape === 'vertical', empty: !p.poster }]} aria-hidden="true">
+                    <svg class="clip" viewBox="0 0 22 60" width="22" height="60"><defs><linearGradient id={`fc-${i}`} x1="0" x2="1"><stop offset="0" stop-color="#5c5a55" /><stop offset=".45" stop-color="#e6e3dc" /><stop offset=".6" stop-color="#a19d94" /><stop offset="1" stop-color="#55534e" /></linearGradient></defs><path d="M7 14 V46 a4 4 0 0 0 8 0 V9 a6.5 6.5 0 0 0 -13 0 V49 a9 9 0 0 0 18 0 V16" fill="none" stroke={`url(#fc-${i})`} stroke-width="2" stroke-linecap="round" /></svg>
+                    {p.poster
+                      ? <img src={p.poster} alt="" width="400" height="600" loading="lazy" decoding="async" />
+                      : <span class="print-empty"><span class="print-no">No. {p.slate}</span><span class="label">Poster</span><span class="label">coming soon</span></span>}
+                  </div>
+                  <h4 class="folder-title">
+                    {linked(p)
+                      ? <a href={`/shows/${p.slug}`}><span class="title">{p.title}</span><span class="go" aria-hidden="true">→</span></a>
+                      : <span>{p.title}</span>}
+                  </h4>
+                  <p class="folder-pitch">{p.pitch}</p>
+                  <Stamp text={stampText(p)} tone={linked(p) ? 'red' : 'ink'} tilt={[-8, 6, -5][i % 3]} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {others.length > 0 && (
       <div class="prog">
         <div class="prog-head label" aria-hidden="true"><span>Slate</span><span>Title</span><span>Status</span><span>Note</span></div>
-        {groups.map((g, gi) => (
+        {others.map((g, gi) => (
           <section class="prog-group" aria-labelledby={g.id}>
             <h3 class="prog-group-h" id={g.id}>{g.name}<span class="n">{String(g.items.length).padStart(2, '0')}</span></h3>
             <ul class="prog-list">
@@ -69,11 +100,6 @@ const [before, tail] = site.sentence.split(', and ');
                 <li class:list={['prog-row', linked(p) ? 'linked' : 'closed']} style={p.accent ? `--hl:${p.accent}` : undefined}>
                   <span class="sl">{p.slate}</span>
                   <span class="t">
-                    {p.kind === 'Series' && (
-                      <span class:list={['thumb', { vertical: p.posterShape === 'vertical', empty: !p.poster }]} style={`--tilt:${tilt[(gi + i) % 4]}deg`} aria-hidden="true">
-                        {p.poster ? <img src={p.poster} alt="" width="92" height="138" loading="lazy" decoding="async" /> : <span class="thumb-no">{p.slate}</span>}
-                      </span>
-                    )}
                     {linked(p)
                       ? <a href={`/shows/${p.slug}`}><span class="title">{p.title}</span><span class="go" aria-hidden="true">→</span></a>
                       : <span>{p.title}</span>}
@@ -86,6 +112,7 @@ const [before, tail] = site.sentence.split(', and ');
           </section>
         ))}
       </div>
+      )}
     </section>
   </div>
 </Base>
