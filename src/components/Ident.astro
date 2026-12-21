@@ -1,17 +1,29 @@
 ---
 // The opening: a slate. Enter claps it and lifts it away.
 // Home page only, once per browser session, never under reduced motion.
-// Clips listed in site.json "reel" fade in and out behind the slate while it waits.
+// Behind it, the series posters are taped to the dark desk. Until there are a few,
+// stills listed in site.json "openingStills" fill the gaps (up to six in all).
+// Posters and early stills only, so nothing is spoiled.
 import Slate from './Slate.astro';
 import site from '../data/site.json';
-const reel: string[] = (site as { reel?: string[] }).reel ?? [];
+import productions from '../data/productions.json';
+const posters = (productions as any[])
+  .filter((p) => p.kind === 'Series' && p.poster)
+  .map((p) => ({ src: p.poster as string, vertical: p.posterShape === 'vertical' }));
+const stills = ((site as { openingStills?: string[] }).openingStills ?? []).map((src) => ({ src, vertical: true }));
+const wall = [...posters, ...stills].slice(0, 6);
 const [first, ...rest] = site.credit.split(' ');
 const director = `${first[0]}. ${rest.join(' ')}`;
 ---
 <div class="ident" id="ident" role="dialog" aria-modal="true" aria-label="Small Hours Pictures" hidden>
-  {reel.length > 0 && (
-    <div class="reel" aria-hidden="true">
-      {reel.map((src) => <video data-src={src} muted playsinline loop preload="none"></video>)}
+  {wall.length > 0 && (
+    <div class="wall" aria-hidden="true">
+      {wall.map((w, i) => (
+        <div class:list={['up', `p${i + 1}`, { vertical: w.vertical }]} style={`--d:${300 + i * 120}ms`}>
+          <span class="tape"></span>
+          <img data-src={w.src} alt="" decoding="async" />
+        </div>
+      ))}
     </div>
   )}
   <div class="ident-inner">
@@ -47,40 +59,19 @@ const director = `${first[0]}. ${rest.join(' ')}`;
     var btn = document.getElementById('enter');
     if (window.matchMedia('(hover: hover)').matches) setTimeout(function () { if (!done && btn) btn.focus({ preventScroll: true }); }, 900);
 
-    // the reel: one clip at a time, crossfading
-    var clips = [].slice.call(el.querySelectorAll('.reel video'));
-    var i = 0, timer;
-    function show(n) {
-      clips.forEach(function (v, k) {
-        if (k === n) {
-          if (!v.src) v.src = v.getAttribute('data-src');
-          var p = v.play(); if (p && p.catch) p.catch(function () {});
-          v.classList.add('on');
-        } else {
-          v.classList.remove('on');
-          setTimeout(function () { if (!v.classList.contains('on')) v.pause(); }, 1300);
-        }
-      });
-    }
-    if (clips.length) {
-      setTimeout(function () {
-        if (done) return;
-        show(0);
-        if (clips.length > 1) timer = setInterval(function () { i = (i + 1) % clips.length; show(i); }, 6000);
-      }, 900);
-    }
+    // the poster wall: images only load when the opening is shown
+    [].slice.call(el.querySelectorAll('.wall img')).forEach(function (img) {
+      img.src = img.getAttribute('data-src');
+    });
+    requestAnimationFrame(function () { el.classList.add('wall-on'); });
 
     function enter() {
       if (done) return; done = true;
       try { sessionStorage.setItem('shp-ident', '1'); } catch (e) {}
-      clearInterval(timer);
       el.classList.add('clap');
       setTimeout(function () { el.classList.add('done'); }, 120);
       setTimeout(function () { root.classList.remove('ident-on'); setInert(false); }, 380);
-      setTimeout(function () {
-        el.hidden = true;
-        clips.forEach(function (v) { v.pause(); v.removeAttribute('src'); v.load(); });
-      }, 1200);
+      setTimeout(function () { el.hidden = true; }, 1200);
       el.removeEventListener('click', enter);
       window.removeEventListener('keydown', onKey);
     }

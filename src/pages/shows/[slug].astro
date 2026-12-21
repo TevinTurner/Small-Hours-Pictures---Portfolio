@@ -15,6 +15,19 @@ const statusWords: Record<string, string> = {
   'in-edit': 'In the edit',
   released: 'Out now',
 };
+// episodes live on YouTube; the site plays them in its own screening room
+function ytId(u: string | null | undefined) {
+  if (!u) return null;
+  const m = u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : /^[A-Za-z0-9_-]{11}$/.test(u) ? u : null;
+}
+const pad = (n: number) => String(n).padStart(2, '0');
+const playable = show.episodes
+  .filter((e: any) => e.status === 'released' && ytId(e.video))
+  .map((e: any) => ({ n: e.number, title: e.title ?? 'Untitled', id: ytId(e.video) as string }));
+const after = show.episodes.find((e: any) => e.status !== 'released');
+const endText = after ? `Ep. ${pad(after.number)} is ${(statusWords[after.status] ?? 'coming').toLowerCase()}.` : 'That was the last episode.';
+const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const kindLabel = show.kind === 'Series' ? 'Short Series' : show.kind;
 const released = show.episodes.filter((e: any) => e.status === 'released');
 const nextUp = show.episodes.find((e: any) => e.status !== 'released');
@@ -44,6 +57,12 @@ const nextText = released.length === 0
             </div>
           </div>
         )}
+        {playable.length > 0 && (
+          <a class="play-btn" href={watchUrl(playable[0].id)} data-play={playable[0].n} data-continue>
+            <span class="play-tri" aria-hidden="true">▶</span>
+            <span class="play-text">Play Ep. {pad(playable[0].n)}</span>
+          </a>
+        )}
       </div>
 
       <div class="title-page">
@@ -65,7 +84,13 @@ const nextText = released.length === 0
               <li class="ep">
                 <div class="ep-row">
                   <span class="ep-head">Ep. {String(e.number).padStart(2, '0')} — <span class:list={{ pending: !e.title }}>{e.title ?? 'Untitled'}</span></span>
-                  <span class="ep-status">{e.runtime ? e.runtime : statusWords[e.status] ?? e.status}</span>
+                  {playable.some((p: any) => p.n === e.number) ? (
+                    <a class="ep-play" href={watchUrl(playable.find((p: any) => p.n === e.number)!.id)} data-play={e.number} aria-label={`Play episode ${e.number}${e.title ? `: ${e.title}` : ''}`}>
+                      <span aria-hidden="true">▶</span> Play{e.runtime && <span class="ep-rt"> · {e.runtime}</span>}
+                    </a>
+                  ) : (
+                    <span class="ep-status">{e.runtime ? e.runtime : statusWords[e.status] ?? e.status}</span>
+                  )}
                 </div>
                 <div class="synopsis">
                   <h3 class="label">Episode synopsis</h3>
@@ -80,4 +105,34 @@ const nextText = released.length === 0
       </div>
     </div>
   </article>
+
+  {playable.length > 0 && (
+    <dialog class="screening" id="screening" aria-labelledby="sr-title" data-slug={show.slug} data-episodes={JSON.stringify(playable)} data-end={endText}>
+      <div class="sr-top">
+        <div>
+          <p class="label">Now showing · {show.title}</p>
+          <h2 id="sr-title" class="sr-title">Ep. 01</h2>
+        </div>
+        <button type="button" class="sr-close" data-close>Close <span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="sr-stage">
+        <div class="sr-frame">
+          <div id="sr-player"></div>
+          <div class="sr-card" hidden aria-live="polite">
+            <p class="label sr-card-k"></p>
+            <p class="sr-card-ep"></p>
+            <p class="sr-card-t"></p>
+            <button type="button" class="sr-card-btn" data-close hidden>Back to the episodes</button>
+          </div>
+        </div>
+      </div>
+      <p class="sr-note hand" aria-live="polite" hidden></p>
+      <div class="sr-controls">
+        <button type="button" class="sr-nav" data-step="-1">← Previous</button>
+        <span class="sr-count"></span>
+        <button type="button" class="sr-nav" data-step="1">Next →</button>
+      </div>
+    </dialog>
+  )}
+  <script src="../../scripts/player.js"></script>
 </Base>

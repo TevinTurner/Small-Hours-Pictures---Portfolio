@@ -73,15 +73,25 @@ LinkedIn is filled in (your choice, December 20, 2026); email stays off the site
 
 The home page sentence is `sentence` in the same file. The part after ", and " is written over in red marker. The blue-pencil note under it is `note` (e.g. `"first episode coming soon"`); leave it empty to hide it.
 
-## Opening reel: `reel` in `src/data/site.json`
+## Opening posters: `openingStills` in `src/data/site.json`
 
-The home page opens with a clapperboard and an **Enter** button, once per visit. Enter claps the slate and lifts it away. To play clips behind the slate, put short muted MP4s in `public/reel/` and list them:
+The home page opens with a clapperboard and an **Enter** button, once per visit. Enter claps the slate and lifts it away. Behind the slate, every series poster (the `poster` field in `productions.json`) is taped to the dark desk, dimmed. Until there are a few posters, you can fill the gaps with stills (up to six pictures in all, posters first):
 
 ```json
-"reel": ["/reel/ep1-cold-open.mp4", "/reel/ep1-rooftop.mp4"]
+"openingStills": ["/opening/ep1-still-1.webp", "/opening/ep1-still-2.webp"]
 ```
 
-Keep each clip 5 to 8 seconds, vertical or horizontal, under 2 MB (they're dimmed, so 720p is plenty). They play one at a time with a slow crossfade. With an empty list, the opening shows the slate on its own. On iPhones in Low Power Mode, Safari won't autoplay video, so the slate shows on the dark desk instead.
+Put the files in `public/opening/`. Use vertical (9:16) stills from the **first minute** of an episode only, so nothing is spoiled. About 600 px tall is plenty; keep each under 150 KB. With no posters and no stills, the opening shows the slate on its own.
+
+## Episodes on YouTube
+
+Upload each episode to YouTube (public or unlisted both work), then paste its link into the episode's `video` field and set its `status` to `"released"`:
+
+```json
+{ "number": 1, "title": "The Night Shift", "runtime": "2:41", "status": "released", "video": "https://youtube.com/shorts/XXXXXXXXXXX", "synopsis": "…", "made": "…" }
+```
+
+Any YouTube link works (`youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/shorts/…`). The series page then shows a **Play Ep. 01** button under the poster and a **Play** link on each released episode. They open the screening room: a dark screen with the episode in a vertical frame, Previous and Next, and Close (or Esc). When an episode ends, an "Up next: Ep. 02" card shows for 1.5 seconds and the next episode plays. After the last released one, a card says "That's all for now." and names the next episode's status. A visitor who stops partway sees **Continue Ep. 03** next time. Nothing from YouTube loads until someone presses Play.
 
 ## Résumé: `src/data/resume.json`
 
