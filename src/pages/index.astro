@@ -8,10 +8,10 @@ import site from '../data/site.json';
 import productions from '../data/productions.json';
 
 // The programme, in call-sheet order.
-const order = ['now-showing', 'coming-soon', 'post-production', 'workshop'];
+const order = ['now-showing', 'coming-soon', 'post-production', 'planning', 'workshop'];
 const rows = [...productions].sort((a: any, b: any) => order.indexOf(a.status) - order.indexOf(b.status));
 const linked = (p: any) => p.status === 'now-showing' || p.status === 'coming-soon';
-const stampText = (p: any) => (p.status === 'now-showing' ? 'Now showing' : p.status === 'coming-soon' ? 'In development' : p.door);
+const stampText = (p: any) => (p.status === 'now-showing' ? 'Now showing' : p.status === 'coming-soon' ? 'In production' : p.door);
 
 // the list is split into sections, like a call sheet: series first, then tools, then the workshop
 const groupOf: Record<string, string> = { Series: 'Series', Tool: 'Tools', Hardware: 'Workshop' };
@@ -74,7 +74,9 @@ const [before, tail] = site.sentence.split(', and ');
     <section class="intro" aria-labelledby="intro">
       <div>
         <h1 id="intro">{tail ? (<>{before},<br /><span class="marker">and {tail}</span></>) : site.sentence}</h1>
-        {site.note && <p class="hand scrap" aria-label={`Note: ${site.note}`}>{site.note} →</p>}
+        {site.note && (lead
+          ? <p class="hand scrap"><a class="note-link" href={`/shows/${lead.slug}`}>{site.note} <span aria-hidden="true">→</span></a></p>
+          : <p class="hand scrap">{site.note}</p>)}
       </div>
       {lead && (
         <Slate tape label={`Slate: production number ${lead.slate}, directed by ${site.credit}`} rows={[

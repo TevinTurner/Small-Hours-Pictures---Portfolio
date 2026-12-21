@@ -48,8 +48,9 @@ const style = accent ? `--hl:${accent}` : undefined;
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="t" /><feDisplacementMap in="SourceGraphic" in2="t" scale="1.3" /></filter>
     </svg>
-    <a class="skip" href="#main">Skip to content</a>
+    <!-- the opening comes first, so once it lifts, Tab starts at "Skip to content" -->
     <slot name="before" />
+    <a class="skip" href="#main">Skip to content</a>
     <Desk />
     <div class="sheet">
       <span class="dogear" aria-hidden="true"><i></i></span>

@@ -127,7 +127,7 @@ const nextText = released.length === 0
       <div class="title-page">
         <p class="label">No. {show.slate} · {kindLabel}{show.year ? ` · ${show.year}` : ''}</p>
         <h1>{show.title}</h1>
-        {show.status === 'coming-soon' && <Stamp text="In development" tilt={-4} />}
+        {show.status === 'coming-soon' && <Stamp text="In production" tilt={-4} />}
         <p class="pitch">{show.pitch}</p>
 
         {show.credits?.length > 0 && (
@@ -155,7 +155,7 @@ const nextText = released.length === 0
                   <h3 class="label">Episode synopsis</h3>
                   <p class:list={{ pending: !e.synopsis }}>{e.synopsis ?? 'Synopsis coming soon.'}</p>
                 </div>
-                <p class="footnote"><span class="fn-mark" aria-hidden="true">*</span><span class="fn-k">How it was made:</span> {e.made ?? 'production notes are added once the episode is final.'}</p>
+                <p class="footnote"><span class="fn-mark" aria-hidden="true">*</span><span class="fn-k">How it was made:</span> {e.made ?? 'notes are added once the episode is final.'}</p>
               </li>
             ))}
           </ol>
