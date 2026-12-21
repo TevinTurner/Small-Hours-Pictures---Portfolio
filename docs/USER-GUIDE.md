@@ -74,6 +74,12 @@ Copy the whole first series block in `productions.json`, paste it after it, and 
 ### Renaming the placeholder
 When the first series has a name, change `title`, `pitch` and (if you want a nicer address) `slug` all at once, before you share the link anywhere.
 
+## The filing cabinet (when a section grows)
+
+Each section of **The projects** (Series, Tools, and any other `kind`) shows its **3 newest** on the desk. Once a section has a 4th, the older ones are filed in a drawer under it: a metal drawer front labelled, for example, "Series · 2 more filed". Opening it shows them as folder tabs, newest first, each linking to its page.
+
+**Newest means listed later in `productions.json`.** Add each new project after the others of its kind and it goes on the desk; the oldest one on the desk moves into the drawer. Nothing else to set. To change how many stay out, change `ON_DESK` near the top of `src/pages/index.astro`.
+
 ## Contact links: `src/data/site.json`
 
 ```json

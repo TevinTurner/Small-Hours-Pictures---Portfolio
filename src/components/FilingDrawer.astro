@@ -1,0 +1,30 @@
+---
+// A filing-cabinet drawer for the older projects in a section. Closed, it's the drawer front:
+// a metal face with a label card ("Series · 2 more filed") and a handle. Open, it shows the
+// filed projects as folder tabs, newest first. Built on <details>, so it works without JS,
+// with the keyboard and with screen readers.
+interface Filed { slate: string; title: string; href: string | null; status: string }
+interface Props { name: string; items: Filed[] }
+const { name, items } = Astro.props;
+const more = `${items.length} more filed`;
+---
+<details class="drawer">
+  <summary class="drawer-front">
+    <span class="drawer-card"><span class="drawer-name">{name}</span><span class="drawer-more">{more}</span></span>
+    <span class="drawer-handle" aria-hidden="true"></span>
+    <span class="drawer-hint label" aria-hidden="true"><span class="when-shut">Open</span><span class="when-open">Close</span></span>
+  </summary>
+  <ul class="drawer-files">
+    {items.map((p, i) => (
+      <li class:list={['filed', { linked: !!p.href }]} style={`--tab:${(i % 4) * 22}%`}>
+        <span class="filed-tab" aria-hidden="true">No. {p.slate}</span>
+        <span class="filed-body">
+          {p.href
+            ? <a href={p.href}><span class="title">{p.title}</span><span class="go" aria-hidden="true">→</span></a>
+            : <span class="title">{p.title}</span>}
+          <span class="filed-status label">{p.status}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</details>
