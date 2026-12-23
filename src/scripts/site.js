@@ -131,6 +131,40 @@ if (menuBtn) {
   window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 }
 
+/* ---------- nav: the pencil circle follows the section on screen ----------
+   Projects (/#projects) and Contact (/about#contact) point into a page, so they're circled while their
+   section is in view: once its top passes the upper part of the screen, or the page is scrolled to the
+   end with the section showing. Otherwise the page's own link keeps the circle (About on /about). */
+{
+  const here = location.pathname.replace(/\/$/, '') || '/';
+  const spots = [...document.querySelectorAll('#site-nav a')].map((a) => {
+    const u = new URL(a.href, location.href);
+    return { a, path: u.pathname.replace(/\/$/, '') || '/', id: u.hash.slice(1), was: a.getAttribute('aria-current') };
+  });
+  const sections = spots.filter((s) => s.path === here && s.id && document.getElementById(s.id));
+  if (sections.length) {
+    const pick = () => {
+      const line = innerHeight * 0.45;
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let on = null;
+      for (const s of sections) {
+        const top = document.getElementById(s.id).getBoundingClientRect().top;
+        if (top <= line || (atEnd && top < innerHeight)) on = s;
+      }
+      for (const s of spots) {
+        const v = on ? (s === on ? 'location' : null) : s.was;
+        if (v) s.a.setAttribute('aria-current', v); else s.a.removeAttribute('aria-current');
+      }
+    };
+    let raf = 0;
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); }, { passive: true });
+    addEventListener('resize', pick);
+    addEventListener('hashchange', pick);
+    addEventListener('pageshow', pick);
+    pick();
+  }
+}
+
 /* ---------- smooth scrolling only after the page has landed ---------- */
 // Arriving at /about#contact jumps straight there; in-page links (skip link, #projects) still glide.
 window.addEventListener('load', () => {

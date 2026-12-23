@@ -7,6 +7,11 @@ const links = [
   { href: '/resume', label: 'Résumé' },
   { href: '/about#contact', label: 'Contact' },
 ];
+// The blue-pencil circle marks where you are. Whole pages are marked here; the links that point to a
+// section (Projects, Contact) are marked by site.js while that section is on screen. A show page or a
+// tool's spec sheet belongs to the projects, so Projects stays circled there.
+const inProjects = path.startsWith('/shows/') || path.startsWith('/tools/');
+const current = (href: string) => (path === href ? 'page' : href === '/#projects' && inProjects ? 'true' : undefined);
 ---
 <header class="site-head wrap">
   <a class="home" href="/" aria-label="Small Hours Pictures, home"><Logo id="head" variant="mono" /></a>
@@ -15,7 +20,7 @@ const links = [
   </button>
   <nav class="nav" id="site-nav" aria-label="Main">
     {links.map((l) => (
-      <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+      <a href={l.href} aria-current={current(l.href)}>{l.label}</a>
     ))}
   </nav>
 </header>
