@@ -106,6 +106,9 @@ The home page opens with a clapperboard and an **Enter** button, once per visit,
 
 Put the files in `public/opening/`. Use vertical (9:16) stills from the **first minute** of an episode only, so nothing is spoiled. About 600 px tall is plenty; keep each under 150 KB. With no posters and no stills, the opening shows the slate on its own.
 
+### The circled link in the menu
+The blue-pencil circle shows where you are: **About** and **Résumé** on their pages, **Projects** on any show page or tool page and while the projects list is on screen, and **Contact** while the contact section is on screen. At the very top of the home page nothing is circled. It works by itself; there's nothing to update when you add pages.
+
 ## Episodes on YouTube
 
 Upload each episode to YouTube (public or unlisted both work), then paste its link into the episode's `video` field and set its `status` to `"released"`:
