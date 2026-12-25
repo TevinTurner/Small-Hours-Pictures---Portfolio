@@ -9,20 +9,42 @@ import productions from '../../data/productions.json';
 const tool = (productions as any[]).find((p) => p.slug === 'beat-sheet');
 
 const steps = [
-  ['Find the shots', 'Plain video analysis marks every cut in the episode, so each shot can be handled on its own.'],
-  ['Read them against the script', "An AI model looks at frames from each shot next to the episode's script: who's in it, what's happening, which line it belongs to, and how charged the moment is. This is the only step that uses AI."],
-  ['Hold back the ending', "Rules built on the script's timing keep the last scenes and the cliffhanger out of every cut."],
-  ['Measure the music', 'Songs are uploaded as audio files and kept in the library for reuse. The beats are measured from the file itself, so every cut can land on one.'],
-  ['Cut', 'The strongest shots are laid onto the beats in the shape of the chosen mode, with the series title on the end card.'],
-  ['Mix the sound', 'Clip by clip: the song, the scene, or both (more below).'],
-  ['Watermark and export', 'Vertical 9:16, with the studio mark burned in, ready for TikTok, Reels and the site.'],
+  ['Bring it all in', 'Drop a whole batch at once: episodes, the season script, songs and stills. Everything is filed by series, season and episode.'],
+  ['Read the season once', "Plain code splits the script into episodes, scenes and lines. Then the AI reads the story once per season and saves notes: the turning points, the strongest lines, and the twists that must never show."],
+  ['Find the shots and the beats', "Plain video analysis marks every cut and finds the faces. The song's beats are measured from the audio file itself."],
+  ['Pick an angle', "Two or three one-line directions drawn from the episode's story. Pick one, or write your own."],
+  ['First cut', 'Shots are matched to their scenes and laid onto the beats in the shape of the chosen mode. Every line or scene the AI points to is checked against the script before it is used.'],
+  ['Make it yours', 'Each shot shows only the basics: swap it, choose its sound, add text. Speed, text effects and doodles open under More. Everything can be undone.'],
+  ['Check and export', "Before any file is made, the app checks for text under TikTok's buttons and anything covering a face. Out come the watermarked files for posting and a clean master that stays private."],
 ];
 
 const modes = [
   ['Teaser', '10 to 30 seconds. The most charged moments, building to one held shot, then the title.'],
-  ['Trailer', '30 to 60 seconds. A small story: setup, tension, the turn, a fast run of moments, the title, the date.'],
+  ['Trailer', "30 to 60 seconds, and it can draw on every episode so far. A small story: setup, tension, the turn, a fast run of moments, the title, the date."],
   ['Episode promo', 'Under 10 seconds. "Episode 3," one moment, the title. Quick enough to make for every release.'],
   ['Fan montage', '10 to 25 seconds, in the style of the edits fans make: cut hard to a song, slowing into a beat and snapping back on it, a quick push in on a face for the big hits, stills mixed in with the clips.'],
+];
+
+const screens = [
+  {
+    src: '/tools/beat-sheet/beat-sheet.webp',
+    wide: true,
+    title: 'The beat sheet.',
+    text: "Shots on the left, the cut in the middle, the script on the right, the song's beats along the bottom. The episode's ending is stamped \u201ckept out.\u201d The blue handwriting is the AI's note, with Show me how or Do it for me.",
+    alt: "A dark editing screen. On the left, a column of shot thumbnails. In the middle, a vertical video frame with the Small Hours Pictures logo and a row of controls: Swap, Song, Clip, Both, Text, More. On the right, a paper script page lists four beats, the last stamped \u201cEnding, kept out\u201d in red, with a handwritten blue note underneath. A song waveform and the shots run along the bottom.",
+  },
+  {
+    src: '/tools/beat-sheet/pick-an-angle.webp',
+    title: 'Pick an angle.',
+    text: "Three directions from the episode's story, before the first cut is made.",
+    alt: 'Three paper cards on a dark screen headed \u201cPick an angle\u201d: \u201cthe unanswered message,\u201d \u201cthree seconds of nerve\u201d and \u201cwho\u2019s on the other end?\u201d, each with a one-line direction. Below them, a box to write your own and a Cut it button.',
+  },
+  {
+    src: '/tools/beat-sheet/watermark-station.webp',
+    title: 'The watermark station.',
+    text: 'The logo sits near the action. The dashed box is the face it stayed clear of.',
+    alt: 'A dark screen with a list of 20 stills on the left, all marked done. In the middle, a still with the Small Hours Pictures logo placed lower left and a dashed box labelled \u201cface\u201d above it. On the right, the watermark picker and Download buttons.',
+  },
 ];
 ---
 <Base title={`${tool.title}: a tool`} description={`${tool.title}, a tool from ${site.studio}. ${tool.pitch}`}>
@@ -43,8 +65,26 @@ const modes = [
       </div>
     </section>
 
-    <section class="note" aria-labelledby="t-how">
+    <section class="note" aria-labelledby="t-look">
       <p class="note-num">02</p>
+      <div>
+        <h2 id="t-look" class="note-title">What it looks like</h2>
+        <p>An editing room at 2 a.m.: dark panels for the footage, a paper script page under a desk lamp, red only for what matters, and blue handwriting wherever the AI is speaking.</p>
+        <div class="screens">
+          {screens.map((x) => (
+            <figure class:list={['screen', { wide: x.wide }]}>
+              <span class="tape" aria-hidden="true"></span>
+              <a class="screen-link" href={x.src} target="_blank" rel="noopener" aria-label={`${x.title} Open the full-size picture in a new tab`}><img src={x.src} alt={x.alt} width="2000" height="1250" loading="lazy" decoding="async" /></a>
+              <figcaption><b>{x.title}</b> {x.text}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="meta screens-note">Design mockups, with stand-in frames, a sample script and a sample song. Nothing here is built yet.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="t-how">
+      <p class="note-num">03</p>
       <div>
         <h2 id="t-how" class="note-title">How it works</h2>
         <ol class="run-order">
@@ -53,58 +93,76 @@ const modes = [
       </div>
     </section>
 
-    <section class="note" aria-labelledby="t-modes">
-      <p class="note-num">03</p>
+    <section class="note" aria-labelledby="t-end">
+      <p class="note-num">04</p>
       <div>
-        <h2 id="t-modes" class="note-title">Four modes</h2>
+        <h2 id="t-end" class="note-title">Keeping the ending out</h2>
+        <p>Promos for a drama live or die on what they don't show. With the season script, a cut for Episode 3 never uses anything from later episodes: no later twists, lines or shots. Each cut says how much it may reveal, either this episode only or the series set-up (who the characters are and the central tension, never the twists).</p>
+        <p>The script is optional. Without one, the last part of the episode is held back by a marker you drag to where the ending starts. If the AI isn't available, the app still finds the shots and beats, and you place them yourself.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="t-modes">
+      <p class="note-num">05</p>
+      <div>
+        <h2 id="t-modes" class="note-title">Four modes, plus collages</h2>
         <dl class="kv">
           {modes.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+          <div><dt>Collage</dt><dd>Stills from an episode, edge to edge in preset layouts for Instagram, with the strongest frames suggested.</dd></div>
         </dl>
         <p class="meta">Every cut comes from the finished episodes, so the faces on screen are the series' own cast. Nothing is regenerated.</p>
       </div>
     </section>
 
-    <section class="note" aria-labelledby="t-sound">
-      <p class="note-num">04</p>
+    <section class="note" aria-labelledby="t-new">
+      <p class="note-num">06</p>
       <div>
-        <h2 id="t-sound" class="note-title">Sound, clip by clip</h2>
-        <p>Each clip gets a switch: the song, the scene's own sound, or both. When a line needs to be heard, the song dips under it with a short fade and comes back after. A moment can also be marked for silence, the half-second of nothing before the drop.</p>
-        <p>The AI suggests where a line should come through, since it knows which shots carry dialogue. The final call stays with the editor.</p>
+        <h2 id="t-new" class="note-title">Made for someone who has never edited</h2>
+        <p>The app makes the first cut, so you start by changing something rather than facing an empty timeline. Each screen shows the main path; the rest waits under More. Labels use plain words, and everything can be undone.</p>
+        <p>Every suggestion comes with two buttons: <b>Do it for me</b>, or <b>Show me how</b>, a short walk-through on the real controls, so you learn the move instead of only watching it happen. Before any code is written, the clickable screens get tested on someone who has never edited, and wherever they get stuck gets fixed.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="t-sound">
+      <p class="note-num">07</p>
+      <div>
+        <h2 id="t-sound" class="note-title">Sound, text and doodles</h2>
+        <p>Each clip gets a switch: the song, the scene's own sound, or both. When a line needs to be heard, the song dips under it with a short fade and comes back after. A moment can also be marked for silence, the half-second of nothing before the drop. The AI suggests where a line should come through, since it knows which shots carry dialogue; the final call stays with the editor.</p>
+        <p>Text can land on the beat, appear word by word, or flicker in. And for the moments that need it, hand-drawn doodles (hearts, sparkles, rain, a scribbled "oh!") pop out from a face on the beat with a slight hand-drawn wobble. There's a library of them, ready-made bursts for a first look or a heartbreak, and room for your own drawings.</p>
       </div>
     </section>
 
     <section class="note" aria-labelledby="t-mark">
-      <p class="note-num">05</p>
+      <p class="note-num">08</p>
       <div>
         <h2 id="t-mark" class="note-title">The watermark station</h2>
-        <p>Not everything needs cutting. Drop in a finished episode, a collage or a still, and it comes back with the {site.studio} mark on it. Everything that gets posted carries the mark; the clean master stays private and can still be downloaded.</p>
-        <p>The mark is a file uploaded once (a PNG with a transparent background, or the vector logo), with its size, opacity and position set once. Swap the file and every new export picks it up.</p>
-        <p>A watermark won't stop a determined thief, so it sits where cropping it out would ruin the shot.</p>
+        <p>Not everything needs cutting. Drop in finished episodes, collages or stills, one or many, and they come back with the {site.studio} logo on them. Everything that gets posted carries it; the clean master stays private.</p>
+        <p>The logo is placed on each file near the action, never over a face, where cropping it out would ruin the shot. Several watermarks can be saved, and the app can switch to a shorter version on tight shots or a dark one on bright frames. Drafts sent out before release can go as a proof copy, with a large faint logo across the middle. A hidden mark in every file shows where a leaked copy came from.</p>
       </div>
     </section>
 
     <section class="note" aria-labelledby="t-build">
-      <p class="note-num">06</p>
+      <p class="note-num">09</p>
       <div>
         <h2 id="t-build" class="note-title">Under the hood</h2>
         <dl class="kv">
-          <div><dt>AI</dt><dd>One model, one job: reading shots against the script. It sees frames and the script, nothing else, and it can't take actions. No agents.</dd></div>
-          <div><dt>Backend</dt><dd>Supabase. Episodes, songs, stills and finished edits are stored together, and each edit's settings are saved so it can be reopened and re-cut.</dd></div>
-          <div><dt>Sign-in</dt><dd>Google sign-in, with a single account allowed. There's no public sign-up.</dd></div>
+          <div><dt>AI</dt><dd>One model, Claude, with one kind of job: reading the story and matching shots to it, plus the angles and notes that come from that reading. It sees frames and the script, nothing else, and it can't take actions. No agents, no chatbot. A monthly spending cap is set inside the app.</dd></div>
+          <div><dt>Video work</dt><dd>A separate Python and ffmpeg worker finds the cuts, faces and beats and renders the files, so the heavy lifting never runs in the browser.</dd></div>
+          <div><dt>Backend</dt><dd>Supabase. Episodes, scripts, songs, stills and finished edits are stored together, and each edit's settings are saved so it can be reopened and re-cut.</dd></div>
+          <div><dt>Sign-in</dt><dd>Google sign-in with three locks: public sign-up turned off, an allowlist of one account, and row-level rules on every table.</dd></div>
           <div><dt>Data</dt><dd>Row-level rules on every table, so only the owner can read or write a row. Queries are parameterized; nothing typed into the app is ever pasted into SQL.</dd></div>
           <div><dt>Uploads</dt><dd>Each file's real type and size are checked, and uploads and requests are rate-limited.</dd></div>
           <div><dt>Files</dt><dd>Private storage. Download links expire after a short time. Keys live on the server, never in the page.</dd></div>
           <div><dt>Music</dt><dd>Uploaded audio files (MP3 or WAV), any track the studio has the rights to. Or the cut is timed to a song and exported without music, and the song is added from TikTok's or Instagram's own sound library when posting. Spotify's rules don't allow its music in videos, so it isn't used for audio.</dd></div>
-          <div><dt>Still deciding</dt><dd>Where the heavy video work runs: a small processing server, or the browser itself. Cost and speed on full-length episodes will decide it.</dd></div>
         </dl>
       </div>
     </section>
 
     <section class="note" aria-labelledby="t-status">
-      <p class="note-num">07</p>
+      <p class="note-num">10</p>
       <div>
         <h2 id="t-status" class="note-title">Where it stands</h2>
-        <p>In planning. The design is set and nothing is built yet. The first real test will be the first episode of Production No. 001, once it's final. The cuts Beat Sheet makes will show up here, next to how they were made.</p>
+        <p>In planning, with the design done: the user flow, the look, the logo and all eleven screens are approved as clickable mockups. Next comes the test with a first-time editor, then the fixes, then the build. The first real test will be the first episode of Production No. 001, once it's final. The cuts Beat Sheet makes will show up here, next to how they were made.</p>
         <p><a class="back-link" href="/">← Back to the call sheet</a></p>
       </div>
     </section>

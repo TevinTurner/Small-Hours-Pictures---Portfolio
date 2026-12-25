@@ -990,3 +990,22 @@ html.sheet-in .sheet { animation: sheet-in 250ms ease-out both; }
 /* the home page's pencil note links to the newest show; it still reads as a note, underlined on hover */
 .note-link { color: inherit; text-decoration: none; }
 .note-link:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+/* Tool spec sheet: screen mockups, printed and taped to the page */
+.screens { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s4); margin-top: var(--s3); }
+.screen { position: relative; margin: 0; padding: 10px 10px 0; background: #f4eee0 var(--grain); border: 1px solid var(--rule); box-shadow: 0 10px 22px rgb(0 0 0 / .18); }
+.screen.wide { grid-column: 1 / -1; transform: rotate(-.6deg); }
+.screen:nth-child(2) { transform: rotate(.8deg); }
+.screen:nth-child(3) { transform: rotate(-.9deg); }
+.screen .tape { top: -14px; left: 50%; margin-left: -55px; transform: rotate(-3deg); }
+.screen img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; background: #14120e; }
+.screen-link { display: block; cursor: zoom-in; }
+.screen-link:focus-visible { outline: 3px solid var(--pencil); outline-offset: 3px; }
+.screen figcaption { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); padding: 10px 2px 12px; }
+.screen figcaption b { color: var(--ink); }
+.screens-note { margin-top: var(--s4) !important; }
+@media (max-width: 699px) {
+  .screens { grid-template-columns: 1fr; gap: var(--s4); }
+  .screen, .screen.wide, .screen:nth-child(2), .screen:nth-child(3) { transform: none; padding: 6px 6px 0; }
+  .screen .tape { width: 80px; margin-left: -40px; }
+}

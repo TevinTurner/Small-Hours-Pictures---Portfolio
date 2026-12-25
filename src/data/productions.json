@@ -22,7 +22,7 @@
     "title": "Beat Sheet",
     "status": "planning",
     "kind": "Tool",
-    "pitch": "Cuts teasers, trailers and fan-style edits from an episode, using its own script. Keeps the ending out.",
+    "pitch": "Cuts teasers, trailers, fan-style edits and collages from finished episodes, guided by the season's script. Keeps the ending out.",
     "page": true,
     "door": "In planning"
   },
