@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Stamp from '../../components/Stamp.astro';
 import site from '../../data/site.json';
 import productions from '../../data/productions.json';
+import { filmsOf } from '../../lib/films';
 
 export function getStaticPaths() {
   return productions
@@ -76,12 +77,16 @@ function pileLayout(n: number, seed: string) {
   return spots;
 }
 const isOut = (n: number | undefined) => !n || show.episodes.some((e: any) => e.number === n && e.status === 'released');
-const extras = (show.extras ?? [])
+// the trailer sits first among the extras, so the top of the page has one Play button
+const withTrailer = show.trailer ? [{ type: 'video', title: 'Trailer', video: show.trailer, loop: show.trailerLoop, loopStill: show.trailerLoopStill }, ...(show.extras ?? [])] : (show.extras ?? []);
+const extras = withTrailer
   .filter((x: any) => isOut(x.afterEpisode))
   .map((x: any) => ({ ...x, id: x.type === 'video' ? ytId(x.video) : null, pics: picsOf(x) }))
   .filter((x: any) => (x.type === 'video' && x.id) || (x.type === 'image' && x.src) || (x.type === 'collage' && x.pics.length));
 const hasPictures = extras.some((x: any) => x.type !== 'video');
 const hasRoom = playable.length > 0 || trailerId || extras.some((x: any) => x.type === 'video');
+// play first: once a released episode (or the trailer) has a loop, it takes the poster's place
+const hero = filmsOf({ ...show, extras: withTrailer })[0] ?? null;
 const kindLabel = show.kind === 'Series' ? 'Short Series' : show.kind;
 const released = show.episodes.filter((e: any) => e.status === 'released');
 const nextUp = show.episodes.find((e: any) => e.status !== 'released');
@@ -94,7 +99,12 @@ const nextText = released.length === 0
     <a class="back" href="/#projects">← Back to the projects</a>
     <div class="show-grid">
       <div>
-        {show.poster ? (
+        {hero ? (
+          <div class="poster vertical film">
+            <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+            <video class="film-v" src={hero.src} poster={hero.still ?? undefined} muted loop playsinline preload="metadata" aria-label={`${hero.label}: a silent clip`} data-film></video>
+          </div>
+        ) : show.poster ? (
           <div class:list={['poster', { vertical: show.posterShape === 'vertical' }]}>
             <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
             <img src={show.poster} alt={show.posterAlt ?? ''} width="800" height="1200" decoding="async" />
@@ -114,12 +124,6 @@ const nextText = released.length === 0
           <a class="play-btn" href={watchUrl(playable[0].id)} data-play={playable[0].n} data-continue>
             <span class="play-tri" aria-hidden="true">▶</span>
             <span class="play-text">Play Ep. {pad(playable[0].n)}</span>
-          </a>
-        )}
-        {trailerId && (
-          <a class:list={['play-btn', { alt: playable.length > 0 }]} href={watchUrl(trailerId)} data-clip={trailerId} data-clip-title="Trailer">
-            <span class="play-tri" aria-hidden="true">▶</span>
-            <span class="play-text">Watch the trailer</span>
           </a>
         )}
       </div>
