@@ -18,18 +18,7 @@ const links = [
     </div>
 
     <aside class="crew-side">
-      {site.photo ? (
-        <figure class="snap">
-          <span class="tape" aria-hidden="true"></span>
-          <img src={site.photo} alt={site.photoAlt || site.credit} width="600" height="750" decoding="async" />
-        </figure>
-      ) : (
-        <div class="snap empty" role="img" aria-label="Photo coming soon">
-          <span class="tape" aria-hidden="true"></span>
-          <span class="snap-frame"><span class="label">Photo</span><span class="label">coming soon</span></span>
-        </div>
-      )}
-      <p class="snap-note hand">AI by day.<br />Short dramas after midnight.</p>
+      <p class="snap-note hand scrap">AI by day.<br />Short dramas <br class="side-br" />after midnight.</p>
     </aside>
 
     <div class="crew-body">

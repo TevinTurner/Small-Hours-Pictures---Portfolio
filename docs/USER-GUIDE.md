@@ -155,9 +155,9 @@ Each series page can have an **Extras** section under the episodes, laid out lik
 
 The Résumé page and the PDF were removed on December 27, 2026 (your choice): each application gets its own tailored résumé, the About page's crew file has the essentials, and LinkedIn has the full story. Old links to `/resume` land on About. With the PDF gone, no email or phone number is on the site.
 
-## Your photo (About page): `photo` in `src/data/site.json`
+## No photo (About page)
 
-Until you add one, the About page shows a taped "Photo coming soon" print. To add yours, put a portrait at `public/about/photo.webp` (about 600 × 750, under 150 KB) and set `"photo": "/about/photo.webp"` and `"photoAlt"` to a short description.
+There's no photo of you on the site, by your choice (December 27, 2026), so visitors judge the work, not the person. Where a photo would usually go, the About page has the handwritten line "AI by day. Short dramas after midnight." on a torn notepad strip. To change the line, edit it in `src/pages/about.astro`.
 
 ## Production notes: `src/pages/colophon.astro`
 
