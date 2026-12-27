@@ -12,12 +12,12 @@
     "trailer": null,
     "extras": [],
     "process": [
-      { "k": "The script", "v": "One plain-text screenplay for the whole season, with a clear break between episodes. I set the story and its turns, Claude drafts, and we go back and forth until I approve it." },
-      { "k": "The cast", "v": "Made once in Higgsfield's Short Drama Studio from approved character images, then reused in every episode, so faces and wardrobe don't drift." },
-      { "k": "The episodes", "v": "I make every episode myself in Short Drama Studio, from the season script." },
-      { "k": "The review", "v": "Each finished episode is checked frame by frame against the script and the character images. Fixes are agreed before it's called final." },
-      { "k": "The playbook", "v": "Claude works from the studio's own playbook: markdown files with the creative rules, my approved looks, templates for character sheets and the series record, and a log of known generation problems, each with the line that prevents it. Every fix that works is added, so the next episode starts ahead." }
-    ],
+        { "k": "The brief", "v": "A full season in vertical episodes, with one cast and one look from the first frame to the last." },
+        { "k": "The plan", "v": "I write the season as a single screenplay with Claude. I decide the story and where it turns, Claude drafts, and I push back until it's right. The cast is built once, from character images I've signed off on." },
+        { "k": "The making", "v": "Every episode is mine, made in Higgsfield's Short Drama Studio straight from the script. Reusing the same cast is what keeps faces and wardrobe from drifting between episodes." },
+        { "k": "The check", "v": "I go through each cut frame by frame against the script and the character images. Nothing is final until the fixes are agreed." },
+        { "k": "After use", "v": "When a fix works, it goes into the studio playbook, a set of markdown files Claude reads before it touches anything: approved looks, templates, and a running log of what went wrong in generation and the line that prevents it. Each episode starts with what the last one taught me." }
+      ],
     "credits": [{ "role": "Written and directed by", "name": "Tevin Turner" }],
     "episodes": [
       { "number": 1, "title": null, "runtime": null, "status": "in-production", "video": null, "synopsis": null, "made": null }
