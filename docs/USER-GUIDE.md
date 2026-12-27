@@ -55,7 +55,7 @@ What each line does:
 | `poster` | Path to the poster image, e.g. `"/shows/first-light/poster.webp"`. While it's `null`, the show page shows a taped "Poster coming soon" sheet. The same poster is paper-clipped to the front of the series' manila folder in the projects list. |
 | `posterShape` | Optional. Set to `"vertical"` for 9:16 key art instead of 2:3. |
 | `posterAlt` | A plain description of what's in the poster, for screen readers. |
-| `trailer` | A YouTube link to the trailer. A **Watch the trailer** button appears under the poster and plays it, with sound, in the screening room. Before any episode is out it's the main button; after that it sits under **Play**. |
+| `trailer` | A YouTube link to the trailer. It's the first item in **Extras** and plays, with sound, in the screening room. Add `trailerLoop` and `trailerLoopStill` to use a silent loop from it at the top of the page (see **Footage loops**). |
 | `extras` | Montages, behind-the-scenes clips, collages. See **Extras** below. |
 | `process` | The series' **How it's made** section, under the episodes: a list of `{ "k": "The script", "v": "…" }` rows (label, then a sentence or two). Only what's true so far; leave it out to hide the section. Each episode's own `made` note stays as its footnote. |
 | `credits` | Real credits only. Add a line per role. |

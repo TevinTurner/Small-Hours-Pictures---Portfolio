@@ -245,9 +245,9 @@ The site is fully responsive. The layout is built from fluid sizes, so there are
 **The idea.** Small Hours Pictures is a one-person studio, so the site looks like the paperwork of a small shoot. **One rule:** everything on the page could have come out of a real production folder.
 
 **Pages.**
-- **Opening (home, once per visit):** a clapperboard on the dark desk, arm raised, with an Enter button. Enter claps it and lifts it away. Reel clips can play behind it.
+- **Opening (home, once per visit):** a clapperboard, arm raised, held up in front of silent footage from released work (one film at a time, filling the screen), or on the dark desk until there's footage. Click the slate and it claps: the clap is the cut, and it lifts away. No Enter button; a handwritten "click the slate". Posters never appear here.
 - **Home: the call sheet.** A ruled header (production co., director, call time "after midnight", shooting "vertical, 9:16"), the sentence typed with its last phrase in red marker, a blue-pencil note, a taped slate for the current production, and the programme as a ruled table: slate, title, rubber-stamped status, note.
-- **Show page: the title page.** The poster taped to the page (a slate until there is one), the title typed in capitals, an "In development" stamp, credits, then the episodes as script headings ("EP. 01 — UNTITLED") each with its synopsis and a "How it was made" footnote. The next-episode line is in blue pencil.
+- **Show page: the title page.** The newest footage loop taped to the page, with one Play button (the poster until there's a loop, a slate until there's a poster), the title typed in capitals, an "In development" stamp, credits, then the episodes as script headings ("EP. 01 — UNTITLED") each with its synopsis and a "How it was made" footnote. The next-episode line is in blue pencil.
 - **About: the crew file.** Typed bio, then a ruled crew-list form, then contact.
 - **Résumé: typed but clean.** Same paper and type, no stamps, tape or handwriting.
 - **Production notes, 404 ("Reel not found", stamped MISSING).**
@@ -259,6 +259,6 @@ The site is fully responsive. The layout is built from fluid sizes, so there are
 
 **Texture.** Paper grain and fibers from SVG noise; stamps get rough edges from one SVG displacement filter. No photos of paper.
 
-**Motion.** Paper doesn't glide; things land. Stamps thunk down once when seen (0.26 s). Pages: the top sheet is pulled off the pile from where you were reading (0.65 s), with the next page already underneath. The slate claps once. Programme titles get a highlighter swipe on hover (0.32 s). Reduced motion: everything already in place.
+**Motion.** Paper doesn't glide; things land. Stamps thunk down once when seen (0.26 s). Pages: the top sheet is pulled off the pile from where you were reading (0.65 s), with the next page already underneath. The opening slate claps once per visit; the one on the desk doesn't. Programme titles get a highlighter swipe on hover (0.32 s). Reduced motion: everything already in place.
 
 **Unchanged.** Logo (the mono version on paper), content files, three-link nav, contact (LinkedIn only), accessibility targets, the 14-size device matrix.
