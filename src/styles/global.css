@@ -553,13 +553,14 @@ html { scroll-padding-top: var(--head-h, 84px); }
    ========================================================================== */
 .crew {
   display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: clamp(40px, 6vw, 88px);
-  grid-template-areas: "head side" "body side"; align-items: start; padding-top: 40px;
+  grid-template-areas: "head side" "body body"; align-items: start; padding-top: 40px;
 }
 .crew-head { grid-area: head; }
 .crew-head { padding-bottom: var(--s5); }
 .crew-head .stamp { margin-top: var(--s3); }
 .crew-body { grid-area: body; max-width: 760px; }
-.crew-side { grid-area: side; padding-top: 72px; }
+/* the note sits beside the name and stamp, centred on them; the bio and crew file run full width below */
+.crew-side { grid-area: side; align-self: center; justify-self: end; padding-bottom: var(--s5); }
 /* the handwritten line on a torn notepad strip, where a photo would usually go (no photo, by choice) */
 .snap-note { display: inline-block; transform: rotate(-3deg); font-size: 26px; line-height: 1.25; }
 .crew h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.05; margin-top: var(--s2); text-transform: uppercase; }
