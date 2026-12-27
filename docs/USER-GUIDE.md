@@ -57,6 +57,7 @@ What each line does:
 | `posterAlt` | A plain description of what's in the poster, for screen readers. |
 | `trailer` | A YouTube link to the trailer. A **Watch the trailer** button appears under the poster and plays it, with sound, in the screening room. Before any episode is out it's the main button; after that it sits under **Play**. |
 | `extras` | Montages, behind-the-scenes clips, collages. See **Extras** below. |
+| `process` | The series' **How it's made** section, under the episodes: a list of `{ "k": "The script", "v": "…" }` rows (label, then a sentence or two). Only what's true so far; leave it out to hide the section. Each episode's own `made` note stays as its footnote. |
 | `credits` | Real credits only. Add a line per role. |
 | `episodes` | One line per episode, in order. |
 

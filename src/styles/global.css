@@ -518,6 +518,10 @@ html { scroll-padding-top: var(--head-h, 84px); }
 
 /* --- Extras: a contact sheet of prints pinned under the episodes --- */
 .extras { margin-top: var(--s6); }
+.process { margin-top: var(--s6); }
+.process .kv { margin-top: var(--s3); }
+.process .kv > div { grid-template-columns: 9em 1fr; }
+@media (max-width: 560px) { .process .kv > div { grid-template-columns: 1fr; gap: 2px; } }
 .extras h2 { margin-bottom: var(--s4); }
 .contact-sheet { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s5) var(--s4); }
 .extra { transform: rotate(var(--tilt, 0deg)); transition: transform 320ms var(--ease); }
