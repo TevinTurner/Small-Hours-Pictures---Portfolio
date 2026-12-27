@@ -16,7 +16,8 @@
       { "k": "The cast", "v": "Made once in Higgsfield's Short Drama Studio from approved character images, then reused in every episode, so faces and wardrobe don't drift." },
       { "k": "The episodes", "v": "I make every episode myself in Short Drama Studio, from the season script." },
       { "k": "The review", "v": "Each finished episode is checked frame by frame against the script and the character images. Fixes are agreed before it's called final." },
-      { "k": "The playbook", "v": "Claude works from the studio's own playbook: markdown files with the creative rules, my approved looks, templates for character sheets and the series record, and a log of known generation problems, each with the line that prevents it. Every fix that works is added, so the next episode starts ahead." }
+      { "k": "The playbook", "v": "Claude works from the studio's own playbook: markdown files with the creative rules, my approved looks, templates for character sheets and the series record, and a log of known generation problems, each with the line that prevents it. Every fix that works is added, so the next episode starts ahead." },
+        { "k": "The tools", "v": "Claude for the script, the review notes and the playbook. Higgsfield's Short Drama Studio for the cast and every episode." }
     ],
     "credits": [{ "role": "Written and directed by", "name": "Tevin Turner" }],
     "episodes": [
