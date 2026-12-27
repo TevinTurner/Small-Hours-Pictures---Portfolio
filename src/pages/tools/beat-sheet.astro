@@ -147,7 +147,7 @@ const screens = [
         <h2 id="t-build" class="note-title">Under the hood</h2>
         <dl class="kv">
           <div><dt>AI</dt><dd>One model, Claude, with one kind of job: reading the story and matching shots to it, plus the angles and notes that come from that reading. It sees frames and the script, nothing else, and it can't take actions. No agents, no chatbot. A monthly spending cap is set inside the app. Claude reads each episode once, in a batch when it's uploaded, at half price, because nobody is waiting on it.</dd></div>
-          <div><dt>Built with</dt><dd>Claude Code. Next.js on Vercel for the app, Supabase for sign-in, the database and private storage, and a Python worker on Modal, each picked to stay under $40 a month.</dd></div>
+          <div><dt>Built with</dt><dd>Claude Code. Next.js on Vercel; Supabase for auth, the database and private storage; a Python worker on Modal for the video processing. Each was chosen to keep the whole thing under $40 a month.</dd></div>
           <div><dt>Video work</dt><dd>A separate Python and ffmpeg worker finds the cuts (PySceneDetect), faces (YuNet) and beats (Beat This!) and renders the files, so the heavy lifting never runs in the browser.</dd></div>
           <div><dt>Backend</dt><dd>Supabase. Episodes, scripts, songs, stills and finished edits are stored together, and each edit's settings are saved so it can be reopened and re-cut.</dd></div>
           <div><dt>Sign-in</dt><dd>Google sign-in with four locks: Google lets in one test account, new accounts are switched off, the app checks the address against an allowlist of one, and the database itself only hands rows to their recorded owner.</dd></div>
@@ -165,11 +165,11 @@ const screens = [
       <div>
         <h2 id="t-made" class="note-title">How it was made</h2>
         <dl class="kv">
-          <div><dt>The brief</dt><dd>Every episode needs promos, and no tool I found reads the script, so none of them know which moments matter or which shot gives the ending away. I wrote the brief from that problem.</dd></div>
-          <div><dt>The plan</dt><dd>Before any building: research on tools and costs, a map of every screen and what can go wrong on each, eleven clickable screens, and a plan written in plain words. A ceiling of $40 a month shaped every choice.</dd></div>
-          <div><dt>The making</dt><dd>I direct every step, and Claude, working in Claude Code, does the research, planning and building with me. Inside the app, the AI only reads: it matches shots to the story. Finding cuts, beats and faces is left to small purpose-built tools, which are cheaper, faster and easy to check.</dd></div>
-          <div><dt>The check</dt><dd>It's built in stages, each one something I can use. Every change comes to me as a proposal I read and approve before it goes in. Automatic checks run first, and the database is tested with a stranger's account, which must be refused.</dd></div>
-          <div><dt>After use</dt><dd>After my first sign-in, the browser's plain prompt boxes became the app's own pop-ups, narrow windows got a menu button, and "Unfiled" became "Logos" once it was clear only logos ever landed there.</dd></div>
+          <div><dt>The brief</dt><dd>Every episode I finish needs promos. The AI clippers I tried look for someone talking to the camera, which scripted drama rarely has, and none of them read the script, so nothing stops them putting the ending in a teaser.</dd></div>
+          <div><dt>The plan</dt><dd>Before any code, I priced the tools, mapped every screen and how each one could fail, and clicked through eleven mockups. The architecture was written twice, once in plain English and once for engineers. All of it had to fit under $40 a month.</dd></div>
+          <div><dt>The making</dt><dd>I direct; Claude, in Claude Code, researches, plans and builds alongside me. Inside the app the model has one job: reading the story and matching shots to it. Scene cuts, faces and beats go to small dedicated tools, because they're cheaper and quicker than a model and much easier to verify.</dd></div>
+          <div><dt>The check</dt><dd>It ships in milestones I can actually use. I review every change before it merges, once the automated checks pass, and the database is tested by signing in as a stranger who has to be locked out.</dd></div>
+          <div><dt>After use</dt><dd>My first real session sent a few things back. Browser prompt boxes became proper dialogs, narrow windows got a menu, and the "Unfiled" folder was renamed "Logos" once it was obvious that's all it ever held.</dd></div>
           <div><dt>The code</dt><dd>Public, with no keys or media in it: <a href="https://github.com/TevinTurner/Beat-Sheet" target="_blank" rel="noopener">Beat Sheet's code and every change to it</a>.</dd></div>
         </dl>
       </div>
