@@ -165,7 +165,7 @@ window.addEventListener('load', () => {
   requestAnimationFrame(() => document.documentElement.classList.add('smooth'));
 });
 
-/* ---------- sticky header: its height (for anchor links and the résumé side column) and a line under it once scrolled ---------- */
+/* ---------- sticky header: its height (for anchor links) and a line under it once scrolled ---------- */
 if (head) {
   const measure = () => {
     const pad = parseFloat(getComputedStyle(head).paddingTop) || 0;

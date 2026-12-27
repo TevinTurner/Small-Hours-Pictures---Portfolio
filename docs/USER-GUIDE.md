@@ -85,21 +85,19 @@ Each section of **The projects** (Series, Tools, and any other `kind`) shows its
 ## Contact links: `src/data/site.json`
 
 ```json
-"contact": { "email": "", "linkedin": "", "instagram": "" },
-"resumePdf": ""
+"contact": { "email": "", "linkedin": "", "instagram": "" }
 ```
 
 LinkedIn is filled in (your choice, December 20, 2026); email stays off the site. Fill in anything else you want public. Anything left empty simply doesn't appear. Until at least one is filled in, the About page says "Contact details are on their way." The repo is public on GitHub, so whatever you put here is public too. The site never links to or mentions your GitHub (your choice, December 21, 2026).
 
 - `email`: just the address, e.g. `"hello@yourdomain.com"`. Consider a studio address instead of your personal one.
 - `linkedin` etc.: the full `https://` link.
-- `resumePdf`: put the PDF in `public/` (e.g. `public/Tevin_Turner_Resume.pdf`) and set `"/Tevin_Turner_Resume.pdf"`. A **Download PDF** link appears on the Résumé page.
 
 The home page sentence is `sentence` in the same file. The part after ", and " is written over in red marker. The blue-pencil note under it is `note` (e.g. `"first episode coming soon"`); leave it empty to hide it.
 
 ## Footage loops: the opening and the top of a series page
 
-The home page opens with a clapperboard, once per visit, and only when the visit starts on the home page (someone who lands on a show page or the résumé and then clicks through to home goes straight to the call sheet). Under it, a handwritten "click the slate" ("tap the slate" on a phone). Clicking the slate, or anywhere, claps it, and the clap is the cut: the slate lifts and you're on the desk. Enter, Space, Esc, the down arrow or a scroll do the same. Skipped for anyone who has turned motion off.
+The home page opens with a clapperboard, once per visit, and only when the visit starts on the home page (someone who lands on a show page or About and then clicks through to home goes straight to the call sheet). Under it, a handwritten "click the slate" ("tap the slate" on a phone). Clicking the slate, or anywhere, claps it, and the clap is the cut: the slate lifts and you're on the desk. Enter, Space, Esc, the down arrow or a scroll do the same. Skipped for anyone who has turned motion off.
 
 **Behind the slate: your footage.** Once a released episode has a loop, it fills the screen, silent, with the slate in front of it. One film from each series, newest series first, at most four; with more than one, they take equal turns, cut hard from one to the next. The opening lasts one loop (at most 8 seconds) and then claps by itself. With no loops, it's the slate on the dark desk and it claps by itself after about 2.6 seconds. Posters never appear here; they live on the folders.
 
@@ -118,7 +116,7 @@ The home page opens with a clapperboard, once per visit, and only when the visit
 - Put both files in `public/loops/`.
 
 ### The circled link in the menu
-The blue-pencil circle shows where you are: **About** and **Résumé** on their pages, **Projects** on any show page or tool page and while the projects list is on screen, and **Contact** while the contact section is on screen. At the very top of the home page nothing is circled. It works by itself; there's nothing to update when you add pages.
+The blue-pencil circle shows where you are: **About** on its page, **Projects** on any show page or tool page and while the projects list is on screen, and **Contact** while the contact section is on screen. At the very top of the home page nothing is circled. It works by itself; there's nothing to update when you add pages.
 
 ## Episodes on YouTube
 
@@ -153,11 +151,9 @@ Each series page can have an **Extras** section under the episodes, laid out lik
 - **`afterEpisode`**: the episode an extra spoils. The extra stays hidden until that episode is released, then shows "After Ep. 03". Leave it out for extras that spoil nothing.
 - Put the files in `public/shows/<slug>/`. Keep each picture small: WebP or JPEG, about 1280 px on the long side and under 250 KB (a collage loads all its stills).
 
-## Résumé: `src/data/resume.json`
+## No résumé page
 
-Copied from your master résumé. Edit roles, points, education and skills here. Keep every number with its own context (the 100% adoption is Relias; the 70% is Deloitte).
-
-**The PDF** (`public/Tevin_Turner_Resume.pdf`) is your own résumé file, supplied by you (December 21, 2026). It's linked from **Download PDF** on the Résumé page, including the At a glance box. It is not generated from the page. The Experience section of the page uses the same wording as this PDF (bullets, plus lines like "Relias – Raleigh, NC (Hybrid) April 2026 – Present"); if you change one, change the other in `resume.json`. It includes your email and phone number, by your choice, so they're public in the repo and on the site. To replace it, drop a new file in `public/` with the same name. The Résumé page still has its own print layout (one letter-size page, LinkedIn only) if someone prints the page itself. To hide the Download PDF button, set `resumePdf` in `site.json` to `""`.
+The Résumé page and the PDF were removed on December 27, 2026 (your choice): each application gets its own tailored résumé, the About page's crew file has the essentials, and LinkedIn has the full story. Old links to `/resume` land on About. With the PDF gone, no email or phone number is on the site.
 
 ## Your photo (About page): `photo` in `src/data/site.json`
 

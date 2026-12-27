@@ -43,7 +43,6 @@ Source: One Page Love MCP (searched December 20, 2026). Recent (recent.design) l
 /                        Lobby: ident → one sentence → the programme
 /shows/production-001    Production No. 001 (placeholder show page)
 /about                   About, written like opening credits
-/resume                  Résumé page, plus a PDF link once you supply one
 ```
 
 **In the programme on the home page (one list):**
@@ -54,7 +53,7 @@ Source: One Page Love MCP (searched December 20, 2026). Recent (recent.design) l
 
 **Now Showing** stays hidden until it has its first finished series. Then it appears above Coming Soon automatically, driven by the data file.
 
-**Top right on every page:** Projects · About · Résumé · Contact. On tablets and computers the links are always visible. On phones (up to 760 px) they fold into a hamburger **Menu** button that drops a paper sheet with the links (your decision, December 20, 2026, replacing the earlier always-visible phone nav). Contact is a plain `mailto:` link plus whichever profiles you give me. No form, no back end.
+**Top right on every page:** Projects · About · Contact (Résumé removed December 27, 2026). On tablets and computers the links are always visible. On phones (up to 760 px) they fold into a hamburger **Menu** button that drops a paper sheet with the links (your decision, December 20, 2026, replacing the earlier always-visible phone nav). Contact is a plain `mailto:` link plus whichever profiles you give me. No form, no back end.
 
 **Footer:** end credits. A short, slow, centred roll: Directed by Tevin Turner · Small Hours Pictures · year · contact links. It rolls once when it scrolls into view, then stays still.
 
@@ -79,8 +78,8 @@ Source: One Page Love MCP (searched December 20, 2026). Recent (recent.design) l
 ### About ("Opening credits")
 Set like the first credits of a film: a centred tracked label ("WRITTEN AND DIRECTED BY") over a Caslon name, then your short bio in Hanken, then "Tools" and "Contact" as two credit blocks. Only facts you give me; I won't write any claims myself.
 
-### Résumé
-A clean, readable page (light text on warm black, comfortable reading width) plus a "Download PDF" link once you supply the file. This is the one page with no atmosphere at all, because recruiters need to read it fast.
+### Résumé (removed December 27, 2026)
+Removed: tailored résumés go with each application; About and LinkedIn cover the rest.
 
 ### 404
 "Reel not found." A dim room, the mark, and one link back to the Lobby.
@@ -236,7 +235,7 @@ The site is fully responsive. The layout is built from fluid sizes, so there are
 ## Things I need from you (can wait until the build)
 
 - Contact email and the profiles to link (LinkedIn, Instagram, GitHub…).
-- Your bio facts for About, and a résumé PDF if you want the download link.
+- Your bio facts for About.
 - Approval of the Lobby sentence, or your own words.
 
 
@@ -249,7 +248,6 @@ The site is fully responsive. The layout is built from fluid sizes, so there are
 - **Home: the call sheet.** A ruled header (production co., director, call time "after midnight", shooting "vertical, 9:16"), the sentence typed with its last phrase in red marker, a blue-pencil note, a taped slate for the current production, and the programme as a ruled table: slate, title, rubber-stamped status, note.
 - **Show page: the title page.** The newest footage loop taped to the page, with one Play button (the poster until there's a loop, a taped "Poster coming soon" print until there's a poster), the title typed in capitals, an "In production" stamp, credits, then the episodes as script headings ("EP. 01 — UNTITLED") each with its synopsis and a "How it was made" footnote. The next-episode line is in blue pencil.
 - **About: the crew file.** Typed bio, then a ruled crew-list form, then contact.
-- **Résumé: typed but clean.** Same paper and type, no stamps, tape or handwriting.
 - **Production notes, 404 ("Reel not found", stamped MISSING).**
 - **Footer on every page:** the call sheet's ruled form again, ending "That's a wrap".
 
