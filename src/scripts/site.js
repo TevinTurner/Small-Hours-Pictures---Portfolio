@@ -90,23 +90,17 @@ window.addEventListener('pageshow', (e) => {
   if (e.persisted) root.classList.remove('sheet-out', 'sheet-in');
 });
 
-/* ---------- the slate on the home page claps once, after the opening has lifted ---------- */
-const homeSlate = document.querySelector('.intro .slate');
-if (homeSlate && !reduce.matches && 'IntersectionObserver' in window) {
-  const clap = () => setTimeout(() => homeSlate.classList.add('clap'), 450);
-  const whenOpen = (fn) => {
-    if (!root.classList.contains('ident-on')) return fn();
-    const mo = new MutationObserver(() => {
-      if (!root.classList.contains('ident-on')) { mo.disconnect(); fn(); }
+/* ---------- footage loops at the top of a series page: play only while on screen ---------- */
+// Under reduced motion they stay on their first frame.
+const films = document.querySelectorAll('video[data-film]');
+if (films.length && !reduce.matches && 'IntersectionObserver' in window) {
+  const fo = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      const v = en.target;
+      if (en.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
     });
-    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
-  };
-  const io = new IntersectionObserver((entries) => {
-    if (!entries.some((en) => en.isIntersecting)) return;
-    io.disconnect();
-    whenOpen(clap);
-  }, { threshold: 0.5 });
-  io.observe(homeSlate);
+  }, { threshold: 0.25 });
+  films.forEach((v) => fo.observe(v));
 }
 
 /* ---------- phone menu: drops down like a sheet; Esc, a tap outside or a link closes it ---------- */

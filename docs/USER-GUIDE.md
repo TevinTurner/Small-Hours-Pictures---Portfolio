@@ -55,7 +55,7 @@ What each line does:
 | `poster` | Path to the poster image, e.g. `"/shows/first-light/poster.webp"`. While it's `null`, the show page shows a taped "Poster coming soon" sheet. The same poster is paper-clipped to the front of the series' manila folder in the projects list. |
 | `posterShape` | Optional. Set to `"vertical"` for 9:16 key art instead of 2:3. |
 | `posterAlt` | A plain description of what's in the poster, for screen readers. |
-| `trailer` | A YouTube link to the trailer. A **Watch the trailer** button appears under the poster and plays it, with sound, in the screening room. Before any episode is out it's the main button; after that it sits under **Play**. |
+| `trailer` | A YouTube link to the trailer. It's the first item in **Extras** and plays, with sound, in the screening room. Add `trailerLoop` and `trailerLoopStill` to use a silent loop from it at the top of the page (see **Footage loops**). |
 | `extras` | Montages, behind-the-scenes clips, collages. See **Extras** below. |
 | `process` | The series' **How it's made** section, under the episodes: a list of `{ "k": "The script", "v": "…" }` rows (label, then a sentence or two). Only what's true so far; leave it out to hide the section. Each episode's own `made` note stays as its footnote. |
 | `credits` | Real credits only. Add a line per role. |
@@ -97,15 +97,25 @@ LinkedIn is filled in (your choice, December 20, 2026); email stays off the site
 
 The home page sentence is `sentence` in the same file. The part after ", and " is written over in red marker. The blue-pencil note under it is `note` (e.g. `"first episode coming soon"`); leave it empty to hide it.
 
-## Opening posters: `openingStills` in `src/data/site.json`
+## Footage loops: the opening and the top of a series page
 
-The home page opens with a clapperboard and an **Enter** button, once per visit, and only when the visit starts on the home page (someone who lands on a show page or the résumé and then clicks through to home goes straight to the call sheet). It claps and lifts away by itself about 2.6 seconds after it's in (so someone skimming never has to find a button), or straight away on a click, Enter, Space, Esc, the down arrow or a scroll. Behind the slate, the series posters (the `poster` field in `productions.json`) fade in and out across the dark desk, dimmed, each at a new spot and tilt, never over the slate or the Enter button. Up to four show at once on a computer, two on a phone. Until there are a few posters, add stills so the same picture doesn't keep coming back (up to twelve pictures in all, posters first):
+The home page opens with a clapperboard, once per visit, and only when the visit starts on the home page (someone who lands on a show page or the résumé and then clicks through to home goes straight to the call sheet). Under it, a handwritten "click the slate" ("tap the slate" on a phone). Clicking the slate, or anywhere, claps it, and the clap is the cut: the slate lifts and you're on the desk. Enter, Space, Esc, the down arrow or a scroll do the same. Skipped for anyone who has turned motion off.
+
+**Behind the slate: your footage.** Once a released episode has a loop, it fills the screen, silent, with the slate in front of it. One film from each series, newest series first, at most four; with more than one, they take equal turns, cut hard from one to the next. The opening lasts one loop (at most 8 seconds) and then claps by itself. With no loops, it's the slate on the dark desk and it claps by itself after about 2.6 seconds. Posters never appear here; they live on the folders.
+
+**At the top of the series page:** the newest loop takes the poster's place, playing silently while it's on screen, with one **Play** button under it. Until there's a loop, the poster (or the "Poster coming soon" print) shows instead. The trailer is the first item in **Extras**.
+
+**To add a loop** (on an episode, a video extra, or the trailer with `trailerLoop` and `trailerLoopStill` on the show):
 
 ```json
-"openingStills": ["/opening/ep1-still-1.webp", "/opening/ep1-still-2.webp"]
+{ "number": 1, "status": "released", "video": "https://youtube.com/shorts/…", "loop": "/loops/001-ep01.mp4", "loopStill": "/loops/001-ep01.jpg", … }
 ```
 
-Put the files in `public/opening/`. Use vertical (9:16) stills from the **first minute** of an episode only, so nothing is spoiled. About 600 px tall is plenty; keep each under 150 KB. With no posters and no stills, the opening shows the slate on its own.
+- Only from something **released**: a loop on an episode that isn't out yet is ignored, so nothing is spoiled.
+- **6 to 8 seconds**, vertical 9:16, no sound, cut so the end flows back into the start. Choose a moment that reads without words and keeps faces near the middle of the frame (the slate sits in front of the centre on a computer).
+- **720 × 1280, H.264 MP4, under about 2 MB.** `ffmpeg -i in.mp4 -t 7 -an -vf scale=720:1280 -c:v libx264 -crf 28 -preset slow -movflags +faststart -pix_fmt yuv420p out.mp4`
+- `loopStill` is the first frame as a JPEG (`ffmpeg -i out.mp4 -frames:v 1 -q:v 3 still.jpg`): it shows while the clip loads, fills the blurred sides on a wide screen, and stands in for the clip when motion is turned off.
+- Put both files in `public/loops/`.
 
 ### The circled link in the menu
 The blue-pencil circle shows where you are: **About** and **Résumé** on their pages, **Projects** on any show page or tool page and while the projects list is on screen, and **Contact** while the contact section is on screen. At the very top of the home page nothing is circled. It works by itself; there's nothing to update when you add pages.

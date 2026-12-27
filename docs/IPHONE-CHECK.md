@@ -2,7 +2,7 @@
 
 The automated tests ran Chrome's engine. iPhones use Safari's, so check these by eye on your own phone, on the Vercel preview link. About five minutes.
 
-1. **Open the preview link in Safari** (not in an app's built-in browser). A clapperboard appears with an Enter button and waits. Tap Enter: the arm claps shut and the slate lifts away.
+1. **Open the preview link in Safari** (not in an app's built-in browser). A clapperboard appears with "tap the slate" under it. Tap the slate: the arm claps shut and the slate lifts away. (Leave it alone instead and it claps by itself after a moment. Once episode 1 has a loop, the footage fills the screen behind the slate.)
 2. **The paper** looks like paper: faint grain, no banding, no flicker. The stamps have slightly rough edges but are easy to read. (If the stamps look blurry or blank, tell me: the rough-edge filter is the one Safari-specific risk.)
 3. **The logo in the header** is crisp black ink.
 4. **Tap "Production No. 001."** The page slides off and the show page lands, with a taped "Poster coming soon" sheet. Tap "← Back to the projects": you land on the projects list.

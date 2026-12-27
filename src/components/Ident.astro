@@ -1,33 +1,35 @@
 ---
-// The opening: a slate. Enter claps it and lifts it away.
+// The opening: a slate held up in front of the footage. Clicking the slate (or anywhere) claps it,
+// and the clap is the cut: the slate lifts and you're on the desk.
 // Home page only, once per browser session, never under reduced motion.
-// Behind it, the series posters fade in and out across the dark desk, each at its
-// own spot and tilt, like prints being laid down and picked back up. Until there
-// are a few posters, stills listed in site.json "openingStills" join them.
-// Posters and early stills only, so nothing is spoiled.
+// Behind it: silent loops from released work, one film at a time, filling the screen (lib/films.ts).
+// With no loops yet, it's the slate on the dark desk.
 import Slate from './Slate.astro';
 import site from '../data/site.json';
 import productions from '../data/productions.json';
-const posters = (productions as any[])
-  .filter((p) => p.kind === 'Series' && p.poster)
-  .map((p) => ({ src: p.poster as string, vertical: p.posterShape === 'vertical' }));
-const stills = ((site as { openingStills?: string[] }).openingStills ?? []).map((src) => ({ src, vertical: true }));
-const wall = [...posters, ...stills].slice(0, 12);
+import { openingFilms } from '../lib/films';
+const films = openingFilms(productions as any[]);
 const [first, ...rest] = site.credit.split(' ');
 const director = `${first[0]}. ${rest.join(' ')}`;
 ---
 <div class="ident" id="ident" role="dialog" aria-modal="true" aria-label="Small Hours Pictures" hidden>
-  {wall.length > 0 && (
-    <div class="wall" aria-hidden="true" data-pics={JSON.stringify(wall)}></div>
+  {films.length > 0 && (
+    <div class="reel" aria-hidden="true" data-films={JSON.stringify(films)}>
+      <img class="reel-bg" alt="" />
+      <video class="reel-v" muted playsinline preload="none"></video>
+    </div>
   )}
   <div class="ident-inner">
-    <Slate label={`Clapperboard: ${site.studio}, directed by ${site.credit}`} rows={[
-      { k: 'Production', v: site.studio, wide: true },
-      { k: 'Scene', v: '1' },
-      { k: 'Take', v: '1' },
-      { k: 'Director', v: director, wide: true },
-    ]} />
-    <button type="button" class="enter" id="enter">Enter</button>
+    <div class="slate-hold">
+      <Slate label={`Clapperboard: ${site.studio}, directed by ${site.credit}`} rows={[
+        { k: 'Production', v: site.studio, wide: true },
+        { k: 'Scene', v: '1' },
+        { k: 'Take', v: '1' },
+        { k: 'Director', v: director, wide: true },
+      ]} />
+      <button type="button" class="slate-hit" id="enter" aria-label="Enter the site"></button>
+    </div>
+    <p class="hint" aria-hidden="true"><span class="hint-tap">tap</span><span class="hint-click">click</span> the slate</p>
   </div>
 </div>
 <script is:inline>
@@ -65,66 +67,36 @@ const director = `${first[0]}. ${rest.join(' ')}`;
     else setInert(true);
 
     var btn = document.getElementById('enter');
-    if (window.matchMedia('(hover: hover)').matches) setTimeout(function () { if (!done && btn) btn.focus({ preventScroll: true }); }, 900);
+    if (window.matchMedia('(hover: hover)').matches) el.classList.add('pointer');
+    // no automatic focus: Enter, Space and Esc work from anywhere, and Tab lands on the slate
 
-    // the prints: fade in and out across the width, never over the slate's middle.
-    // Images only load once the opening is shown.
-    var wall = el.querySelector('.wall'), timer = 0, live = [];
-    var pics = wall ? JSON.parse(wall.getAttribute('data-pics') || '[]') : [];
-    var order = [], HOLD = 5200, EVERY = 1700;
-    function maxUp() { return Math.min(pics.length, window.innerWidth < 700 ? 2 : 4); }
-    function nextPic() {
-      if (!order.length) order = pics.map(function (_, k) { return k; }).sort(function () { return Math.random() - .5; });
-      for (var t = 0; t < order.length; t++) {
-        var k = order[t];
-        if (!live.some(function (l) { return l.k === k; })) { order.splice(t, 1); return k; }
-      }
-      return -1;
+    // the reel: one film at a time, each a silent loop filling the screen. The clips only load once
+    // the opening is shown. The opening lasts one loop (at most 8 s); with several films that time is
+    // shared, each getting an equal turn, cut hard from one to the next.
+    var reel = el.querySelector('.reel'), timer = 0;
+    var films = reel ? JSON.parse(reel.getAttribute('data-films') || '[]') : [];
+    var vid = reel && reel.querySelector('video'), bg = reel && reel.querySelector('.reel-bg');
+    var rolling = false;
+    function load(k) {
+      var f = films[k];
+      if (bg) { if (f.still) bg.src = f.still; else bg.removeAttribute('src'); }
+      if (f.still) vid.poster = f.still;
+      vid.src = f.src; vid.loop = films.length === 1;
+      var p = vid.play(); if (p && p.catch) p.catch(function () {});
     }
-    function spot(vertical) {
-      // measure the slate and Enter button on this screen and keep every print clear of them
-      var W = window.innerWidth, H = window.innerHeight, keep = el.querySelector('.ident-inner').getBoundingClientRect(), pad = 14;
-      var w = vertical ? Math.min(160, Math.max(84, W * .11)) : Math.min(200, Math.max(96, W * .14));
-      var h = vertical ? w * 16 / 9 : w * 1.5;
-      var best = null, bestD = -1;
-      for (var t = 0; t < 40; t++) {
-        var x = W * (.05 + Math.random() * .9), y = H * (.06 + Math.random() * .88);
-        var l = x - w * .55, r = x + w * .55, tp = y - h * .55, b = y + h * .55;
-        // the raised arm tilts up past the top of the box, so leave extra room above
-        if (r > keep.left - pad && l < keep.right + pad && b > keep.top - pad - 48 && tp < keep.bottom + pad) continue;
-        var d = live.reduce(function (m, o) { return Math.min(m, Math.hypot(o.x - x, o.y - y)); }, 1e9);
-        if (d > bestD) { bestD = d; best = { x: x / W * 100, y: y / H * 100, px: x, py: y }; }
-        if (d > w * 1.6) break;
-      }
-      return best;
-    }
-    function lay() {
-      if (done || live.length >= maxUp()) return;
-      var k = nextPic(); if (k < 0) return;
-      var p = pics[k], s = spot(p.vertical); if (!s) { order.unshift(k); return; }
-      var r = (3 + Math.random() * 4) * (Math.random() < .5 ? -1 : 1);
-      var up = document.createElement('div');
-      up.className = 'up' + (p.vertical ? ' vertical' : '');
-      up.style.left = s.x + '%'; up.style.top = s.y + '%'; up.style.setProperty('--r', r.toFixed(1) + 'deg');
-      up.innerHTML = '<span class="tape"></span>';
-      var img = new Image(); img.alt = ''; img.src = p.src; up.appendChild(img);
-      var item = { k: k, x: s.px, y: s.py, node: up };
-      live.push(item);
-      var show = function () {
+    if (films.length && vid) {
+      vid.addEventListener('playing', function first() {
+        vid.removeEventListener('playing', first);
         if (done) return;
-        wall.appendChild(up);
-        requestAnimationFrame(function () { requestAnimationFrame(function () { up.classList.add('in'); }); });
-        setTimeout(function () {
-          up.classList.remove('in'); up.classList.add('out');
-          setTimeout(function () { up.remove(); live = live.filter(function (l) { return l !== item; }); }, 1300);
-        }, HOLD);
-      };
-      img.decode ? img.decode().then(show, show) : show();
+        rolling = true; reel.classList.add('on');
+        var total = Math.min(8, isFinite(vid.duration) && vid.duration > 1 ? vid.duration : 7) * 1000;
+        var turn = Math.max(2500, total / films.length), k = 0;
+        if (films.length > 1) timer = setInterval(function () { if (done) return; k = (k + 1) % films.length; load(k); }, turn);
+        clearTimeout(auto); auto = setTimeout(enter, Math.max(total, turn));
+      });
+      vid.addEventListener('error', function () { reel.remove(); reel = null; });
+      load(0);
     }
-    if (pics.length) {
-      setTimeout(function () { lay(); timer = setInterval(lay, EVERY); }, 500);
-    }
-
     function enter() {
       if (done) return; done = true;
       try { sessionStorage.setItem('shp-ident', '1'); } catch (e) {}
@@ -132,7 +104,7 @@ const director = `${first[0]}. ${rest.join(' ')}`;
       setTimeout(function () { el.classList.add('done'); }, 120);
       setTimeout(function () { root.classList.remove('ident-on'); setInert(false); }, 380);
       clearInterval(timer);
-      setTimeout(function () { el.hidden = true; }, 1200);
+      setTimeout(function () { el.hidden = true; if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); } }, 1200);
       clearTimeout(auto);
       // don't leave focus on the button that's lifting away; Tab starts again from the top of the page
       setTimeout(function () { if (el.contains(document.activeElement)) document.activeElement.blur(); }, 380);
@@ -144,7 +116,11 @@ const director = `${first[0]}. ${rest.join(' ')}`;
     // hiring managers skim: the slate claps and lifts by itself a moment after it's in,
     // or straight away on a click, a key, or a scroll
     var auto = 0;
-    function arm() { if (!auto && !done) auto = setTimeout(enter, 2600); }
+    function arm() {
+      if (auto || done || rolling) return;
+      // with footage, the reel sets the time once it's rolling; if it hasn't started soon, enter as usual
+      auto = setTimeout(function () { if (!rolling) enter(); }, films.length ? 3200 : 2600);
+    }
     if (el.classList.contains('ready')) arm();
     else new MutationObserver(function (m, o) { if (el.classList.contains('ready')) { o.disconnect(); arm(); } }).observe(el, { attributes: true, attributeFilter: ['class'] });
     window.addEventListener('wheel', enter, { passive: true, once: true });
