@@ -735,6 +735,9 @@ html.sheet-in .sheet { animation: sheet-in 250ms ease-out both; }
   .side-br { display: none; }
   .sheet { box-shadow: none; }
   .callsheet .form-row, .site-foot .form-row { grid-template-columns: 1fr 1fr; }
+  /* phones: the end credits sit centred, like a film's closing card */
+  .site-foot .cell, .site-foot .form-bar { text-align: center; }
+  .site-foot .fine { justify-content: center; text-align: center; }
   .callsheet .cell:nth-child(n+3), .site-foot .cell:nth-child(n+3) { border-top: 1px solid var(--rule); }
   .callsheet .cell:nth-child(3), .site-foot .cell:nth-child(3) { border-left: 0; }
   .intro { grid-template-columns: 1fr; }
