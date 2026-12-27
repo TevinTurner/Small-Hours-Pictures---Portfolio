@@ -20,11 +20,11 @@
     "slate": "T-01",
     "slug": "beat-sheet",
     "title": "Beat Sheet",
-    "status": "planning",
+    "status": "post-production",
     "kind": "Tool",
     "pitch": "Cuts teasers, trailers, fan-style edits and collages from finished episodes, guided by the season's script. Keeps the ending out.",
     "page": true,
-    "door": "In planning"
+    "door": "Being built"
   },
   {
     "slate": "W-01",
