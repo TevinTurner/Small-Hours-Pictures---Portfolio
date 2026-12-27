@@ -149,7 +149,7 @@ const screens = [
           <div><dt>AI</dt><dd>One model, Claude, with one kind of job: reading the story and matching shots to it, plus the angles and notes that come from that reading. It sees frames and the script, nothing else, and it can't take actions. No agents, no chatbot. A monthly spending cap is set inside the app.</dd></div>
           <div><dt>Video work</dt><dd>A separate Python and ffmpeg worker finds the cuts, faces and beats and renders the files, so the heavy lifting never runs in the browser.</dd></div>
           <div><dt>Backend</dt><dd>Supabase. Episodes, scripts, songs, stills and finished edits are stored together, and each edit's settings are saved so it can be reopened and re-cut.</dd></div>
-          <div><dt>Sign-in</dt><dd>Google sign-in with three locks: public sign-up turned off, an allowlist of one account, and row-level rules on every table.</dd></div>
+          <div><dt>Sign-in</dt><dd>Google sign-in with four locks: Google lets in one test account, new accounts are switched off, the app checks the address against an allowlist of one, and the database itself only hands rows to their recorded owner.</dd></div>
           <div><dt>Data</dt><dd>Row-level rules on every table, so only the owner can read or write a row. Queries are parameterized; nothing typed into the app is ever pasted into SQL.</dd></div>
           <div><dt>Uploads</dt><dd>Each file's real type and size are checked, and uploads and requests are rate-limited.</dd></div>
           <div><dt>Files</dt><dd>Private storage. Download links expire after a short time. Keys live on the server, never in the page.</dd></div>
@@ -158,8 +158,23 @@ const screens = [
       </div>
     </section>
 
-    <section class="note" aria-labelledby="t-status">
+    <section class="note" aria-labelledby="t-made">
       <p class="note-num">10</p>
+      <div>
+        <h2 id="t-made" class="note-title">How it was made</h2>
+        <dl class="kv">
+          <div><dt>Direction</dt><dd>I wrote the brief from a problem I have with every episode: it needs promos, and no tool reads the script. I direct every step; Claude, in Claude Code, does the research, planning and building with me. Nothing goes in without my approval.</dd></div>
+          <div><dt>Planning</dt><dd>Research on tools and costs, a map of every screen and what can go wrong on each, eleven clickable screens, and an architecture written in plain words first, then for engineers. A ceiling of $40 a month shaped every choice.</dd></div>
+          <div><dt>Choosing tools</dt><dd>The AI only reads. Cuts, beats and faces are found by purpose-built tools (PySceneDetect, Beat This!, YuNet), which are cheaper, faster and easy to check. Claude reads each episode in a batch when it's uploaded, at half price, because nobody is waiting on it.</dd></div>
+          <div><dt>Building</dt><dd>In milestones, each one something I can use. Every change is a pull request I review and merge, and each one runs a scan for keys, lint, type checks, tests and a build. The database is tested with a stranger's account, which must be refused.</dd></div>
+          <div><dt>Changed after use</dt><dd>After my first sign-in, the browser's plain prompt boxes became the app's own pop-ups, narrow windows got a menu button, and "Unfiled" became "Logos" once it was clear only logos ever landed there.</dd></div>
+          <div><dt>The code</dt><dd><a href="https://github.com/TevinTurner/Beat-Sheet" target="_blank" rel="noopener">Beat Sheet's code and its pull requests</a>, public. No keys or media in it.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="t-status">
+      <p class="note-num">11</p>
       <div>
         <h2 id="t-status" class="note-title">Where it stands</h2>
         <p>Being built, one working piece at a time. Sign-in and the library are done: only the studio's own Google account gets in, and a season's episodes, script, songs and stills upload in one go and file themselves by series, season and episode. Next is the watermark station, the first tool that makes something, then the script reading, then the cutter itself. The first real test will be the first episode of Production No. 001, once it's final. The cuts Beat Sheet makes will show up here, next to how they were made.</p>

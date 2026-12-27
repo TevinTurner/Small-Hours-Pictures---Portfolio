@@ -162,6 +162,15 @@ const nextText = released.length === 0
           <p class="next-ep" aria-live="polite"><span class="hand scrap">{nextText}</span></p>
         </section>
 
+        {show.process?.length > 0 && (
+          <section class="process" aria-labelledby="process-h">
+            <h2 id="process-h" class="spaced">How it's made</h2>
+            <dl class="kv">
+              {show.process.map((x: any) => (<div><dt>{x.k}</dt><dd>{x.v}</dd></div>))}
+            </dl>
+          </section>
+        )}
+
         {extras.length > 0 && (
           <section class="extras" aria-labelledby="extras-h">
             <h2 id="extras-h" class="spaced">Extras</h2>
