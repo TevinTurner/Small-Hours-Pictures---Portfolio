@@ -9,19 +9,19 @@ import productions from '../../data/productions.json';
 const tool = (productions as any[]).find((p) => p.slug === 'studio-playbook');
 
 const flow = [
-  ['The brief', "Every new idea comes back as a short brief: the gaps filled with the studio's own recommendations, each one marked as an assumption, and no more than two questions. Nothing gets made until I say go."],
+  ['The brief', "Every new idea comes back as a short brief: the gaps filled with the studio's own recommendations, each one marked as an assumption, and no more than two questions."],
   ['The season outline', 'One page before any script: title options, the setting and its year, each lead\'s background and arc, and a line per episode with its turn and its cliffhanger.'],
   ['The script', 'Drafted with me as one screenplay, written for subtext and body language. Every draft gets a rewrite pass before it comes back to me.'],
   ['The cast and the title', 'The cast is built once, from character images I approve. The title gets a designed treatment, drawn as vector, which sets the fonts for everything after.'],
   ['The series poster', 'Made before any episode, from the approved cast, so it sets the look the episodes have to match.'],
-  ['The episodes', "I make them in Higgsfield's Short Drama Studio, straight from the approved script, with the cast built once and reused. The playbook never makes them."],
+  ['The episodes', "I make them in Higgsfield's Short Drama Studio, straight from the approved script. The playbook never makes them."],
   ['The review', 'Each episode is checked frame by frame against the script and the character images, and nothing is final until the fixes are agreed.'],
 ];
 
 const inside = [
   ['Core instructions', "The studio's role, its principles, how a series moves from idea to portfolio, and a map to everything else. Claude reads this every time."],
   ['26 playbooks', 'Opened only when a job needs them: script writing, storyboards, camera language, lighting, film looks, realism, poster design, marketing, the generation process, and the known-issues log.'],
-  ['Generating', 'How images and promo shots are made in Higgsfield: a live price quote first, one cheap test, approved faces attached to every shot, and fixes made by editing a good take.'],
+  ['Generating', 'How images and promo shots are made in Higgsfield, with approved faces attached to every shot.'],
   ['Templates', 'The creative brief, the series record, character and location sheets, the scene plan, episode feedback.'],
   ['Checks', 'Checks run before anything is shown: anatomy, brand logos, and for posters, the thumbnail test.'],
   ['A changelog', 'When each part was added, and why.'],
@@ -39,7 +39,7 @@ const inside = [
       <div>
         <h2 id="p-why" class="note-title">Why it exists</h2>
         <p>AI makes it easy to produce a lot and hard to produce something good twice. Faces drift between shots. The look changes from one prompt to the next. People come out waxy and posed. Credits disappear into rerolls, and nothing remembers what was decided last week.</p>
-        <p>So I wrote it all down. The playbook is a set of markdown files, packaged as a Claude skill, that holds the studio's taste, its rules and its process. Claude reads it before it touches anything, which means every script, review and promo starts from the same standard instead of from a blank prompt.</p>
+        <p>So I wrote it all down. The playbook is a set of markdown files, packaged as a Claude skill, that holds the studio's taste, its rules and its process. Claude reads it before it touches anything, so nothing starts from a blank prompt or a forgotten decision.</p>
         <p class="rule-line">The idea: <em>write the studio down once, so it shows up every time.</em></p>
       </div>
     </section>
