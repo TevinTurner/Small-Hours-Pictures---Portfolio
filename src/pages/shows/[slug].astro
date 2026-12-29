@@ -170,7 +170,7 @@ const nextText = released.length === 0
           <section class="process" aria-labelledby="process-h">
             <h2 id="process-h" class="spaced">How it's made</h2>
             <dl class="kv">
-              {show.process.map((x: any) => (<div><dt>{x.k}</dt><dd>{x.v}</dd></div>))}
+              {show.process.map((x: any) => (<div><dt>{x.k}</dt><dd>{x.v}{x.href && (<> <a href={x.href}>{x.link}</a>.</>)}</dd></div>))}
             </dl>
           </section>
         )}
