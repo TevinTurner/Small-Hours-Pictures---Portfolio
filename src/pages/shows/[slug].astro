@@ -93,6 +93,12 @@ const nextUp = show.episodes.find((e: any) => e.status !== 'released');
 const nextText = released.length === 0
   ? 'The first episode is on its way.'
   : nextUp ? `Episode ${nextUp.number}: ${(statusWords[nextUp.status] ?? 'coming').toLowerCase()}.` : 'Season complete.';
+// Characters: leads first, then supporting; minor characters and anyone without an approved image stay off.
+// The section is hidden until a series has at least one.
+const roleOrder: Record<string, number> = { lead: 0, supporting: 1 };
+const characters = ((show as any).characters ?? [])
+  .filter((c: any) => c.image && c.name && c.role in roleOrder)
+  .sort((a: any, b: any) => roleOrder[a.role] - roleOrder[b.role]);
 ---
 <Base title={show.title} description={show.pitch} accent={show.accent}>
   <article class="wrap">
@@ -140,6 +146,24 @@ const nextText = released.length === 0
           </dl>
         )}
 
+        {characters.length > 0 && (
+          <section class="characters" aria-labelledby="chars-h">
+            <h2 id="chars-h" class="spaced">Characters</h2>
+            <ul class="headshots">
+              {characters.map((c: any, i: number) => (
+                <li class="headshot" style={`--tilt: ${[-1.5, 1.2, -0.8, 1.6][i % 4]}deg`}>
+                  <span class="clip" aria-hidden="true"></span>
+                  <img src={c.image} alt={c.alt ?? `${c.name}, a character in ${show.title}.`} width="600" height="750" loading="lazy" decoding="async" />
+                  <p class="hs-name">{c.name}</p>
+                  <p class="label">{c.role === 'lead' ? 'Lead' : 'Supporting'}</p>
+                  {c.line && <p class="hs-line">{c.line}</p>}
+                </li>
+              ))}
+            </ul>
+            <p class="meta">The characters are made with AI, from character images approved before the first episode, and kept the same across the series.</p>
+          </section>
+        )}
+
         <section class="script" aria-labelledby="eps">
           <h2 id="eps" class="spaced">Episodes</h2>
           <ol class="ep-list">
@@ -170,7 +194,7 @@ const nextText = released.length === 0
           <section class="process" aria-labelledby="process-h">
             <h2 id="process-h" class="spaced">How it's made</h2>
             <dl class="kv">
-              {show.process.map((x: any) => (<div><dt>{x.k}</dt><dd>{x.v}</dd></div>))}
+              {show.process.map((x: any) => (<div><dt>{x.k}</dt><dd>{x.v}{x.href && (<> <a href={x.href}>{x.link}</a>.</>)}</dd></div>))}
             </dl>
           </section>
         )}

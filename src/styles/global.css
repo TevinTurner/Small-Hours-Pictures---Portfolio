@@ -961,3 +961,14 @@ html.sheet-in .sheet { animation: sheet-in 250ms ease-out both; }
   .screen, .screen.wide, .screen:nth-child(2), .screen:nth-child(3) { transform: none; padding: 6px 6px 0; }
   .screen .tape { width: 80px; margin-left: -40px; }
 }
+
+/* Characters: headshot cards clipped to the folder, like a casting sheet */
+.characters { margin-top: var(--s6); }
+.headshots { list-style: none; padding: 0; margin: var(--s4) 0 var(--s3); display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s5) var(--s4); }
+.headshot { position: relative; background: #f6f1e4; padding: 10px 10px 14px; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 6px 14px -8px rgba(0,0,0,.35); transform: rotate(var(--tilt, 0deg)); }
+.headshot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.92); }
+.headshot .clip { position: absolute; top: -14px; left: 22px; width: 14px; height: 38px; border: 2px solid #8d8a83; border-radius: 8px; border-bottom-color: transparent; z-index: 1; }
+.headshot .clip::after { content: ""; position: absolute; left: 2px; top: 4px; width: 6px; height: 24px; border: 2px solid #8d8a83; border-radius: 5px; border-top-color: transparent; }
+.hs-name { margin: 10px 0 2px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.hs-line { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .headshot { transform: none; } }

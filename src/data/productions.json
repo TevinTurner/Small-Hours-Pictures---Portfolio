@@ -16,7 +16,7 @@
         { "k": "The plan", "v": "I write the season as a single screenplay with Claude. I decide the story and where it turns, Claude drafts, and I push back until it's right. The cast is built once, from character images I've signed off on." },
         { "k": "The making", "v": "Every episode is mine, made in Higgsfield's Short Drama Studio straight from the script. Reusing the same cast is what keeps faces and wardrobe from drifting between episodes." },
         { "k": "The check", "v": "I go through each cut frame by frame against the script and the character images. Nothing is final until the fixes are agreed." },
-        { "k": "After use", "v": "When a fix works, it goes into the studio playbook, a set of markdown files Claude reads before it touches anything: approved looks, templates, and a running log of what went wrong in generation and the line that prevents it. Each episode starts with what the last one taught me." }
+        { "k": "After use", "v": "When a fix works, it goes into the studio playbook, a set of markdown files Claude reads before it touches anything: approved looks, templates, and a running log of what went wrong in generation and the line that prevents it. Each episode starts with what the last one taught me.", "href": "/tools/studio-playbook", "link": "Read about the playbook" }
       ],
     "credits": [{ "role": "Written and directed by", "name": "Tevin Turner" }],
     "episodes": [
@@ -29,9 +29,19 @@
     "title": "Beat Sheet",
     "status": "post-production",
     "kind": "Tool",
-    "pitch": "Cuts teasers, trailers, fan-style edits and collages from finished episodes, guided by the season's script. Keeps the ending out.",
+    "pitch": "Cuts teasers, trailers, fan-style edits, collages and posters from finished episodes, guided by the season's script. Keeps the ending out.",
     "page": true,
     "door": "Being built"
+  },
+  {
+    "slate": "T-02",
+    "slug": "studio-playbook",
+    "title": "The studio playbook",
+    "status": "post-production",
+    "kind": "Tool",
+    "pitch": "The studio's taste, rules and process, written down as a Claude skill, so every script, review and promo starts from the same standard.",
+    "page": true,
+    "door": "In use"
   },
   {
     "slate": "W-01",

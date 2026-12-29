@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stamp from '../../components/Stamp.astro';
+import site from '../../data/site.json';
+import productions from '../../data/productions.json';
+
+// The playbook's spec sheet. Its name, slate, pitch and status come from productions.json,
+// so the home page tag and this page always agree. Excerpts only: the playbook itself stays private.
+const tool = (productions as any[]).find((p) => p.slug === 'studio-playbook');
+
+const flow = [
+  ['The brief', "Every new idea comes back as a short brief: the gaps filled with the studio's own recommendations, each one marked as an assumption, and no more than two questions. Nothing gets made until I say go."],
+  ['The season outline', 'One page before any script: title options, the setting and its year, each lead\'s background and arc, and a line per episode with its turn and its cliffhanger.'],
+  ['The script', 'Drafted with me as one screenplay, written for subtext and body language. Every draft gets a rewrite pass before it comes back to me.'],
+  ['The cast and the title', 'The cast is built once, from character images I approve. The title gets a designed treatment, drawn as vector, which sets the fonts for everything after.'],
+  ['The series poster', 'Made before any episode, from the approved cast, so it sets the look the episodes have to match.'],
+  ['The episodes', "I make them in Higgsfield's Short Drama Studio, straight from the approved script, with the cast built once and reused. The playbook never makes them."],
+  ['The review', 'Each episode is checked frame by frame against the script and the character images, and nothing is final until the fixes are agreed.'],
+];
+
+const inside = [
+  ['Core instructions', "The studio's role, its principles, how a series moves from idea to portfolio, and a map to everything else. Claude reads this every time."],
+  ['26 playbooks', 'Opened only when a job needs them: script writing, storyboards, camera language, lighting, film looks, realism, poster design, marketing, the generation process, and the known-issues log.'],
+  ['Generating', 'How images and promo shots are made in Higgsfield: a live price quote first, one cheap test, approved faces attached to every shot, and fixes made by editing a good take.'],
+  ['Templates', 'The creative brief, the series record, character and location sheets, the scene plan, episode feedback.'],
+  ['Checks', 'Checks run before anything is shown: anatomy, brand logos, and for posters, the thumbnail test.'],
+  ['A changelog', 'When each part was added, and why.'],
+];
+---
+<Base title={`${tool.title}: a tool`} description={`${tool.title}, from ${site.studio}. ${tool.pitch}`}>
+  <article class="notes spec wrap">
+    <p class="label" style="margin-top: 40px">Tool · {tool.slate}</p>
+    <h1>{tool.title}</h1>
+    <p class="notes-lede">{tool.pitch}</p>
+    <div class="spec-stamp"><Stamp text={tool.door} tilt={-5} /></div>
+
+    <section class="note" aria-labelledby="p-why">
+      <p class="note-num">01</p>
+      <div>
+        <h2 id="p-why" class="note-title">Why it exists</h2>
+        <p>AI makes it easy to produce a lot and hard to produce something good twice. Faces drift between shots. The look changes from one prompt to the next. People come out waxy and posed. Credits disappear into rerolls, and nothing remembers what was decided last week.</p>
+        <p>So I wrote it all down. The playbook is a set of markdown files, packaged as a Claude skill, that holds the studio's taste, its rules and its process. Claude reads it before it touches anything, which means every script, review and promo starts from the same standard instead of from a blank prompt.</p>
+        <p class="rule-line">The idea: <em>write the studio down once, so it shows up every time.</em></p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="p-flow">
+      <p class="note-num">02</p>
+      <div>
+        <h2 id="p-flow" class="note-title">How a series gets made</h2>
+        <ol class="run-order">
+          {flow.map(([k, v]) => (<li><span class="run-k">{k}</span><span class="run-v">{v}</span></li>))}
+        </ol>
+        <p class="meta">Each step waits for my approval before the next one starts.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="p-feel">
+      <p class="note-num">03</p>
+      <div>
+        <h2 id="p-feel" class="note-title">Show it, don't name it</h2>
+        <p>Image and video models turn feeling words into stock acting. Ask for "sad" and you get a performance of sad. So before any prompt goes out, the playbook has every feeling word replaced with what the body actually does.</p>
+        <dl class="kv">
+          <div><dt>Instead of</dt><dd>He looks sad.</dd></div>
+          <div><dt>The prompt says</dt><dd>He exhales slowly, his eyes drop to the floor, his thumb rubs at his sleeve.</dd></div>
+        </dl>
+        <p class="meta">Feeling words are still allowed in the brief, where they say what a moment means. They're kept out of the prompt.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="p-log">
+      <p class="note-num">04</p>
+      <div>
+        <h2 id="p-log" class="note-title">Every mistake becomes a rule</h2>
+        <p>When something goes wrong and a fix works, it goes into a known-issues log as a guard line, and that line is added to every later prompt it applies to. One real entry:</p>
+        <dl class="kv">
+          <div><dt>What went wrong</dt><dd>Two people in a conversation, both gazing past each other into the distance.</dd></div>
+          <div><dt>The guard line</dt><dd>Name the target of every person's gaze, turn the head and body toward it, and never use "gazing", "pensive" or "lost in thought" for someone in a conversation.</dd></div>
+          <div><dt>The fix, if it slips</dt><dd>An edit that turns only the eyes and head.</dd></div>
+        </dl>
+        <p class="meta">I caught that one. The playbook now catches it before I see anything.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="p-outline">
+      <p class="note-num">05</p>
+      <div>
+        <h2 id="p-outline" class="note-title">A slice of the season outline</h2>
+        <p>A season is outlined in three acts before a script exists. For twelve episodes, four each:</p>
+        <dl class="kv">
+          <div><dt>Episodes 1 to 4</dt><dd>The leads, the world and what they want. Episode 1 hooks in the first seconds; Episode 4 ends on the first big turn, the one that locks the story in.</dd></div>
+          <div><dt>Episodes 5 to 8</dt><dd>Pressure rises. The midpoint changes what the story is about. Episode 8 ends at the lowest point.</dd></div>
+          <div><dt>Episodes 9 to 12</dt><dd>Consequences, the choice each lead has been avoiding, and a finale that finishes the story with one door left open.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="p-rules">
+      <p class="note-num">06</p>
+      <div>
+        <h2 id="p-rules" class="note-title">Rules it keeps</h2>
+        <dl class="kv">
+          <div><dt>Approval</dt><dd>Briefs, outlines, scripts, storyboards and every credit spent wait for a yes.</dd></div>
+          <div><dt>Consistency</dt><dd>Every face and place comes from an approved reference, saved once and attached to every shot by name.</dd></div>
+          <div><dt>Realism</dt><dd>Light from a real, named source. Real skin. No "8k, cinematic" filler words, and no more than one deliberate flaw, with a reason for it.</dd></div>
+          <div><dt>Money</dt><dd>A live price quote before anything runs, one cheap test first, and fixes made by editing a good take, not by starting over.</dd></div>
+          <div><dt>Honesty</dt><dd>Prepared, generated, reviewed and published are separate states, and none gets claimed early. No invented credits, clients, results or tool features.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="p-inside">
+      <p class="note-num">07</p>
+      <div>
+        <h2 id="p-inside" class="note-title">What's inside</h2>
+        <dl class="kv">
+          {inside.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+        <p class="meta">The core instructions are kept short on purpose. The detail sits one step away, in the playbook each job needs. What you see here are excerpts; the playbook itself stays private.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="p-made">
+      <p class="note-num">08</p>
+      <div>
+        <h2 id="p-made" class="note-title">How it was made</h2>
+        <dl class="kv">
+          <div><dt>The brief</dt><dd>I wanted a creative partner that remembered my taste and my decisions, not a prompt box that forgot them every morning.</dd></div>
+          <div><dt>The plan</dt><dd>I wrote down what I liked and what kept going wrong, then shaped it into a process with an approval at every step.</dd></div>
+          <div><dt>The making</dt><dd>Written with Claude, in markdown. I set the rules and the taste; Claude drafted the playbooks and researched where the craft needed it, such as camera language, film looks and how short-drama posters are built.</dd></div>
+          <div><dt>The check</dt><dd>Most rules started as something that went wrong. New ones, like the poster guide, get tried on the next real job and rewritten or cut if they don't hold up.</dd></div>
+          <div><dt>After use</dt><dd>It keeps changing as the work teaches me things. Recent additions: the season outline, character roles, a poster-design guide, the check that strips feeling words out of prompts, rules against one-dimensional characters, flashbacks and inner voice-over, and a wardrobe plan so nobody wears the same outfit all season.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="p-status">
+      <p class="note-num">09</p>
+      <div>
+        <h2 id="p-status" class="note-title">Where it stands</h2>
+        <p>In use on everything the studio makes: the season script and the reviews for <a href="/shows/production-001">Production No. 001</a>, the planning of <a href="/tools/beat-sheet">Beat Sheet</a>, and this site.</p>
+        <p><a class="back-link" href="/">← Back to the call sheet</a></p>
+      </div>
+    </section>
+  </article>
+</Base>
