@@ -39,7 +39,7 @@
     "title": "The studio playbook",
     "status": "post-production",
     "kind": "Tool",
-    "pitch": "The studio's taste, rules and process, written down as a Claude skill, so every script, review and promo starts from the same standard.",
+    "pitch": "A Claude skill that runs the studio's process: it outlines each season, drafts the scripts with me, plans the posters and wardrobe, and reviews every episode against the script.",
     "page": true,
     "door": "In use"
   },
