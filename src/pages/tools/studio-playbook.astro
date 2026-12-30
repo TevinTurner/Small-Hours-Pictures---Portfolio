@@ -37,10 +37,9 @@ const inside = [
     <section class="note" aria-labelledby="p-why">
       <p class="note-num">01</p>
       <div>
-        <h2 id="p-why" class="note-title">Why it exists</h2>
-        <p>AI makes it easy to produce a lot and hard to produce something good twice. Faces drift between shots. The look changes from one prompt to the next. People come out waxy and posed. Credits disappear into rerolls, and nothing remembers what was decided last week.</p>
-        <p>So I wrote it all down. The playbook is a set of markdown files, packaged as a Claude skill, that holds the studio's taste, its rules and its process. Claude reads it before it touches anything, so nothing starts from a blank prompt or a forgotten decision.</p>
-        <p class="rule-line">The idea: <em>write the studio down once, so it shows up every time.</em></p>
+        <h2 id="p-why" class="note-title">Why I wrote it</h2>
+        <p>Getting one good image out of an AI tool is easy. Getting the same character, in the same light, across a whole season is much harder. Faces drift and the look changes between prompts, and people tend to come out waxy and posed. I was also losing credits to rerolls and explaining decisions I'd already made a week earlier.</p>
+        <p>So I wrote the studio down: my taste, the rules I'd learned the hard way, and the order things get made in. It's a set of markdown files packaged as a Claude skill, and Claude reads it before it does anything for the studio.</p>
       </div>
     </section>
 
@@ -51,15 +50,15 @@ const inside = [
         <ol class="run-order">
           {flow.map(([k, v]) => (<li><span class="run-k">{k}</span><span class="run-v">{v}</span></li>))}
         </ol>
-        <p class="meta">Each step waits for my approval before the next one starts.</p>
+        <p class="meta">I approve each step before the next one starts.</p>
       </div>
     </section>
 
     <section class="note" aria-labelledby="p-feel">
       <p class="note-num">03</p>
       <div>
-        <h2 id="p-feel" class="note-title">Show it, don't name it</h2>
-        <p>Image and video models turn feeling words into stock acting. Ask for "sad" and you get a performance of sad. So before any prompt goes out, the playbook has every feeling word replaced with what the body actually does.</p>
+        <h2 id="p-feel" class="note-title">Feeling words</h2>
+        <p>Video models turn feeling words into stock acting: ask for "sad" and you get someone performing sadness. So the playbook replaces every feeling word in a prompt with what the body does.</p>
         <dl class="kv">
           <div><dt>Instead of</dt><dd>He looks sad.</dd></div>
           <div><dt>The prompt says</dt><dd>He exhales slowly, his eyes drop to the floor, his thumb rubs at his sleeve.</dd></div>
@@ -71,14 +70,13 @@ const inside = [
     <section class="note" aria-labelledby="p-log">
       <p class="note-num">04</p>
       <div>
-        <h2 id="p-log" class="note-title">Every mistake becomes a rule</h2>
-        <p>When something goes wrong and a fix works, it goes into a known-issues log as a guard line, and that line is added to every later prompt it applies to. One real entry:</p>
+        <h2 id="p-log" class="note-title">The known-issues log</h2>
+        <p>When something goes wrong and a fix works, the fix is written into a log as a guard line, and that line goes into every later prompt it applies to. Here's one entry, slightly shortened:</p>
         <dl class="kv">
           <div><dt>What went wrong</dt><dd>Two people in a conversation, both gazing past each other into the distance.</dd></div>
           <div><dt>The guard line</dt><dd>Name the target of every person's gaze, turn the head and body toward it, and never use "gazing", "pensive" or "lost in thought" for someone in a conversation.</dd></div>
           <div><dt>The fix, if it slips</dt><dd>An edit that turns only the eyes and head.</dd></div>
         </dl>
-        <p class="meta">I caught that one. The playbook now catches it before I see anything.</p>
       </div>
     </section>
 
@@ -98,7 +96,7 @@ const inside = [
     <section class="note" aria-labelledby="p-rules">
       <p class="note-num">06</p>
       <div>
-        <h2 id="p-rules" class="note-title">Rules it keeps</h2>
+        <h2 id="p-rules" class="note-title">Standing rules</h2>
         <dl class="kv">
           <div><dt>Approval</dt><dd>Briefs, outlines, scripts, storyboards and every credit spent wait for a yes.</dd></div>
           <div><dt>Consistency</dt><dd>Every face and place comes from an approved reference, saved once and attached to every shot by name.</dd></div>
@@ -116,7 +114,7 @@ const inside = [
         <dl class="kv">
           {inside.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
         </dl>
-        <p class="meta">The core instructions are kept short on purpose. The detail sits one step away, in the playbook each job needs. What you see here are excerpts; the playbook itself stays private.</p>
+        <p class="meta">The core file stays short, and the detail lives in the playbook for each job. These are excerpts. The playbook itself is private.</p>
       </div>
     </section>
 
@@ -125,7 +123,7 @@ const inside = [
       <div>
         <h2 id="p-made" class="note-title">How it was made</h2>
         <dl class="kv">
-          <div><dt>The brief</dt><dd>I wanted a creative partner that remembered my taste and my decisions, not a prompt box that forgot them every morning.</dd></div>
+          <div><dt>The brief</dt><dd>I wanted Claude to remember my taste and my decisions from one day to the next.</dd></div>
           <div><dt>The plan</dt><dd>I wrote down what I liked and what kept going wrong, then shaped it into a process with an approval at every step.</dd></div>
           <div><dt>The making</dt><dd>Written with Claude, in markdown. I set the rules and the taste; Claude drafted the playbooks and researched where the craft needed it, such as camera language, film looks and how short-drama posters are built.</dd></div>
           <div><dt>The check</dt><dd>Most rules started as something that went wrong. New ones, like the poster guide, get tried on the next real job and rewritten or cut if they don't hold up.</dd></div>
