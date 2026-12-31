@@ -10,11 +10,11 @@ const tool = (productions as any[]).find((p) => p.slug === 'beat-sheet');
 
 const steps = [
   ['Bring it all in', 'Drop a whole batch at once: episodes, the season script, songs and stills. Everything is filed by series, season and episode.'],
-  ['Read the season once', "Plain code splits the script into episodes, scenes and lines. Then the AI reads the story once per season and saves notes: the turning points, the strongest lines, and the twists that must never show."],
+  ['Read each episode', "Plain code splits the script into episodes, scenes and lines. Then the AI reads each episode once, against its script, and saves notes: the turning points, the strongest lines, and the twists that must never show."],
   ['Find the shots and the beats', "Plain video analysis marks every cut and finds the faces. The song's beats are measured from the audio file itself."],
   ['Pick an angle', "Two or three one-line directions drawn from the episode's story. Pick one, or write your own."],
   ['First cut', 'Shots are matched to their scenes and laid onto the beats in the shape of the chosen mode. Every line or scene the AI points to is checked against the script before it is used.'],
-  ['Make it yours', 'Each shot shows only the basics: swap it, choose its sound, add text. Speed, text effects and doodles open under More. Everything can be undone.'],
+  ['Make it yours', 'Each shot shows only the basics: swap it, choose its sound, add text. Speed, text effects and doodles open under More.'],
   ['Check and export', "Before any file is made, the app checks for text under TikTok's buttons and anything covering a face. Out come the watermarked files for posting and a clean master that stays private, in the series' shape, tall or wide, with tall versions of a widescreen series' promos for TikTok and Reels."],
 ];
 
@@ -83,8 +83,21 @@ const screens = [
       </div>
     </section>
 
-    <section class="note" aria-labelledby="t-how">
+    <section class="note" aria-labelledby="t-modes">
       <p class="note-num">03</p>
+      <div>
+        <h2 id="t-modes" class="note-title">Four modes, plus collages and posters</h2>
+        <dl class="kv">
+          {modes.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+          <div><dt>Collage</dt><dd>Stills from an episode, edge to edge in preset layouts for Instagram, with the strongest frames suggested.</dd></div>
+          <div><dt>Poster</dt><dd>A character poster from an episode's own frames, in genre presets to start: 90's, Coming of Age, Romcom and Dark Academia. The leads come first, and the title can sit anywhere except on a face. Planned for a later milestone.</dd></div>
+        </dl>
+        <p class="meta">Every cut comes from the finished episodes, so the faces on screen are the series' own cast. Nothing is regenerated.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="t-how">
+      <p class="note-num">04</p>
       <div>
         <h2 id="t-how" class="note-title">How it works</h2>
         <ol class="run-order">
@@ -94,24 +107,11 @@ const screens = [
     </section>
 
     <section class="note" aria-labelledby="t-end">
-      <p class="note-num">04</p>
+      <p class="note-num">05</p>
       <div>
         <h2 id="t-end" class="note-title">Keeping the ending out</h2>
         <p>Promos for a drama live or die on what they don't show. With the season script, a cut for Episode 3 never uses anything from later episodes: no later twists, lines or shots. Each cut says how much it may reveal, either this episode only or the series set-up (who the characters are and the central tension, never the twists).</p>
         <p>The script is optional. Without one, the last part of the episode is held back by a marker you drag to where the ending starts. If the AI isn't available, the app still finds the shots and beats, and you place them yourself.</p>
-      </div>
-    </section>
-
-    <section class="note" aria-labelledby="t-modes">
-      <p class="note-num">05</p>
-      <div>
-        <h2 id="t-modes" class="note-title">Four modes, plus collages and posters</h2>
-        <dl class="kv">
-          {modes.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
-          <div><dt>Collage</dt><dd>Stills from an episode, edge to edge in preset layouts for Instagram, with the strongest frames suggested.</dd></div>
-          <div><dt>Poster</dt><dd>A character poster from an episode's own frames, in genre presets to start: 90's, Coming of Age, Romcom and Dark Academia. The leads come first, and the title can sit anywhere except on a face. Planned for a later milestone.</dd></div>
-        </dl>
-        <p class="meta">Every cut comes from the finished episodes, so the faces on screen are the series' own cast. Nothing is regenerated.</p>
       </div>
     </section>
 
@@ -167,7 +167,7 @@ const screens = [
       <div>
         <h2 id="t-made" class="note-title">How it was made</h2>
         <dl class="kv">
-          <div><dt>The brief</dt><dd>Every episode I finish needs promos. The AI clippers I tried look for someone talking to the camera, which scripted drama rarely has, and none of them read the script, so nothing stops them putting the ending in a teaser.</dd></div>
+          <div><dt>The brief</dt><dd>Every episode I finish needs promos, and no tool I tried reads the script.</dd></div>
           <div><dt>The plan</dt><dd>Before any code, I priced the tools, mapped every screen and how each one could fail, and clicked through eleven mockups. The architecture was written twice, once in plain English and once for engineers. All of it had to fit under $40 a month.</dd></div>
           <div><dt>The making</dt><dd>I direct; Claude, in Claude Code, researches, plans and builds alongside me. I kept the AI's part in the app small on purpose: scene cuts, faces and beats go to small dedicated tools, because they're cheaper and quicker than a model and much easier to verify.</dd></div>
           <div><dt>The check</dt><dd>It ships in milestones I can use, and each one is tried on real files before the next one starts.</dd></div>
@@ -181,12 +181,13 @@ const screens = [
       <p class="note-num">11</p>
       <div>
         <h2 id="t-status" class="note-title">Where it stands</h2>
-        <p>Being built, one working piece at a time. Sign-in lets only the studio's own Google account in. The library takes a season's episodes, script, songs and stills in one go and files them by series, season and episode, and each series is set as vertical or widescreen. The Watermark tab was the first part that makes something.</p>
+        <p>Being built, one working piece at a time. Sign-in lets only the studio's own Google account in. The library is working, and each series is set as vertical or widescreen. The Watermark tab was the first part that makes something.</p>
         <p>The library grew up along the way. Files can sit in collections of my own. Uploading the same file twice gets caught, and a reworked file goes in as a new version of the old one. Deleted files, or a whole series, wait in Recently deleted before they're gone for good, and a meter shows how much storage is left. Each episode also shows how far along it is, from upload to stills to a watermarked copy to posted, so I can see what's next at a glance.</p>
         <p>It reads now, too. Upload the season's script and it splits it into episodes, scenes and lines, then asks me which episode is which. Upload an episode and it finds every cut. Upload a song and it finds the tempo and every beat.</p>
         <p>Next, the AI reads each episode against its script, with a monthly spending cap, and then comes the cutter itself. The first real test will be the first episode of Production No. 001, once it's final. The cuts Beat Sheet makes will show up here, next to how they were made.</p>
         <p><a class="back-link" href="/">← Back to the call sheet</a></p>
       </div>
     </section>
+
   </article>
 </Base>
