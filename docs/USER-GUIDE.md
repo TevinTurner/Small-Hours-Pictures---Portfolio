@@ -85,7 +85,7 @@ Every series is shot in one frame, set with `frame` on the show: vertical (9:16)
 - **Once there are both kinds,** the Short Series shelf splits into two labelled rows, **Vertical** (9:16 · made for phones) and **Widescreen** (16:9 · made for a bigger screen), each with its own filing drawer. With only one kind there's one row and no extra headings. Nothing is hidden behind a filter, so every series is always in view. The call sheet's **Shooting** line follows too: "Vertical, 9:16", "Widescreen, 16:9", or "Vertical & widescreen".
 - **On the series page,** the top line reads "No. 002 · Widescreen Series · 16:9", the screening room becomes a wide screen for its episodes, and the footage loop at the top is shown 16:9.
 - **Promos in the other shape:** a widescreen series usually has tall promo cuts for TikTok and Reels. If one goes in **Extras**, give it `"frame": "vertical"` and it plays on a tall screen with a tall print. The same works the other way.
-- **Change the home sentence** in `src/data/site.json` ("Vertical dramas, made after midnight…") when the first widescreen series goes up, so it isn't only about vertical work. For example: "Short dramas, made after midnight, and the AI tools behind them." Update `description` the same way.
+- **The home sentence** in `src/data/site.json` says "Short dramas, made after midnight, and the AI tools behind them." (it said "Vertical dramas" until December 31, 2026), and `description` names both frames, so neither needs changing when a widescreen series goes up. A series' own `pitch` still says what that series is (Production No. 001: "A vertical short-drama series").
 
 ## The filing cabinet (when a section grows)
 
