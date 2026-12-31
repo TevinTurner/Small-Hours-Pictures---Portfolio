@@ -3,7 +3,10 @@
 // Episodes roll straight on: when one ends, a slate card shows the next episode
 // for 1.5 s, then it plays. A trailer or an extra plays on its own.
 // Without JavaScript, every Play link simply opens the video on YouTube.
-// The lightbox shows the still extras (collages) full size.
+// The lightbox shows the still extras (collages) full size, with the same zoom as every
+// other picture on the site (zoom.js).
+
+import { attachZoom, fly, fadeRoom, MAX_ZOOM } from './zoom.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -172,9 +175,11 @@ if (lb) {
   // Tap a photo in the pile to see it on its own, then page through the rest.
   const stage = lb.querySelector('.lb-stage'), t = lb.querySelector('.sr-title'), count = lb.querySelector('.sr-count');
   const prev = lb.querySelector('[data-step="-1"]'), next = lb.querySelector('[data-step="1"]'), back = lb.querySelector('.lb-back');
-  let pics = [], layout = null, at = -1;
+  const zoomGroup = lb.querySelector('.zv-group'), hint = lb.querySelector('.zv-hint');
+  let pics = [], layout = null, at = -1, z = null, img = null, opener = null, closing = false;
 
   function nav(on) { prev.hidden = next.hidden = !on; }
+  function zoomUi(on) { zoomGroup.hidden = hint.hidden = !on; if (!on) { z = null; img = null; } }
   function showPile(focusIndex) {
     at = -1;
     stage.innerHTML = '';
@@ -191,15 +196,18 @@ if (lb) {
     });
     stage.appendChild(pile);
     count.textContent = `${pics.length} photos · tap one`;
-    nav(false); back.hidden = true;
+    nav(false); back.hidden = true; zoomUi(false);
     if (focusIndex != null) pile.children[focusIndex]?.focus();
   }
   function showPhoto(i) {
     at = i;
     stage.innerHTML = '';
-    const img = document.createElement('img');
+    img = document.createElement('img');
     img.className = 'lb-img'; img.src = pics[i].src; img.alt = pics[i].alt || `Photo ${i + 1}`;
     stage.appendChild(img);
+    zoomUi(true);
+    const [zOut, zIn] = zoomGroup.querySelectorAll('button');
+    z = attachZoom(img, { onScale(s) { zOut.disabled = s <= 1.01; zIn.disabled = s >= MAX_ZOOM - 0.01; } });
     count.textContent = pics.length > 1 ? `${i + 1} of ${pics.length}` : '';
     nav(pics.length > 1);
     prev.disabled = i === 0; next.disabled = i === pics.length - 1;
@@ -213,19 +221,45 @@ if (lb) {
     pics = JSON.parse(b.dataset.pics || '[]');
     layout = b.dataset.layout ? JSON.parse(b.dataset.layout) : null;
     t.textContent = b.dataset.title || '';
+    opener = b.querySelector('.extra-print img, .extra-pile');
+    closing = false;
     lb.showModal();
     layout ? showPile() : showPhoto(0);
+    fadeRoom(lb, true);
+    fly(stage.firstElementChild, opener, true);
   });
+  async function shut() {
+    if (!lb.open || closing) return;
+    closing = true;
+    z?.reset(false);
+    fadeRoom(lb, false);
+    await fly(stage.firstElementChild, opener, false);
+    lb.close();
+  }
   back.addEventListener('click', () => { const i = at; showPile(i); });
   lb.addEventListener('click', (e) => {
-    if (e.target.closest('[data-close]') || e.target === stage) lb.close();
+    const zs = e.target.closest('[data-zoom-step]');
+    if (zs) { z?.zoomBy(Number(zs.dataset.zoomStep) > 0 ? 1.6 : 1 / 1.6); return; }
+    if (e.target.closest('[data-close]')) { shut(); return; }
     const step = e.target.closest('[data-step]');
-    if (step && at >= 0) { const i = at + Number(step.dataset.step); if (i >= 0 && i < pics.length) showPhoto(i); }
+    if (step && at >= 0) { const i = at + Number(step.dataset.step); if (i >= 0 && i < pics.length) showPhoto(i); return; }
+    // anywhere outside the photo or the pile's photos closes it
+    if (e.target === img || e.target.closest('button, .pp')) return;
+    shut();
   });
+  lb.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
+  lb.addEventListener('wheel', (e) => { e.preventDefault(); z?.wheel(e); }, { passive: false });
+  window.addEventListener('resize', () => { if (lb.open) z?.reset(false); });
   lb.addEventListener('keydown', (e) => {
+    if (z && (e.key === '+' || e.key === '=')) z.zoomBy(1.6);
+    if (z && (e.key === '-' || e.key === '_')) z.zoomBy(1 / 1.6);
+    if (z && e.key === '0') z.reset(true);
     if (at < 0) return;
     if (e.key === 'ArrowLeft' && at > 0) showPhoto(at - 1);
     if (e.key === 'ArrowRight' && at < pics.length - 1) showPhoto(at + 1);
   });
-  lb.addEventListener('close', () => { stage.innerHTML = ''; });
+  lb.addEventListener('close', () => {
+    lb.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+    stage.innerHTML = ''; zoomUi(false); closing = false;
+  });
 }
