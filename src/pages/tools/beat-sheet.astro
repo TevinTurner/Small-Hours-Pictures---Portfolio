@@ -74,7 +74,7 @@ const screens = [
           {screens.map((x) => (
             <figure class:list={['screen', { wide: x.wide }]}>
               <span class="tape" aria-hidden="true"></span>
-              <a class="screen-link" href={x.src} target="_blank" rel="noopener" aria-label={`${x.title} Open the full-size picture in a new tab`}><img src={x.src} alt={x.alt} width="2000" height="1250" loading="lazy" decoding="async" /></a>
+              <a class="screen-link" href={x.src} target="_blank" rel="noopener" data-zoom={x.src} data-zoom-title={x.title.replace(/\.$/, '')} data-zoom-label="Beat Sheet" aria-label={`${x.title} Enlarge the picture`}><img src={x.src} alt={x.alt} width="2000" height="1250" loading="lazy" decoding="async" /></a>
               <figcaption><b>{x.title}</b> {x.text}</figcaption>
             </figure>
           ))}

@@ -113,7 +113,7 @@ const characters = ((show as any).characters ?? [])
         ) : show.poster ? (
           <div class:list={['poster', { vertical: show.posterShape === 'vertical' }]}>
             <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
-            <img src={show.poster} alt={show.posterAlt ?? ''} width="800" height="1200" decoding="async" />
+            <button type="button" class="zoom-hit" data-zoom={show.poster} data-zoom-title={show.title} data-zoom-label="Poster" aria-label={`Enlarge the poster for ${show.title}`}><img src={show.poster} alt={show.posterAlt ?? ''} width="800" height="1200" decoding="async" /></button>
           </div>
         ) : (
           <div class:list={['poster', 'placeholder', { vertical: show.posterShape === 'vertical' }]} role="img" aria-label={`Poster for ${show.title}: coming soon.`}>
@@ -153,7 +153,7 @@ const characters = ((show as any).characters ?? [])
               {characters.map((c: any, i: number) => (
                 <li class="headshot" style={`--tilt: ${[-1.5, 1.2, -0.8, 1.6][i % 4]}deg`}>
                   <span class="clip" aria-hidden="true"></span>
-                  <img src={c.image} alt={c.alt ?? `${c.name}, a character in ${show.title}.`} width="600" height="750" loading="lazy" decoding="async" />
+                  <button type="button" class="zoom-hit" data-zoom={c.image} data-zoom-title={c.name} data-zoom-label={`Characters · ${show.title}`} aria-label={`Enlarge the picture of ${c.name}`}><img src={c.image} alt={c.alt ?? `${c.name}, a character in ${show.title}.`} width="600" height="750" loading="lazy" decoding="async" /></button>
                   <p class="hs-name">{c.name}</p>
                   <p class="label">{c.role === 'lead' ? 'Lead' : 'Supporting'}</p>
                   {c.line && <p class="hs-line">{c.line}</p>}
@@ -286,7 +286,12 @@ const characters = ((show as any).characters ?? [])
         <button type="button" class="sr-nav" data-step="-1">← Previous</button>
         <span class="sr-count"></span>
         <button type="button" class="sr-nav" data-step="1">Next →</button>
+        <span class="zv-group" hidden>
+          <button type="button" class="sr-nav zv-btn" data-zoom-step="-1" aria-label="Zoom out">−</button>
+          <button type="button" class="sr-nav zv-btn" data-zoom-step="1" aria-label="Zoom in">+</button>
+        </span>
       </div>
+      <p class="zv-hint" hidden><span class="zv-mouse">Scroll or double-click to zoom, drag to look around. Click outside the picture to close.</span><span class="zv-touch">Pinch or double-tap to zoom. Tap outside the picture to close.</span></p>
     </dialog>
   )}
   <script src="../../scripts/player.js"></script>

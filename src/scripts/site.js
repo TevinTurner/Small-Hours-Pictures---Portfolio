@@ -1,6 +1,8 @@
 // Small Hours Pictures: the paperwork's behaviour. Everything here is progressive:
 // with JavaScript off, the site works and the stamps are simply already down.
 
+import './zoom.js';
+
 const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
