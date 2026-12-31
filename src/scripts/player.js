@@ -133,13 +133,18 @@ if (dlg) {
     back.focus();
   }
 
+  // the screen takes the shape of what's playing: the series' frame for episodes,
+  // the clip's own frame for a trailer or an extra
+  function shape(f) { dlg.dataset.frame = f === 'wide' ? 'wide' : 'vertical'; }
   function openEpisode(n) {
     list = eps; rollOn = true;
+    shape(dlg.dataset.seriesFrame);
     if (!dlg.open) dlg.showModal();
     play(Math.max(0, eps.findIndex((e) => e.n === n)));
   }
-  function openClip(id, t) {
+  function openClip(id, t, f) {
     list = [{ id, title: t || 'Extra' }]; rollOn = false;
+    shape(f || dlg.dataset.seriesFrame);
     if (!dlg.open) dlg.showModal();
     play(0);
   }
@@ -155,7 +160,7 @@ if (dlg) {
     const a = e.target.closest('[data-play], [data-clip]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    if (a.dataset.clip) openClip(a.dataset.clip, a.dataset.clipTitle);
+    if (a.dataset.clip) openClip(a.dataset.clip, a.dataset.clipTitle, a.dataset.clipFrame);
     else openEpisode(Number(a.dataset.play));
   });
   dlg.addEventListener('click', (e) => {
@@ -176,7 +181,7 @@ if (lb) {
   const stage = lb.querySelector('.lb-stage'), t = lb.querySelector('.sr-title'), count = lb.querySelector('.sr-count');
   const prev = lb.querySelector('[data-step="-1"]'), next = lb.querySelector('[data-step="1"]'), back = lb.querySelector('.lb-back');
   const zoomGroup = lb.querySelector('.zv-group'), hint = lb.querySelector('.zv-hint');
-  let pics = [], layout = null, at = -1, z = null, img = null, opener = null, closing = false;
+  let pics = [], layout = null, wide = false, at = -1, z = null, img = null, opener = null, closing = false;
 
   function nav(on) { prev.hidden = next.hidden = !on; }
   function zoomUi(on) { zoomGroup.hidden = hint.hidden = !on; if (!on) { z = null; img = null; } }
@@ -184,7 +189,7 @@ if (lb) {
     at = -1;
     stage.innerHTML = '';
     const pile = document.createElement('div');
-    pile.className = 'pile-big';
+    pile.className = wide ? 'pile-big wide' : 'pile-big';
     layout.forEach((sp, k) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'pp';
@@ -220,6 +225,7 @@ if (lb) {
     if (!b) return;
     pics = JSON.parse(b.dataset.pics || '[]');
     layout = b.dataset.layout ? JSON.parse(b.dataset.layout) : null;
+    wide = b.dataset.frame === 'wide';
     t.textContent = b.dataset.title || '';
     opener = b.querySelector('.extra-print img, .extra-pile');
     closing = false;

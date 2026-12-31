@@ -53,9 +53,10 @@ What each line does:
 | `page` | Tools only. `true` means the tool has its own spec sheet at `/tools/<slug>` (a file in `src/pages/tools/`, e.g. `beat-sheet.astro`), and its tag on the home page links to it whatever its status. Beat Sheet (T-01) is the first. Its screen pictures live in `public/tools/beat-sheet/`; to swap one, keep the file name (or update the `screens` list in `src/pages/tools/beat-sheet.astro`) and rewrite its alt text to match what's in the new picture. |
 | `accent` | The show's one color, picked from its poster. It's the highlighter that swipes across the show's title on the call sheet. Pick a light, bright color (black text sits on top of it). |
 | `poster` | Path to the poster image, e.g. `"/shows/first-light/poster.webp"`. While it's `null`, the show page shows a taped "Poster coming soon" sheet. The same poster is paper-clipped to the front of the series' manila folder in the projects list. |
-| `posterShape` | Optional. Set to `"vertical"` for 9:16 key art instead of 2:3. |
+| `frame` | Series only: the shape the series is shot in, `"vertical"` (9:16, made for phones; the default) or `"wide"` (16:9, widescreen). One frame per series, chosen when it's set up, never mixed between episodes. It sets the label on the folder and the series page ("Vertical series · 9:16" or "Widescreen series · 16:9"), the shape of the screening room, the footage loop and the video extras. See **Vertical and widescreen series** below. |
+| `posterShape` | Optional. Set to `"vertical"` for 9:16 key art instead of 2:3. Separate from `frame`: a widescreen series can still have a 2:3 poster. |
 | `posterAlt` | A plain description of what's in the poster, for screen readers. |
-| `trailer` | A YouTube link to the trailer. It's the first item in **Extras** and plays, with sound, in the screening room. Add `trailerLoop` and `trailerLoopStill` to use a silent loop from it at the top of the page (see **Footage loops**). |
+| `trailer` | A YouTube link to the trailer. It's the first item in **Extras** and plays, with sound, in the screening room, in the series' frame (add `"trailerFrame": "vertical"` or `"wide"` if the trailer is cut in the other shape). Add `trailerLoop` and `trailerLoopStill` to use a silent loop from it at the top of the page (see **Footage loops**). |
 | `extras` | Montages, behind-the-scenes clips, collages. See **Extras** below. |
 | `process` | The series' **How it's made** section, under the episodes: a list of `{ "k": "The script", "v": "…" }` rows (label, then a sentence or two). Only what's true so far; leave it out to hide the section. Each episode's own `made` note stays as its footnote. |
 | `credits` | Real credits only. Add a line per role. |
@@ -75,6 +76,16 @@ Copy the whole first series block in `productions.json`, paste it after it, and 
 
 ### Renaming the placeholder
 When the first series has a name, change `title`, `pitch` and (if you want a nicer address) `slug` all at once, before you share the link anywhere.
+
+## Vertical and widescreen series
+
+Every series is shot in one frame, set with `frame` on the show: vertical (9:16) or widescreen (16:9). The whole series stays in that shape, so the poster, the player and the promos stay consistent.
+
+- **On the home page,** each folder says which it is, in small type under the title: "Vertical series · 9:16" or "Widescreen series · 16:9".
+- **Once there are both kinds,** the Short Series shelf splits into two labelled rows, **Vertical** (9:16 · made for phones) and **Widescreen** (16:9 · made for a bigger screen), each with its own filing drawer. With only one kind there's one row and no extra headings. Nothing is hidden behind a filter, so every series is always in view. The call sheet's **Shooting** line follows too: "Vertical, 9:16", "Widescreen, 16:9", or "Vertical & widescreen".
+- **On the series page,** the top line reads "No. 002 · Widescreen Series · 16:9", the screening room becomes a wide screen for its episodes, and the footage loop at the top is shown 16:9.
+- **Promos in the other shape:** a widescreen series usually has tall promo cuts for TikTok and Reels. If one goes in **Extras**, give it `"frame": "vertical"` and it plays on a tall screen with a tall print. The same works the other way.
+- **Change the home sentence** in `src/data/site.json` ("Vertical dramas, made after midnight…") when the first widescreen series goes up, so it isn't only about vertical work. For example: "Short dramas, made after midnight, and the AI tools behind them." Update `description` the same way.
 
 ## The filing cabinet (when a section grows)
 
@@ -110,8 +121,8 @@ The home page opens with a clapperboard, once per visit, and only when the visit
 ```
 
 - Only from something **released**: a loop on an episode that isn't out yet is ignored, so nothing is spoiled.
-- **6 to 8 seconds**, vertical 9:16, no sound, cut so the end flows back into the start. Choose a moment that reads without words and keeps faces near the middle of the frame (the slate sits in front of the centre on a computer).
-- **720 × 1280, H.264 MP4, under about 2 MB.** `ffmpeg -i in.mp4 -t 7 -an -vf scale=720:1280 -c:v libx264 -crf 28 -preset slow -movflags +faststart -pix_fmt yuv420p out.mp4`
+- **6 to 8 seconds**, in the series' frame (9:16, or 16:9 for a widescreen series), no sound, cut so the end flows back into the start. Choose a moment that reads without words and keeps faces near the middle of the frame (the slate sits in front of the centre on a computer).
+- **720 × 1280 (1280 × 720 for widescreen), H.264 MP4, under about 2 MB.** `ffmpeg -i in.mp4 -t 7 -an -vf scale=720:1280 -c:v libx264 -crf 28 -preset slow -movflags +faststart -pix_fmt yuv420p out.mp4` (use `scale=1280:720` for widescreen)
 - `loopStill` is the first frame as a JPEG (`ffmpeg -i out.mp4 -frames:v 1 -q:v 3 still.jpg`): it shows while the clip loads, fills the blurred sides on a wide screen, and stands in for the clip when motion is turned off.
 - Put both files in `public/loops/`.
 
@@ -156,8 +167,8 @@ Each series page can have an **Extras** section under the episodes, laid out lik
 ]
 ```
 
-- **Videos** (`"type": "video"`) play in the screening room, on their own (no rolling on). Their print is 9:16, like the episodes. `thumb` is optional: a 9:16 frame from the video (about 720×1280). Without it, the print shows the title in marker. `runtime` is optional.
-- **Collages** (`"type": "collage"`): list the separate stills (2 to 9) and the site piles them up: overlapping, each at its own tilt, some taped. The pile is the thumbnail; it's the same every time the site is built (rename the collage to shuffle it). Tapping it opens the pile large; tap any photo to see it on its own, then use Previous and Next (or the arrow keys), or **Back to the pile**. Stills are shown 9:16, so vertical frames work best. Each still can be a plain path, or `{ "src": …, "alt": … }` with a description for screen readers.
+- **Videos** (`"type": "video"`) play in the screening room, on their own (no rolling on). Their print takes the series' frame, like the episodes: 9:16, or 16:9 for a widescreen series. Add `"frame": "vertical"` or `"wide"` to a video cut in the other shape (a tall promo from a widescreen series, say); its print and the screening room follow it. `thumb` is optional: a frame from the video in the same shape (about 720×1280, or 1280×720 for wide). Without it, the print shows the title in marker. `runtime` is optional.
+- **Collages** (`"type": "collage"`): list the separate stills (2 to 9) and the site piles them up: overlapping, each at its own tilt, some taped. The pile is the thumbnail; it's the same every time the site is built (rename the collage to shuffle it). Tapping it opens the pile large; tap any photo to see it on its own, then use Previous and Next (or the arrow keys), or **Back to the pile**. Stills are shown in the series' frame (9:16, or 16:9 for a widescreen series), so stills in that shape work best; `"frame"` on the collage changes it. Each still can be a plain path, or `{ "src": …, "alt": … }` with a description for screen readers.
 - **Single pictures** (`"type": "image"`), like a character board: shown whole, and tapping opens them full size. `kind` is the small label under the title ("Picture" unless you set it).
 - **`afterEpisode`**: the episode an extra spoils. The extra stays hidden until that episode is released, then shows "After Ep. 03". Leave it out for extras that spoil nothing.
 - Put the files in `public/shows/<slug>/`. Keep each picture small: WebP or JPEG, about 1280 px on the long side and under 250 KB (a collage loads all its stills).

@@ -32,6 +32,10 @@ const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 // the trailer and the extras. An extra tied to an episode ("afterEpisode") stays
 // hidden until that episode is out, so nothing turns up ahead of the story.
 const trailerId = ytId(show.trailer);
+// The series' frame: vertical (9:16, the default) or widescreen (16:9). Episodes play in it;
+// a trailer or extra can have its own (a tall promo cut from a widescreen series, say).
+const frame = show.frame === 'wide' ? 'wide' : 'vertical';
+const frameOfX = (x: any) => (x.frame === 'wide' ? 'wide' : x.frame === 'vertical' ? 'vertical' : frame);
 
 // A collage is a pile of separate stills, laid out here: overlapping, each at its
 // own tilt, some taped. Seeded by the title, so the pile looks the same every build.
@@ -41,12 +45,13 @@ function picsOf(x: any) {
   const list = x.type === 'collage' ? (x.stills ?? []) : x.type === 'image' && x.src ? [{ src: x.src, alt: x.alt }] : [];
   return list.slice(0, 9).map((p: any) => (typeof p === 'string' ? { src: p, alt: '' } : { src: p.src, alt: p.alt ?? '' }));
 }
-function pileLayout(n: number, seed: string) {
+function pileLayout(n: number, seed: string, wide = false) {
   let h = 2166136261;
   for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h ^= h >>> 13; return ((h >>> 0) % 10000) / 10000; };
-  const w = n <= 2 ? 50 : n <= 3 ? 46 : n <= 5 ? 40 : 36;
-  const ht = w * (16 / 9) * 0.8; // height in % of the 4:5 frame
+  // tall stills for a vertical series, wide ones for a widescreen series
+  const w = wide ? (n <= 2 ? 72 : n <= 3 ? 64 : n <= 5 ? 56 : 50) : n <= 2 ? 50 : n <= 3 ? 46 : n <= 5 ? 40 : 36;
+  const ht = w * (wide ? 9 / 16 : 16 / 9) * 0.8; // height in % of the 4:5 frame
   const lo = { x: w / 2 + 2, y: ht / 2 + 2 }, hi = { x: 100 - w / 2 - 2, y: 100 - ht / 2 - 2 };
   // each photo lands where it overlaps its nearest neighbour by about the same
   // amount: scattered, never stacked dead on top, never off on its own
@@ -78,16 +83,16 @@ function pileLayout(n: number, seed: string) {
 }
 const isOut = (n: number | undefined) => !n || show.episodes.some((e: any) => e.number === n && e.status === 'released');
 // the trailer sits first among the extras, so the top of the page has one Play button
-const withTrailer = show.trailer ? [{ type: 'video', title: 'Trailer', video: show.trailer, loop: show.trailerLoop, loopStill: show.trailerLoopStill }, ...(show.extras ?? [])] : (show.extras ?? []);
+const withTrailer = show.trailer ? [{ type: 'video', title: 'Trailer', video: show.trailer, frame: show.trailerFrame, loop: show.trailerLoop, loopStill: show.trailerLoopStill }, ...(show.extras ?? [])] : (show.extras ?? []);
 const extras = withTrailer
   .filter((x: any) => isOut(x.afterEpisode))
-  .map((x: any) => ({ ...x, id: x.type === 'video' ? ytId(x.video) : null, pics: picsOf(x) }))
+  .map((x: any) => ({ ...x, frame: frameOfX(x), id: x.type === 'video' ? ytId(x.video) : null, pics: picsOf(x) }))
   .filter((x: any) => (x.type === 'video' && x.id) || (x.type === 'image' && x.src) || (x.type === 'collage' && x.pics.length));
 const hasPictures = extras.some((x: any) => x.type !== 'video');
 const hasRoom = playable.length > 0 || trailerId || extras.some((x: any) => x.type === 'video');
 // play first: once a released episode (or the trailer) has a loop, it takes the poster's place
 const hero = filmsOf({ ...show, extras: withTrailer })[0] ?? null;
-const kindLabel = show.kind === 'Series' ? 'Short Series' : show.kind;
+const kindLabel = show.kind === 'Series' ? (frame === 'wide' ? 'Widescreen Series' : 'Vertical Series') : show.kind;
 const released = show.episodes.filter((e: any) => e.status === 'released');
 const nextUp = show.episodes.find((e: any) => e.status !== 'released');
 const nextText = released.length === 0
@@ -106,7 +111,7 @@ const characters = ((show as any).characters ?? [])
     <div class="show-grid">
       <div>
         {hero ? (
-          <div class="poster vertical film">
+          <div class:list={['poster', 'film', frame === 'wide' ? 'wide' : 'vertical']}>
             <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
             <video class="film-v" src={hero.src} poster={hero.still ?? undefined} muted loop playsinline preload="metadata" aria-label={`${hero.label}: a silent clip`} data-film></video>
           </div>
@@ -135,7 +140,7 @@ const characters = ((show as any).characters ?? [])
       </div>
 
       <div class="title-page">
-        <p class="label">No. {show.slate} · {kindLabel}{show.year ? ` · ${show.year}` : ''}</p>
+        <p class="label">No. {show.slate} · {kindLabel} · {frame === 'wide' ? '16:9' : '9:16'}{show.year ? ` · ${show.year}` : ''}</p>
         <h1>{show.title}</h1>
         {show.status === 'coming-soon' && <Stamp text="In production" tilt={-4} />}
         <p class="pitch">{show.pitch}</p>
@@ -206,8 +211,8 @@ const characters = ((show as any).characters ?? [])
               {extras.map((x: any, i: number) => (
                 <li class="extra" style={`--tilt:${[-1.5, 1.2, -0.6, 1.8][i % 4]}deg`}>
                   {x.type === 'video' ? (
-                    <a class="extra-link" href={watchUrl(x.id)} data-clip={x.id} data-clip-title={x.title}>
-                      <span class:list={['extra-print', 'v', { blank: !x.thumb }]}>
+                    <a class="extra-link" href={watchUrl(x.id)} data-clip={x.id} data-clip-title={x.title} data-clip-frame={x.frame}>
+                      <span class:list={['extra-print', x.frame === 'wide' ? 'w' : 'v', { blank: !x.thumb }]}>
                         {x.thumb ? <img src={x.thumb} alt="" loading="lazy" decoding="async" /> : <span class="extra-blank" aria-hidden="true">{x.title}</span>}
                         <span class="extra-play" aria-hidden="true">▶</span>
                       </span>
@@ -216,10 +221,10 @@ const characters = ((show as any).characters ?? [])
                     </a>
                   ) : (
                     <button type="button" class="extra-link" data-pics={JSON.stringify(x.pics)} data-title={x.title}
-                      data-layout={x.type === 'collage' ? JSON.stringify(pileLayout(x.pics.length, x.title)) : undefined}>
+                      data-layout={x.type === 'collage' ? JSON.stringify(pileLayout(x.pics.length, x.title, x.frame === 'wide')) : undefined} data-frame={x.type === 'collage' ? x.frame : undefined}>
                       {x.type === 'collage' ? (
-                        <span class="extra-pile">
-                          {pileLayout(x.pics.length, x.title).map((sp, k) => (
+                        <span class:list={['extra-pile', { wide: x.frame === 'wide' }]}>
+                          {pileLayout(x.pics.length, x.title, x.frame === 'wide').map((sp, k) => (
                             <span class="pp" style={`left:${sp.x}%;top:${sp.y}%;width:${sp.w}%;--r:${sp.r}deg;z-index:${sp.z}`}>
                               <img src={x.pics[k].src} alt="" loading="lazy" decoding="async" />
                               {sp.tape && <span class="pp-tape"></span>}
@@ -243,7 +248,7 @@ const characters = ((show as any).characters ?? [])
   </article>
 
   {hasRoom && (
-    <dialog class="screening" id="screening" aria-labelledby="sr-title" data-slug={show.slug} data-episodes={JSON.stringify(playable)} data-end={endText}>
+    <dialog class="screening" id="screening" aria-labelledby="sr-title" data-slug={show.slug} data-series-frame={frame} data-frame={frame} data-episodes={JSON.stringify(playable)} data-end={endText}>
       <div class="sr-top">
         <div>
           <p class="label">Now showing · {show.title}</p>
