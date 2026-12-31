@@ -40,10 +40,10 @@ const screens = [
     alt: 'Three paper cards on a dark screen headed \u201cPick an angle\u201d: \u201cthe unanswered message,\u201d \u201cthree seconds of nerve\u201d and \u201cwho\u2019s on the other end?\u201d, each with a one-line direction. Below them, a box to write your own and a Cut it button.',
   },
   {
-    src: '/tools/beat-sheet/watermark-station.webp',
-    title: 'The watermark station.',
-    text: 'The logo sits near the action. The dashed box is the face it stayed clear of.',
-    alt: 'A dark screen with a list of 20 stills on the left, all marked done. In the middle, a still with the Small Hours Pictures logo placed lower left and a dashed box labelled \u201cface\u201d above it. On the right, the watermark picker and Download buttons.',
+    src: '/tools/beat-sheet/watermark-tab.webp',
+    title: 'The Watermark tab.',
+    text: 'The real app, run on sample stills made for this page. The dashed boxes are the two faces it found; the logo moved down to stay off them.',
+    alt: 'The Beat Sheet app on its Watermark tab. On the left, a list of three stills, none made yet. In the middle, a vertical still of two men face to face in the sea at dusk, each face inside a dashed box, with the Small Hours Pictures logo faint below them. On the right, the watermark picker, placement buttons, size and opacity sliders, and a Make all 3 copies button.',
   },
 ];
 ---
@@ -79,7 +79,7 @@ const screens = [
             </figure>
           ))}
         </div>
-        <p class="meta screens-note">Design mockups, with stand-in frames, a sample script and a sample song. Real screens replace them as each part is built.</p>
+        <p class="meta screens-note">The beat sheet and Pick an angle are design mockups, with stand-in frames, a sample script and a sample song. The Watermark tab is the real app. Real screens replace the mockups as each part is built.</p>
       </div>
     </section>
 
@@ -136,9 +136,10 @@ const screens = [
     <section class="note" aria-labelledby="t-mark">
       <p class="note-num">08</p>
       <div>
-        <h2 id="t-mark" class="note-title">The watermark station</h2>
-        <p>Not everything needs cutting. Drop in finished episodes, collages or stills, one or many, and they come back with the {site.studio} logo on them. Everything that gets posted carries it; the clean master stays private.</p>
-        <p>The logo is placed on each file near the action, never over a face, where cropping it out would ruin the shot. Several watermarks can be saved, and the app can switch to a shorter version on tight shots or a dark one on bright frames. Drafts sent out before release can go as a proof copy, with a large faint logo across the middle. A hidden mark in every file shows where a leaked copy came from.</p>
+        <h2 id="t-mark" class="note-title">The Watermark tab</h2>
+        <p>Not everything needs cutting. Choose finished episodes or stills, one or many, and copies come back with the {site.studio} logo on them. Everything that gets posted carries it; the original stays private and never changes.</p>
+        <p>The app finds the faces first, then places the logo near the action, across the middle or in a corner, moving it so it never sits on a face, where cropping it out would ruin the shot. The logo is drawn live on each file while you set its size and opacity, exactly where the copy will put it. Several watermarks can be saved, each series can have its own, and a whole batch is made in one go.</p>
+        <p>Still to come: switching to a shorter logo on tight shots or a dark one on bright frames, a proof copy with a large faint logo across the middle for drafts sent out before release, and a hidden mark in every file that shows where a leaked copy came from.</p>
       </div>
     </section>
 
@@ -170,7 +171,7 @@ const screens = [
           <div><dt>The plan</dt><dd>Before any code, I priced the tools, mapped every screen and how each one could fail, and clicked through eleven mockups. The architecture was written twice, once in plain English and once for engineers. All of it had to fit under $40 a month.</dd></div>
           <div><dt>The making</dt><dd>I direct; Claude, in Claude Code, researches, plans and builds alongside me. I kept the AI's part in the app small on purpose: scene cuts, faces and beats go to small dedicated tools, because they're cheaper and quicker than a model and much easier to verify.</dd></div>
           <div><dt>The check</dt><dd>It ships in milestones I can use, and each one is tried on real files before the next one starts.</dd></div>
-          <div><dt>After use</dt><dd>My first real session sent a few things back. Browser prompt boxes became proper dialogs, narrow windows got a menu, and the "Unfiled" folder was renamed "Logos" once it was obvious that's all it ever held.</dd></div>
+          <div><dt>After use</dt><dd>My first real session sent a few things back: browser prompt boxes became proper dialogs, and narrow windows got a menu. A full walkthrough later found more. Folders became collections, so one file can sit in several. Logos got a single home in Settings instead of a folder of their own. And on the Watermark tab, two buttons that did nearly the same thing became one.</dd></div>
           <div><dt>The code</dt><dd>Public, with no keys or media in it: <a href="https://github.com/TevinTurner/Beat-Sheet" target="_blank" rel="noopener">Beat Sheet's code and every change to it</a>.</dd></div>
         </dl>
       </div>
@@ -180,7 +181,9 @@ const screens = [
       <p class="note-num">11</p>
       <div>
         <h2 id="t-status" class="note-title">Where it stands</h2>
-        <p>Being built, one working piece at a time. Sign-in and the library are done: only the studio's own Google account gets in, and a season's episodes, script, songs and stills upload in one go and file themselves by series, season and episode. Next is the watermark station, the first tool that makes something, then the script reading, then the cutter itself. The first real test will be the first episode of Production No. 001, once it's final. The cuts Beat Sheet makes will show up here, next to how they were made.</p>
+        <p>Being built, one working piece at a time. Three parts work today. Sign-in: only the studio's own Google account gets in. The library: a season's episodes, script, songs and stills upload in one go and file themselves by series, season and episode. And the Watermark tab, the first part that makes something.</p>
+        <p>The library grew up along the way. Files can sit in collections of my own. Uploading the same file twice gets caught, and a reworked file goes in as a new version of the old one. Deleted files wait in Recently deleted before they're gone for good, and a meter shows how much storage is left. Each episode also shows how far along it is, from upload to stills to a watermarked copy to posted, so I can see what's next at a glance.</p>
+        <p>Next is the script reading, then the cutter itself. The first real test will be the first episode of Production No. 001, once it's final. The cuts Beat Sheet makes will show up here, next to how they were made.</p>
         <p><a class="back-link" href="/">← Back to the call sheet</a></p>
       </div>
     </section>
