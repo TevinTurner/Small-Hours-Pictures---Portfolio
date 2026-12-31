@@ -61,7 +61,7 @@ What each line does:
 | `credits` | Real credits only. Add a line per role. |
 | `episodes` | One line per episode, in order. |
 
-**Episode fields:** `title`, `runtime` (e.g. `"2:41"`), `status` (`in-production`, `in-edit` or `released`), `video` (the episode's YouTube link; see **Episodes on YouTube**), `synopsis`, the episode summary shown right under the episode heading (until you add one it reads "Synopsis coming soon."), and `made`, the short "how it was made" note, shown as a small footnote under the synopsis. See `docs/PROJECT-NOTES-TEMPLATE.md` for how to write it.
+**Episode fields:** `title` (the title only, in title case, e.g. `"The Spare Key"`; the page adds the number and shows it as "Ep. 03 — The Spare Key"; see **Episode titles** below), `runtime` (e.g. `"2:41"`), `status` (`in-production`, `in-edit` or `released`), `video` (the episode's YouTube link; see **Episodes on YouTube**), `synopsis`, the episode summary shown right under the episode heading (until you add one it reads "Synopsis coming soon."), and `made`, the short "how it was made" note, shown as a small footnote under the synopsis. See `docs/PROJECT-NOTES-TEMPLATE.md` for how to write it.
 
 ### Adding the first real episode, step by step
 1. Put the poster in `public/shows/<slug>/poster.webp` (WebP, about 1200 px tall, under 300 KB).
@@ -127,6 +127,17 @@ Upload each episode to YouTube (public or unlisted both work), then paste its li
 ```
 
 Any YouTube link works (`youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/shorts/…`). The series page then shows a **Play Ep. 01** button under the poster and a **Play** link on each released episode. They open the screening room: a dark screen with the episode in a vertical frame, Previous and Next, and Close (or Esc). When an episode ends, an "Up next: Ep. 02" card shows for 1.5 seconds and the next episode plays. After the last released one, a card says "That's all for now." and names the next episode's status. A visitor who stops partway sees **Continue Ep. 03** next time. Nothing from YouTube loads until someone presses Play.
+
+## Episode titles
+
+Every series uses one standing format, so an episode has the same name in the script, in Beat Sheet, on this site and in every post:
+
+- **The title:** one to three words (four at most when it's a phrase someone says), taken from the episode itself, never giving away the turn, and different from every other title in the season. No numbers, "Part 2" or emoji inside it.
+- **Script:** `# EPISODE 3: THE SPARE KEY`, the title in capitals.
+- **This site:** the `title` field holds only the title, in title case (`"The Spare Key"`). The page shows "Ep. 03 — The Spare Key".
+- **YouTube title:** `Series Title · Episode 3: The Spare Key`.
+- **TikTok and Instagram:** the caption opens with that same line, then the hook in the same sentence.
+- **Specials and recaps:** the same pattern with the kind in place of the number, e.g. `Series Title · Special: Snow Day`.
 
 ## Extras
 
