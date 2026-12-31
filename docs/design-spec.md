@@ -245,7 +245,7 @@ The site is fully responsive. The layout is built from fluid sizes, so there are
 
 **Pages.**
 - **Opening (home, once per visit):** a clapperboard, arm raised, held up in front of silent footage from released work (one film at a time, filling the screen), or on the dark desk until there's footage. Click the slate and it claps: the clap is the cut, and it lifts away. No Enter button; a handwritten "click the slate". Posters never appear here.
-- **Home: the call sheet.** A ruled header (production co., director, call time "after midnight", shooting "vertical, 9:16"), the sentence typed with its last phrase in red marker, a blue-pencil note, a taped slate for the current production, and the programme as a ruled table: slate, title, rubber-stamped status, note.
+- **Home: the call sheet.** A ruled header (production co., director, call time "after midnight", shooting "vertical, 9:16", or "widescreen, 16:9" or "vertical & widescreen" once those series exist), the sentence typed with its last phrase in red marker, a blue-pencil note, a taped slate for the current production, and the programme as a ruled table: slate, title, rubber-stamped status, note.
 - **Show page: the title page.** The newest footage loop taped to the page, with one Play button (the poster until there's a loop, a taped "Poster coming soon" print until there's a poster), the title typed in capitals, an "In production" stamp, credits, then the episodes as script headings ("EP. 01 — UNTITLED") each with its synopsis and a "How it was made" footnote. The next-episode line is in blue pencil.
 - **About: the crew file.** Typed bio, then a ruled crew-list form, then contact.
 - **Production notes, 404 ("Reel not found", stamped MISSING).**

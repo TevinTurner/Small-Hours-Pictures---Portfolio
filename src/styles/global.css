@@ -323,6 +323,14 @@ html { scroll-padding-top: var(--head-h, 84px); }
 .folder.linked:hover .title, .folder.linked:focus-within .title { background-size: 100% 55%; }
 .folder .go { margin-left: 8px; opacity: 0; transition: opacity var(--t-fast) var(--ease); }
 .folder.linked:hover .go, .folder.linked:focus-within .go { opacity: 1; }
+.folder-frame { margin: 0 0 6px; color: var(--ink-3); }
+/* once there are vertical and widescreen series, each kind gets its own labelled row */
+.frame-shelf.split + .frame-shelf.split { margin-top: var(--s4); }
+.frame-h {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: var(--s3) 0 0;
+  font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+}
+.frame-note { font-weight: 400; font-size: 13px; letter-spacing: .08em; text-transform: none; color: var(--ink-3); }
 .folder-pitch { font-size: 15px; line-height: 1.45; color: var(--ink-2); margin: 0; }
 .folder .stamp { position: absolute; right: 12px; top: 55%; z-index: 2; }
 .folder-front:has(.print:not(.empty)) .stamp { background: rgb(244 238 224 / .9); box-shadow: 0 2px 4px rgb(0 0 0 / .2); }
@@ -405,6 +413,7 @@ html { scroll-padding-top: var(--head-h, 84px); }
 .poster.vertical img { aspect-ratio: 9 / 16; }
 .poster.film { background: #0d0c0a; }
 .film-v { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+.poster.film.wide .film-v { aspect-ratio: 16 / 9; }
 /* until the real poster exists: a blank sheet with the title typed on */
 .poster.placeholder { background: #f4eee0 var(--grain); border: 1px solid var(--rule); }
 .poster.placeholder .ph {
@@ -456,7 +465,7 @@ html { scroll-padding-top: var(--head-h, 84px); }
 .ep-play:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ep-rt { color: var(--ink-2); }
 
-/* --- The screening room: a dark room, the episode on one vertical screen --- */
+/* --- The screening room: a dark room, the episode on one screen, tall or wide (data-frame) --- */
 .screening {
   width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: clamp(12px, 3vh, 28px) clamp(12px, 3vw, 32px);
   border: 0; background: #100d0a var(--grain); color: var(--paper);
@@ -476,6 +485,8 @@ html { scroll-padding-top: var(--head-h, 84px); }
 .screening :focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 .sr-stage { display: grid; place-items: center; min-height: 0; container-type: size; }
 .sr-frame { position: relative; width: min(100cqw, 100cqh * 9 / 16); aspect-ratio: 9 / 16; background: #000; box-shadow: 0 0 0 1px rgb(236 228 210 / .12), 0 20px 60px rgb(0 0 0 / .6); }
+.screening[data-frame="wide"] .sr-frame { width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; }
+.screening[data-frame="wide"] .sr-top { width: min(100%, 1100px); }
 .sr-frame iframe, #sr-player { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .sr-card {
   position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px; text-align: center;
@@ -538,9 +549,11 @@ html { scroll-padding-top: var(--head-h, 84px); }
 .extra-print { position: relative; display: block; aspect-ratio: 4 / 5; background: #f4eee0 var(--grain); border: 1px solid var(--rule); padding: 6px; box-shadow: 0 6px 14px rgb(0 0 0 / .2); margin-bottom: 8px; }
 .extra-print img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .extra-print.v { aspect-ratio: 9 / 16; }
+.extra-print.w { aspect-ratio: 16 / 9; }
 /* a collage: separate stills piled on the desk, overlapping, tilted, some taped */
 .extra-pile, .pile-big { position: relative; display: block; aspect-ratio: 4 / 5; margin-bottom: 8px; }
 .pp { position: absolute; aspect-ratio: 9 / 16; padding: 4%; padding: max(3px, 4%) max(3px, 4%) max(6px, 9%); background: #f4eee0; border: 0; box-shadow: 0 4px 10px rgb(0 0 0 / .28); transform: translate(-50%, -50%) rotate(var(--r)); }
+.extra-pile.wide .pp, .pile-big.wide .pp { aspect-ratio: 16 / 9; padding: max(3px, 2.5%) max(3px, 2.5%) max(6px, 6%); }
 .pp img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pp-tape { position: absolute; top: -6%; left: 50%; width: 46%; height: 9%; margin-left: -23%; background: rgb(236 228 210 / .7); box-shadow: 0 1px 2px rgb(0 0 0 / .15); transform: rotate(-5deg); }
 .extra-link:hover .pp { box-shadow: 0 6px 14px rgb(0 0 0 / .32); }
