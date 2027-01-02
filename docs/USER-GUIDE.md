@@ -33,7 +33,7 @@ Each show is one block. This is the placeholder that's live now:
   "poster": null,
   "trailer": null,
   "extras": [],
-  "credits": [{ "role": "Written and directed by", "name": "Tevin Turner" }],
+  "credits": [{ "role": "Created and directed by", "name": "Tevin Turner" }],
   "episodes": [
     { "number": 1, "title": null, "runtime": null, "status": "in-production", "video": null, "synopsis": null, "made": null }
   ]
