@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stamp from '../../components/Stamp.astro';
+import site from '../../data/site.json';
+import productions from '../../data/productions.json';
+
+// The process page. Its name, slate, pitch and status come from productions.json,
+// so the home page tag and this page always agree.
+const tool = (productions as any[]).find((p) => p.slug === 'how-i-work');
+
+const flow = [
+  ['The idea', 'Mine. The story, who the characters are, and where it turns.'],
+  ['The script', "Developed in Higgsfield's own tools, and changed until it's the story I meant."],
+  ['The making', 'Claude runs Higgsfield for me through its MCP, the connection that lets one work inside the other. I direct in plain language and pick the takes.'],
+  ['The cut', 'I watch every episode before it goes anywhere. Nothing is final until I say so.'],
+  ['The premiere', 'I hand the finished files to Claude with the portfolio skill. It puts them on this site, tests the pages and sends me a preview. I decide when it goes live.'],
+];
+
+const roles = [
+  ['Me', 'Story, taste, direction, and the final yes. I also set the rules the AI works to.'],
+  ['Claude', 'Carries out the direction: runs Higgsfield, and writes and tests the code for this site.'],
+  ['Higgsfield', "Makes the pictures and video. It's their product, and their MCP; I direct it."],
+];
+
+const rules = [
+  ['The look', 'Everything on a page could have come out of a real production folder. If a page feels weak, take something away first.'],
+  ['The frame', 'Measure every file first. The container takes the shape of the picture, never the other way round, so tall stays tall and wide stays wide.'],
+  ['The poster', 'Look at it full size. Warped or misspelled AI lettering never goes up.'],
+  ['The facts', "Real credits and real tools only. If Claude doesn't know how something was made, it asks."],
+  ['The check', 'Phone, tablet and desktop, with reduced motion on and off, then a plain report of what was tested and what was not.'],
+];
+---
+<Base title={tool.title} description={`How ${site.studio} works: ${tool.pitch}`}>
+  <article class="notes spec wrap">
+    <p class="label" style="margin-top: 40px">Process · {tool.slate}</p>
+    <h1>{tool.title}</h1>
+    <p class="notes-lede">{tool.pitch}</p>
+    <div class="spec-stamp"><Stamp text={tool.door} tilt={-5} /></div>
+
+    <section class="note" aria-labelledby="w-flow">
+      <p class="note-num">01</p>
+      <div>
+        <h2 id="w-flow" class="note-title">From idea to premiere</h2>
+        <ol class="run-order">
+          {flow.map(([k, v]) => (<li><span class="run-k">{k}</span><span class="run-v">{v}</span></li>))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="w-who">
+      <p class="note-num">02</p>
+      <div>
+        <h2 id="w-who" class="note-title">Who does what</h2>
+        <dl class="kv">
+          {roles.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="w-skill">
+      <p class="note-num">03</p>
+      <div>
+        <h2 id="w-skill" class="note-title">The portfolio skill</h2>
+        <p>A skill is a set of written instructions Claude reads before it starts a job. This one does a single job: it puts finished work on this site without breaking the look. I set the scope and the rules, and Claude wrote it up. Some of what it says, shortened:</p>
+        <dl class="kv">
+          {rules.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+        <p class="meta">Its first trial run, on a made-up series, turned up a real bug: on wide screens, the footage at the top of a series page landed on top of the episode list. No visitor had seen it yet.</p>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="w-next">
+      <p class="note-num">04</p>
+      <div>
+        <h2 id="w-next" class="note-title">See it in use</h2>
+        <p>First up is <a href="/shows/production-001">Production No. 001</a>. How the site itself was made is in the <a href="/colophon">production notes</a>.</p>
+        <p><a class="back-link" href="/">← Back to the call sheet</a></p>
+      </div>
+    </section>
+  </article>
+</Base>

@@ -47,10 +47,10 @@ What each line does:
 | `slate` | The production number shown in the projects list ("No. 001") |
 | `slug` | The page address: `/shows/production-001`. Lowercase, dashes, no spaces. Don't change it after you've shared the link. |
 | `title` | The show's title |
-| `kind` | How it's shown in the projects list: `"Series"` → a manila folder with its poster, `"Tool"` → a hanging equipment tag, `"Hardware"` → the Workshop (a pencil note while its status is `workshop`). Any other word makes its own section in a ruled table (e.g. `"Film"` → **Films**). |
-| `status` | Where it appears: `now-showing`, `coming-soon`, `post-production`, `planning` or `workshop`. Projects that aren't `now-showing` or `coming-soon` aren't linked yet and show their `door` text on the stamp (e.g. `"In planning"`); keep the two saying the same thing. For a tool that's being built, use `post-production` with `"door": "Being built"` (Beat Sheet since December 27, 2026). **Now Showing** appears on the home page by itself the moment one show has `now-showing`. |
+| `kind` | How it's shown in the projects list: `"Series"` → a manila folder with its poster, `"Tool"` → a hanging equipment tag under **Process** (today only "How I work"), `"Hardware"` → the Workshop (a pencil note while its status is `workshop`; taken off the site January 2, 2027, and it comes back when you add an entry). Any other word makes its own section in a ruled table (e.g. `"Film"` → **Films**). |
+| `status` | Where it appears: `now-showing`, `coming-soon`, `post-production`, `planning` or `workshop`. Projects that aren't `now-showing` or `coming-soon` aren't linked yet and show their `door` text on the stamp (e.g. `"In planning"`); keep the two saying the same thing. For a tool that's being built, use `post-production` with `"door": "Being built"`. **Now Showing** appears on the home page by itself the moment one show has `now-showing`. |
 | `pitch` | One line. Say what it is the way you'd tell a friend. |
-| `page` | Tools only. `true` means the tool has its own spec sheet at `/tools/<slug>` (a file in `src/pages/tools/`, e.g. `beat-sheet.astro`), and its tag on the home page links to it whatever its status. Beat Sheet (T-01) is the first. Its screen pictures live in `public/tools/beat-sheet/`; to swap one, keep the file name (or update the `screens` list in `src/pages/tools/beat-sheet.astro`) and rewrite its alt text to match what's in the new picture. |
+| `page` | Tools only. `true` means the entry has its own page at `/tools/<slug>` (a file in `src/pages/tools/`), and its tag on the home page links to it whatever its status. "How I work" (P-01, `how-i-work.astro`) is the only one. Its title, pitch and stamp come from `productions.json`; the steps, roles and rules are lists at the top of the page file. |
 | `accent` | The show's one color, picked from its poster. It's the highlighter that swipes across the show's title on the call sheet. Pick a light, bright color (black text sits on top of it). |
 | `poster` | Path to the poster image, e.g. `"/shows/first-light/poster.webp"`. While it's `null`, the show page shows a taped "Poster coming soon" sheet. The same poster is paper-clipped to the front of the series' manila folder in the projects list. |
 | `frame` | Series only: the shape the series is shot in, `"vertical"` (9:16, made for phones; the default) or `"wide"` (16:9, widescreen). One frame per series, chosen when it's set up, never mixed between episodes. It sets the label on the folder and the series page ("Vertical series · 9:16" or "Widescreen series · 16:9"), the shape of the screening room, the footage loop and the video extras. See **Vertical and widescreen series** below. |
@@ -89,7 +89,7 @@ Every series is shot in one frame, set with `frame` on the show: vertical (9:16)
 
 ## The filing cabinet (when a section grows)
 
-Each section of **The projects** (Series, Tools, and any other `kind`) shows its **3 newest** on the desk. Once a section has a 4th, the older ones are filed in a drawer under it: a metal drawer front labelled, for example, "Series · 2 more filed". Opening it shows them as folder tabs, newest first, each linking to its page.
+Each section of **The projects** (Series, Process, and any other `kind`) shows its **3 newest** on the desk. Once a section has a 4th, the older ones are filed in a drawer under it: a metal drawer front labelled, for example, "Series · 2 more filed". Opening it shows them as folder tabs, newest first, each linking to its page.
 
 **Newest means listed later in `productions.json`.** Add each new project after the others of its kind and it goes on the desk; the oldest one on the desk moves into the drawer. Nothing else to set. To change how many stay out, change `ON_DESK` near the top of `src/pages/index.astro`.
 
@@ -141,7 +141,7 @@ Any YouTube link works (`youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/
 
 ## Episode titles
 
-Every series uses one standing format, so an episode has the same name in the script, in Beat Sheet, on this site and in every post:
+Every series uses one standing format, so an episode has the same name in the script, on this site and in every post:
 
 - **The title:** one to three words (four at most when it's a phrase someone says), taken from the episode itself, never giving away the turn, and different from every other title in the season. No numbers, "Part 2" or emoji inside it.
 - **Script:** `# EPISODE 3: THE SPARE KEY`, the title in capitals.
@@ -172,6 +172,10 @@ Each series page can have an **Extras** section under the episodes, laid out lik
 - **Single pictures** (`"type": "image"`), like a character board: shown whole, and tapping opens them full size. `kind` is the small label under the title ("Picture" unless you set it).
 - **`afterEpisode`**: the episode an extra spoils. The extra stays hidden until that episode is released, then shows "After Ep. 03". Leave it out for extras that spoil nothing.
 - Put the files in `public/shows/<slug>/`. Keep each picture small: WebP or JPEG, about 1280 px on the long side and under 250 KB (a collage loads all its stills).
+
+## How I work (the process page)
+
+Beat Sheet, the studio playbook and Hardware came off the site on January 2, 2027 (your choice). One page, `/tools/how-i-work`, replaces them: you direct, Claude runs Higgsfield through its MCP, and the portfolio skill puts finished work on the site. Old links to `/tools/beat-sheet` and `/tools/studio-playbook` land there. The old pages are still in Git history. Keep the page true: if the process changes, change it, and the series' own `process` rows, together.
 
 ## No résumé page
 
