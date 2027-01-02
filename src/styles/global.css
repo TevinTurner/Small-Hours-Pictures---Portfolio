@@ -100,10 +100,11 @@ h1, h2, h3 { margin: 0; font-weight: 700; }
   }
   .desk-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 85% at 50% 40%, transparent 55%, rgb(0 0 0 / .5)); }
   .prop { position: absolute; display: block; max-width: none; }
-  .mug { top: 96px; left: calc(50% - var(--max) / 2 - 236px); }
-  .pencil { top: 62vh; left: calc(50% - var(--max) / 2 - 256px); transform: rotate(-58deg); filter: brightness(.9); }
-  .film { top: 56px; left: calc(50% + var(--max) / 2 - 44px); transform: rotate(9deg); filter: brightness(.82) saturate(.9); }
-  .clip { top: 67vh; left: calc(50% + var(--max) / 2 + 64px); transform: rotate(-24deg); filter: brightness(.8); }
+  /* scoped to .prop: .film and .clip are also names used on the show page */
+  .prop.mug { top: 96px; left: calc(50% - var(--max) / 2 - 236px); }
+  .prop.pencil { top: 62vh; left: calc(50% - var(--max) / 2 - 256px); transform: rotate(-58deg); filter: brightness(.9); }
+  .prop.film { top: 56px; left: calc(50% + var(--max) / 2 - 44px); transform: rotate(9deg); filter: brightness(.82) saturate(.9); }
+  .prop.clip { top: 67vh; left: calc(50% + var(--max) / 2 + 64px); transform: rotate(-24deg); filter: brightness(.8); }
   .steam path { fill: none; stroke: #f3ebdc; stroke-width: 4; stroke-linecap: round; opacity: 0; animation: steam 6s ease-out infinite; }
   .steam path:nth-child(2) { animation-delay: 3s; }
 }
