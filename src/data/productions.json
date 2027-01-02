@@ -14,43 +14,23 @@
     "extras": [],
     "process": [
         { "k": "The brief", "v": "A full season in vertical episodes, with one cast and one look from the first frame to the last." },
-        { "k": "The plan", "v": "I outline the season first, then write it as a single screenplay with Claude. I decide the story and where it turns, Claude drafts, and I push back until it's right. The cast is built once from character images I've signed off on, each with a few planned outfits, and the series poster comes before the first episode." },
-        { "k": "The making", "v": "Every episode is mine, made in Higgsfield's Short Drama Studio straight from the script. Reusing the same cast keeps faces from drifting between episodes; outfits change only when the wardrobe plan says so." },
-        { "k": "The check", "v": "I go through each cut frame by frame against the script and the character images. Nothing is final until the fixes are agreed." },
-        { "k": "After use", "v": "When a fix works, it goes into the studio playbook, a set of markdown files Claude reads before it touches anything: the approved visual style, templates, and a running log of what went wrong in generation and the line that prevents it. Each episode starts with what the last one taught me.", "href": "/tools/studio-playbook", "link": "Read about the playbook" }
+        { "k": "The plan", "v": "I decide the story and where it turns. The script is developed in Higgsfield, and the cast and the series poster come before the first episode." },
+        { "k": "The making", "v": "Made in Higgsfield, with Claude running it for me and the same cast carried from episode to episode." },
+        { "k": "The check", "v": "I watch every cut before it goes up. Nothing is final until I say so.", "href": "/tools/how-i-work", "link": "See how I work" }
       ],
-    "credits": [{ "role": "Written and directed by", "name": "Tevin Turner" }],
+    "credits": [{ "role": "Created and directed by", "name": "Tevin Turner" }],
     "episodes": [
       { "number": 1, "title": null, "runtime": null, "status": "in-production", "video": null, "synopsis": null, "made": null }
     ]
   },
   {
-    "slate": "T-01",
-    "slug": "beat-sheet",
-    "title": "Beat Sheet",
+    "slate": "P-01",
+    "slug": "how-i-work",
+    "title": "How I work",
     "status": "post-production",
     "kind": "Tool",
-    "pitch": "Cuts teasers, trailers, fan-style edits, collages and posters from finished episodes, guided by the season's script. Keeps the ending out.",
+    "pitch": "I direct, Claude runs Higgsfield, and a small skill I built with Claude puts the finished work on this site.",
     "page": true,
-    "door": "Being built"
-  },
-  {
-    "slate": "T-02",
-    "slug": "studio-playbook",
-    "title": "The studio playbook",
-    "status": "post-production",
-    "kind": "Tool",
-    "pitch": "A Claude skill that runs the studio's process: it outlines each season, drafts the scripts with me, plans the posters and wardrobe, and reviews every episode against the script.",
-    "page": true,
-    "door": "In use"
-  },
-  {
-    "slate": "W-01",
-    "slug": "workshop",
-    "title": "Hardware",
-    "status": "workshop",
-    "kind": "Hardware",
-    "pitch": "Physical builds. Door's closed for now.",
-    "door": "Lights off"
+    "door": "New for 2027"
   }
 ]

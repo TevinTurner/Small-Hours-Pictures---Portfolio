@@ -1,6 +1,6 @@
 # Small Hours Pictures
 
-The film studio of Tevin Turner: short-drama series, vertical and widescreen, and the tools built to make them.
+The film studio of Tevin Turner: short-drama series, vertical and widescreen, and the AI process behind them.
 
 A static site built with [Astro](https://astro.build). No back end, no sign-in, no tracking.
 

@@ -149,7 +149,7 @@ const [before, tail] = site.sentence.split(', and ');
       <div class="shelf-side">
       {tools && (
         <section class="tools" aria-labelledby="grp-tools">
-          <h3 class="series-h" id="grp-tools">Tools<span class="n">{String(tools.items.length).padStart(2, '0')}</span></h3>
+          <h3 class="series-h" id="grp-tools">Process</h3>
           <ul class="tags">
             {toolFiles.desk.map((p: any, i: number) => (
               <li class:list={['tag', hrefOf(p) ? 'linked' : 'closed']} style={`--tilt:${[-1.6, 1.4, -1][i % 3]}deg`}>
